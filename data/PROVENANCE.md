@@ -1,4 +1,4 @@
-[中文](PROVENANCE.md) · [English](PROVENANCE.en.md) · [项目说明](../README.md)
+[中文](PROVENANCE.md) [English](PROVENANCE.en.md) [项目说明](../README.md)
 
 # H8证明谱v80的来源与编码
 

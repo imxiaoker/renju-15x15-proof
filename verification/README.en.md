@@ -1,4 +1,4 @@
-[中文](README.md) · [English](README.en.md)
+[中文](README.md) [English](README.en.md)
 
 # Independent verification of the 35-ply Renju bound from H8
 

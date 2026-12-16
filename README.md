@@ -1,8 +1,8 @@
-[中文](README.md) · [English](README.en.md)
+[中文](README.md) [English](README.en.md)
 
 # 连珠35手必胜上界的Lean 4证明
 
-[Peixu Yan](https://github.com/imxiaoker) · [v1.0.0](https://github.com/imxiaoker/renju-15x15-proof/releases/tag/v1.0.0) · [引用信息](CITATION.cff)
+[Peixu Yan](https://github.com/imxiaoker) [v1.0.1](https://github.com/imxiaoker/renju-15x15-proof/releases/tag/v1.0.1) [引用信息](CITATION.cff)
 
 **在15×15空盘上，黑一落在H8，双方不交换、不停着，黑方有固定策略，能在第35手或之前合法成五。** 手数从黑一算起，包含白方的应手与最后一着。黑方至多落18子。
 

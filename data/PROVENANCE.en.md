@@ -1,4 +1,4 @@
-[中文](PROVENANCE.md) · [English](PROVENANCE.en.md) · [Project overview](../README.en.md)
+[中文](PROVENANCE.md) [English](PROVENANCE.en.md) [Project overview](../README.en.md)
 
 # H8 proof book v80 — data sources and encoding
 

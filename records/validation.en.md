@@ -1,4 +1,4 @@
-[中文](validation.md) · [English](validation.en.md) · [Project overview](../README.en.md)
+[中文](validation.md) [English](validation.en.md) [Project overview](../README.en.md)
 
 # Verification record for the 35-ply Renju bound
 

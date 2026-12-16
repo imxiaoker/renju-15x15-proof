@@ -1,8 +1,8 @@
-[中文](README.md) · [English](README.en.md)
+[中文](README.md) [English](README.en.md)
 
 # A Lean 4 proof of a 35-ply win in Renju
 
-[Peixu Yan](https://github.com/imxiaoker) · [v1.0.0](https://github.com/imxiaoker/renju-15x15-proof/releases/tag/v1.0.0) · [Citation](CITATION.cff)
+[Peixu Yan](https://github.com/imxiaoker) [v1.0.1](https://github.com/imxiaoker/renju-15x15-proof/releases/tag/v1.0.1) [Citation](CITATION.cff)
 
 **On an empty 15 × 15 board, Black can open at H8 and force a legal exact five by ply 35, with no swaps or passes.** A ply is one stone placed by either player. The bound includes the opening stone and the winning move, so Black plays at most 18 stones.
 

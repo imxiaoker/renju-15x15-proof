@@ -1,4 +1,4 @@
-[中文](validation.md) · [English](validation.en.md) · [项目说明](../README.md)
+[中文](validation.md) [English](validation.en.md) [项目说明](../README.md)
 
 # 连珠35手上界验证记录
 

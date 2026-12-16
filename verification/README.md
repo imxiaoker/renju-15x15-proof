@@ -1,4 +1,4 @@
-[中文](README.md) · [English](README.en.md)
+[中文](README.md) [English](README.en.md)
 
 # H8连珠35手上界的独立复核
 
