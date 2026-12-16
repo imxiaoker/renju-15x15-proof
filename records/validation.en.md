@@ -2,9 +2,7 @@
 
 # Verification record for the 35-ply Renju bound
 
-On 2026-12-16, Lean accepted all three theorems in [Upper.lean](../Upper.lean). `upper35` expresses the bound recursively in the remaining plies. `renju35` states it in terms of board coordinates and forbidden moves. `strategy35` establishes that a single Black strategy wins against every legal White strategy.
-
-The game starts on an empty 15 × 15 board with Black at H8. Black is subject to the forbidden-move rules. Neither player may swap colors or pass. The bound counts stones of both colors, including the opening and winning moves. The proof leaves the minimum winning length open and does not address other opening protocols.
+On 16 December 2026, Lean accepted `upper35`, `renju35` and `strategy35` in [Upper.lean](../Upper.lean). See the [project overview](../README.en.md) for the H8 opening rules and theorem statements.
 
 ## Environment and results
 
@@ -21,17 +19,17 @@ The run used Windows x64, Lean 4.36.0 (commit `611c117bfaf7b7ae1cfcf246ce6fba31e
 | Rules and invalid inputs | All 16,008 targeted and randomized rule comparisons and 18 boundary and book mutation tests passed. | [regression.txt](regression.txt) |
 | Importing the results | [tests/Use.lean](../tests/Use.lean) imported `Upper`, checked all three theorem types with `#check`, verified two examples and listed dependencies of six general results with `#print axioms`. | [use.txt](use.txt) |
 
-[proof.sha256](proof.sha256) records the digests of 57 files covering the proof sources, audit program and build configuration. See [SHA256SUMS](../data/SHA256SUMS) and [data provenance](../data/PROVENANCE.en.md) for the book digests and conversion procedure. The comparison log uses `<upstream>` for the repository root at the pinned commit, for example `../upstream-renju`.
+[proof.sha256](proof.sha256) lists digests for 57 proof, audit and configuration files. See the [book manifest](../data/SHA256SUMS) and [data provenance notes](../data/PROVENANCE.en.md) for book digests and conversion steps.
 
 ## Build and timing
 
 **Certificate computations**
 
-The main project completed all 35 computations between 20:58:02 and 21:44:01, an interval of 45 minutes 59 seconds. Memory pressure led to cancellation of some initial jobs. Subsequent batches used a concurrency limit based on available commit memory. All canceled jobs passed on rerun. [cases.csv](cases.csv) lists only the successful builds. The `setup_local` and `olean_local` columns give the last write times of the respective setup file and compiled module. Their difference approximates the duration of each job. Lake’s timings may include waiting for other jobs in the same batch.
+The 35 computations ran from 20:58:02 to 21:44:01 (45 min 59 s), including retries at lower concurrency after memory pressure interrupted some initial jobs. [cases.csv](cases.csv) lists each job’s final successful build. The difference between `setup_local` and `olean_local`, the last write times of the setup file and compiled module, approximates the job duration. Lake’s timings may include waits for other jobs in the same batch.
 
 **General proofs**
 
-The following command rebuilt only the general modules in a separate copy without a build cache. All 35 certificate computations took place in the main project.
+The following command built the general modules separately in a copy with no build cache.
 
 ```sh
 lake build Renju:shared Cases.Backend:dynlib Upper.Entry Upper.Strategy
@@ -39,7 +37,7 @@ lake build Renju:shared Cases.Backend:dynlib Upper.Entry Upper.Strategy
 
 **Final verification**
 
-From 21:44:04 to 21:46:35, the following command reused the 35 completed computations, built the final theorems and ran the dependency audit, kernel replay and regression tests. This interval excludes the original certificate computations. [audit.txt](audit.txt) and [replay.txt](replay.txt) are excerpts from the [full output](reproduction.txt).
+Final verification ran from 21:44:04 to 21:46:35 (2 min 31 s). It reused the 35 completed computations, built the final theorems and ran the dependency audit, kernel replay and regression tests. [audit.txt](audit.txt) and [replay.txt](replay.txt) are excerpts from the [full output](reproduction.txt).
 
 ```sh
 python tools/build.py -j 4 --group 4 --logs logs/release
@@ -47,6 +45,6 @@ python tools/build.py -j 4 --group 4 --logs logs/release
 
 ## Axiom dependencies and scope of replay
 
-[Audit.lean](../Audit.lean) inspects compiled declarations and uses `#print axioms` to list the dependencies of the three final theorems. Each theorem depends on the same set of axioms, comprising `propext`, `Classical.choice`, `Quot.sound` and 35 `native_decide` results, one per book. Sixteen key results, including the theorem covering all White 2 points, rely only on subsets of the three standard axioms.
+[Audit.lean](../Audit.lean) uses `#print axioms` to list the dependencies of the three final theorems. Each depends on `propext`, `Classical.choice`, `Quot.sound` and the same 35 `native_decide` results, one per book. Sixteen key results, including coverage of all White 2 points, rely only on subsets of the three standard axioms.
 
-`leanchecker --fresh` replays declarations in an empty environment. It accepts the native computation results as axioms without recomputing them. The certificate computations therefore still require trust in the Lean compiler and native runtime. Regression tests, conversion software and execution logs play no role in the logical derivation.
+`leanchecker --fresh` replays declarations in an empty environment. It accepts the 35 native results as axioms without recomputing them. These computations require trust in the Lean compiler and native runtime.

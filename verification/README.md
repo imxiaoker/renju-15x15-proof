@@ -4,19 +4,19 @@
 
 2026年12月16日
 
-原始62卷证书与网页策略的复验结果一致。黑一H8后，黑方能应对全部合法白着，最迟在第35手恰好成五。**35是这套策略的最坏终局手数。** 证明这一上界不需要排除其他更快的策略。要断定35为最短，还需证明不存在33手内必胜的黑方策略。
+**黑一H8后，这套策略对任意合法白应都能恰五获胜，最晚在第35手结束。** 原始62卷证书的重放和网页策略的独立复核得到相同结果。
 
-## 规则和范围
+## 棋规
 
-棋盘为15×15。双方从空盘交替落子，不换色、不停着。黑一和最后一手均计入手数。黑方至多落18子，白方至多落17子。白方可下任一空点，五连和长连都胜。黑方恰五立即胜，优先于同手禁手。未成恰五时，长连、四四、三三为禁手。判断活三时，延伸点不得同时成五，还要递归检查该着是否合法。
+双方从15×15空盘交替落子，不换色、不停着。每落一子计一手。白方可下在任一空点，五连或长连均胜。黑方恰五立即胜，否则长连、四四和三三均为禁手。活三须能合法延伸为活四，延伸手不能同时成五，其合法性按同一规则递归判定。参见[国际连珠联盟规则](https://www.renju.net/rifrules/)。
 
-上游额外限定黑着的生成区域和18个固定着。这些条件仅限制黑方，放宽后仍可沿用同一策略。第二套检查器不要求这些额外限制。允许停着或采用[竞赛开局流程](https://www.renju.net/starting/)会改变可选行动，详见[国际连珠联盟规则第3、5、9、12条](https://www.renju.net/rifrules/)。局部战术中的虚拟白停着不能代替每个局面的真实停着分支。
+上游搜索限制了黑方的选点区域，并指定了18个黑着。独立检查器按上述棋规验证同一策略，不附加这两项搜索限制。
 
-## 证据及时间
+## 复核材料
 
-- [Wágner与Virág（2001）](https://doi.org/10.3233/ICG-2001-24104)报告了连珠先手胜。[2002年综述第290页](https://web.mit.edu/6.034/wwwbob/GamesSolved.pdf#page=14)记载的47手线路没有确定最短手数。
-- [Little Golem旧帖](https://littlegolem.net/jsp/forum/topic2.jsp?forum=70&topic=193)的索引摘要显示，SigmoidHzy于2024年10月21日提过15路连珠的35手结果。旧链接现跳转至首页，该摘要只作历史线索。[fiss-vinbows于2026年7月31日的文章](https://fiss-vinbows.jp/【連珠必勝定石】黒番が最短で勝てる手数は35手？/)展示了花月和浦月的35手例子。单条线路无法证明其他白应同样能在时限内取胜。
-- [pphy96826-coder的证书提交](https://github.com/pphy96826-coder/Renju/commit/67858f532157aecce3d9a94d12b5cdbd08fe48db)记录于北京时间2026年12月13日02:31:52。提交时间不能单独确定仓库首次公开时间。复核固定在[版本f19fe937](https://github.com/pphy96826-coder/Renju/tree/f19fe9375dfe5fbef5b61722b6fccf0f656913cc)，对应[证明摘要](https://github.com/pphy96826-coder/Renju/blob/f19fe9375dfe5fbef5b61722b6fccf0f656913cc/proof/Summary-v80.md)、[原重放器](https://github.com/pphy96826-coder/Renju/blob/f19fe9375dfe5fbef5b61722b6fccf0f656913cc/proof/work/v77/fastverify78/replay.cpp)、[开局分表](https://github.com/pphy96826-coder/Renju/blob/f19fe9375dfe5fbef5b61722b6fccf0f656913cc/proof/Openings-v80.csv)和[交互棋谱](https://pphy96826-coder.github.io/Renju/)。
+策略和棋谱来自[pphy96826-coder的H8证明谱v80](https://github.com/pphy96826-coder/Renju/tree/f19fe9375dfe5fbef5b61722b6fccf0f656913cc)，采用[CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)许可。复核使用的提交和文件摘要见文末。
+
+[证明摘要](https://github.com/pphy96826-coder/Renju/blob/f19fe9375dfe5fbef5b61722b6fccf0f656913cc/proof/Summary-v80.md) [原重放器](https://github.com/pphy96826-coder/Renju/blob/f19fe9375dfe5fbef5b61722b6fccf0f656913cc/proof/work/v77/fastverify78/replay.cpp) [开局分表](https://github.com/pphy96826-coder/Renju/blob/f19fe9375dfe5fbef5b61722b6fccf0f656913cc/proof/Openings-v80.csv) [交互棋谱](https://pphy96826-coder.github.io/Renju/)
 
 ## 复验结果
 
@@ -24,35 +24,37 @@
 | --- | --- |
 | 原始证书 | `make test`和`make verify JOBS=4`均通过。198个文件通过完整性检查，62卷共12,335,744条决策记录。全量复验耗时126.203秒。 |
 | 开局覆盖 | 白二共有224个落点，按对称分成35类。每类固定黑三，覆盖222个白四。7,770个代表局面对应49,728个实际组合。 |
-| 主重放器 | 对每个分卷检查黑着合法性、白方是否能先胜和最坏手数。`--sample`用于额外的裁判对照，不限制主重放的覆盖范围。 |
-| 第二套检查器 | 18类最迟第35手结束，13类至第33手，4类至第31手。能到达第35手的白四起点有108个代表局面，对应664个实际组合。 |
-| 终局棋序 | 合计7,376,459,620,884条，其中884,633,856条止于第35手。不同落子顺序分别计数，计数不表示实战概率。 |
+| 主重放器 | 逐卷检查黑着合法性、白方能否先胜和最坏手数。`--sample`仅用于额外的裁判对照。 |
+| 独立检查器 | 18类最迟在第35手结束，13类在第33手，4类在第31手。可到达第35手的白四起点有108个代表局面，对应664个实际组合。 |
+| 终局棋序 | 共7,376,459,620,884条，其中884,633,856条止于第35手。不同落子顺序分别计数。 |
 | 规则与运行检查 | 9个指定局面符合预期。30,000个随机棋盘各取10个候选着，合计300,000次对照。普通着、恰五、禁手三种分类与原裁判全部一致。地址、未定义行为和标准库断言检查通过，未启用内存泄漏检测。 |
 | 数据变异测试 | 遗漏一个白四、黑五重复占H8、谎报第7手必胜的副本均被拒绝。将1,148,137个距离字节全部清零，结果不变。 |
 
-这里的棋序计数和分组统计来自C++复核。配套Lean定理证明胜负上界与策略存在性，不把这些计数作为前提。
+终局棋序和分组统计来自C++复核。配套Lean定理给出获胜手数上界并证明策略存在。
 
-## 第二套检查器的覆盖方法
+## 独立检查器如何覆盖白应
 
-检查器在参照上游项目后另行实现，复用了同一份策略数据。独立运行时不调用上游裁判、搜索或验证代码。它检查黑着是否合法，以及面对每种白应时黑方能否在时限内获胜。网页界面和不同编码之间的逐字节等价性不在检查范围内。
+独立检查器参照上游项目另行实现，读取同一份策略数据，自行判定黑着是否合法，并逐一检查每种白应下的获胜手数。
 
 1. 根据白二相对天元的行列距离重建对称类，核对各类大小。每类在白四落下之前已固定黑三。
 2. 沿四个方向计算包含新着的连续黑子，再考察两侧第一个空点。同一组棋子的多种成法只计一次。对可能形成活四的延伸着递归检查禁手。
 3. 逐点处理显式白应，其他空点进入默认分支。用集合表示一枚待定白子。出现两个集合时展开较小者，排除两子占同一点。禁手判断有歧义时，将待定白子放回每个可能位置重判。每步黑着后检查白方下一手能否成五。
 4. 进入即时胜分支时，重算黑棋所有合法成五点，核实待定白子和当前白应无法封死全部胜点。其余分支继续递归。总计访问80,437,524个分组节点，另作464,023次逐点禁手复判。
-5. 回溯时取每个黑着之后全部白应的最大终局手数。只有所有合法白应都满足时限，当前黑着才给出有效上界。
+5. 回溯时取所有合法白应中最晚的终局手数，核对是否在该节点的时限内。
 
 ## 离线重放
 
-在离线复核包中进入含`replay.py`的目录。需要Python 3.10或更高版本，以及支持C++17的GNU g++和libstdc++。记录中的环境为Ubuntu 26.04、GCC 15.2、Python 3.14.4。程序在临时目录编译，无需联网、棋力引擎或GPU。
+离线包保留了原始`strategy.h8`，`docs/index.html`仅含原网页的JSON配置。进入`replay.py`所在目录，用Python 3.10或更高版本、支持C++17的GNU g++和libstdc++执行下列命令。程序在临时目录编译。实测环境为Ubuntu 26.04、GCC 15.2和Python 3.14.4。
 
 ```sh
 python3 replay.py --controls
 ```
 
-`read.py`解包网页策略，`audit.cpp`检查策略，`control.py`在临时副本上执行变异测试。`logs/run.log`保存上游复验结果，`logs/independent.log`保存第二套检查器输出。`logs/controls.log`、`logs/sanitized.log`和`logs/diff.log`依次为变异测试、内存与未定义行为检查、裁判对照。额外的裁判对照需要把`diff.cpp`和上游的`proof/work/v77/fastverify78/replay.cpp`一起编译。
+`read.py`解包策略，`audit.cpp`检查着法，`control.py`在临时副本上进行变异测试。`logs/run.log`和`logs/independent.log`分别记录上游重放和独立复核。`logs/controls.log`、`logs/sanitized.log`和`logs/diff.log`依次记录变异测试、运行时检查和裁判对照。另做裁判对照时，需将`diff.cpp`与上游的`proof/work/v77/fastverify78/replay.cpp`一起编译。
 
-离线包不含62卷原始证书。如要复验这些分卷，在上游仓库的固定版本目录运行下列命令，并核对首条命令的输出。
+## 重放原始62卷
+
+在上游仓库检出下表所列提交，核对`git rev-parse HEAD`的输出后运行两条`make`命令。
 
 ```sh
 git rev-parse HEAD
@@ -65,5 +67,3 @@ make verify JOBS=4
 | Git提交 | `f19fe9375dfe5fbef5b61722b6fccf0f656913cc` |
 | `proof/SHA256SUMS`的SHA-256 | `8f734558bdb2cebc76e171ddf235af97939bad95527aa3b001a195b0719f615a` |
 | `docs/strategy.h8`的SHA-256 | `3a0a52e8db9bac70dc1073d5ccc5c5bb8696743edba8b2802e1f8ed25aa709b7` |
-
-策略与棋谱数据来自[pphy96826-coder / Renju](https://github.com/pphy96826-coder/Renju)的H8证明谱v80，按[CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)提供。离线包保留原`strategy.h8`。`docs/index.html`仅保留原网页的JSON配置，供校验程序读取。

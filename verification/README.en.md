@@ -4,55 +4,57 @@
 
 16 December 2026
 
-Replay of the 62 original proof volumes and verification of the published web strategy agree. After opening at H8, Black can answer every legal White move and complete an exact five by ply 35. **The latest finish for this particular strategy is ply 35.** A faster strategy could exist. Establishing optimality would also require ruling out every forced win by ply 33.
+**After H8, this strategy forces an exact five against every legal White defense. The latest win occurs on ply 35.** Replay of the 62 original certificate volumes and an independent check of the web strategy agree.
 
-## Rules and scope
+## Rules
 
-The players alternate placing one stone on an initially empty 15 × 15 board. Neither may swap colors or pass. The opening stone and the winning move both count. Black places at most 18 stones and White at most 17. White may play on any vacant point and wins with five or more in a row. An exact five wins immediately for Black, even if the same move also creates a forbidden pattern. Otherwise overlines, double-fours and double-threes are forbidden. An extension of a three may not simultaneously make five, and its legality is checked recursively.
+Players alternate placing stones on an empty 15 × 15 board, with no swaps or passes. Each stone counts as one ply. White may play on any vacant point and wins with five or more in a row. An exact five wins immediately for Black. Otherwise an overline, double-four or double-three is forbidden. A three must have a legal extension to a straight four that does not itself make five. The same rules apply recursively to that extension. See the [international rules](https://www.renju.net/rifrules/).
 
-The upstream search also restricts the region of play for Black and prescribes 18 Black moves. Removing constraints on Black leaves the strategy available. The second checker does not enforce those extra restrictions. Permitting passes or applying a [tournament opening procedure](https://www.renju.net/starting/) changes the available actions. See [sections 3, 5, 9 and 12 of the international rules](https://www.renju.net/rifrules/). A virtual pass in a local tactical test does not cover a real pass at every White turn.
+The upstream search limits where Black can play and prescribes 18 Black moves. The independent checker verifies the same strategy under the rules above without those search restrictions.
 
-## Evidence and chronology
+## Materials
 
-- [Wágner and Virág (2001)](https://doi.org/10.3233/ICG-2001-24104) reported a first-player win in Renju. The 47-ply line discussed on [page 290 of the 2002 survey](https://web.mit.edu/6.034/wwwbob/GamesSolved.pdf#page=14) did not establish the minimum winning length.
-- An indexed excerpt from a [Little Golem discussion](https://littlegolem.net/jsp/forum/topic2.jsp?forum=70&topic=193) attributes a 35-ply result for 15 × 15 Renju to SigmoidHzy on 21 October 2024. The old link now redirects to the home page, so the excerpt serves only as a historical lead. An [article by fiss-vinbows dated 31 July 2026](https://fiss-vinbows.jp/【連珠必勝定石】黒番が最短で勝てる手数は35手？/) gives 35-ply examples for the 花月 and 浦月 openings. One line alone cannot bound the length after every alternative defense.
-- The [certificate commit by pphy96826-coder](https://github.com/pphy96826-coder/Renju/commit/67858f532157aecce3d9a94d12b5cdbd08fe48db) is dated 13 December 2026 at 02:31:52 Beijing time. The commit timestamp alone cannot establish when the repository first became public. Verification used [revision f19fe937](https://github.com/pphy96826-coder/Renju/tree/f19fe9375dfe5fbef5b61722b6fccf0f656913cc). See the [proof summary](https://github.com/pphy96826-coder/Renju/blob/f19fe9375dfe5fbef5b61722b6fccf0f656913cc/proof/Summary-v80.md), [original replay program](https://github.com/pphy96826-coder/Renju/blob/f19fe9375dfe5fbef5b61722b6fccf0f656913cc/proof/work/v77/fastverify78/replay.cpp), [opening table](https://github.com/pphy96826-coder/Renju/blob/f19fe9375dfe5fbef5b61722b6fccf0f656913cc/proof/Openings-v80.csv) and [interactive strategy](https://pphy96826-coder.github.io/Renju/).
+The strategy and data come from [H8 v80 by pphy96826-coder](https://github.com/pphy96826-coder/Renju/tree/f19fe9375dfe5fbef5b61722b6fccf0f656913cc) under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). The final table identifies the revision and file digests.
+
+[Proof summary](https://github.com/pphy96826-coder/Renju/blob/f19fe9375dfe5fbef5b61722b6fccf0f656913cc/proof/Summary-v80.md) [Original replay program](https://github.com/pphy96826-coder/Renju/blob/f19fe9375dfe5fbef5b61722b6fccf0f656913cc/proof/work/v77/fastverify78/replay.cpp) [Opening table](https://github.com/pphy96826-coder/Renju/blob/f19fe9375dfe5fbef5b61722b6fccf0f656913cc/proof/Openings-v80.csv) [Interactive strategy](https://pphy96826-coder.github.io/Renju/)
 
 ## Results
 
 | Check | Result |
 | --- | --- |
 | Original certificates | `make test` and `make verify JOBS=4` passed. Integrity checks covered 198 files. The 62 volumes contain 12,335,744 decision records. Full verification took 126.203 seconds. |
-| Opening coverage | The 224 possible White moves at ply two form 35 symmetry classes. After fixing Black's third ply, each has 222 replies at ply four. The 7,770 representative positions account for 49,728 actual combinations. |
-| Main replay | The checker verified legal Black play, absence of an earlier White win and the worst-case move count in all volumes. `--sample` applies to a supplementary referee comparison and leaves full replay intact. |
-| Second checker | The latest finishes were ply 35 for 18 classes, ply 33 for 13 and ply 31 for 4. Of the starts after ply four, 108 representatives can reach ply 35, corresponding to 664 actual combinations. |
-| Terminal histories | Of 7,376,459,620,884 histories, 884,633,856 end at ply 35. Distinct move orders count separately. The counts do not give probabilities of occurrence in play. |
+| Opening coverage | The 224 possible White moves at ply two form 35 symmetry classes. For each representative, the strategy fixes Black’s move at ply three, leaving 222 replies at ply four. The 7,770 representative positions account for 49,728 actual combinations. |
+| Main replay | The replay checks every volume for legal Black moves, possible earlier White wins and the latest finish. Only the supplementary referee comparison uses `--sample`. |
+| Independent checker | The latest finish was ply 35 for 18 classes, ply 33 for 13 and ply 31 for 4. Of the positions after White 4, 108 representatives can reach ply 35, corresponding to 664 actual combinations. |
+| Terminal histories | Of 7,376,459,620,884 histories, 884,633,856 end at ply 35. Distinct move orders count separately. |
 | Rules and runtime checks | All 9 directed tests passed. On 30,000 random boards, 10 candidate moves each gave 300,000 comparisons. Both referees agreed on the three outcomes of ordinary move, exact five and foul. Address and undefined behavior sanitizers and standard library assertions passed with leak detection disabled. |
 | Mutated data | The checker rejected a missing White reply at ply four, a second stone on H8 at ply five and a false win at ply seven. Zeroing all 1,148,137 distance bytes left the result unchanged. |
 
-The history counts and group statistics come from the C++ checks. The accompanying Lean theorems establish the winning bound and the existence of a strategy without assuming those counts.
+The C++ replay counts the move sequences and groups the positions. The accompanying Lean theorems establish the winning bound and the existence of a strategy.
 
-## How the second checker covers White's moves
+## How the independent checker covers White’s replies
 
-The second checker was written after examining the upstream project and uses the same strategy data. In standalone runs it calls none of the upstream referee, search or verification code. It checks Black's legality and the winning bound against each White reply. The web interface and bytewise equivalence of the two encodings are outside its scope.
+The independent checker was implemented separately after reviewing the upstream project. It reads the same strategy data, applies its own referee and checks the winning bound against every legal White reply.
 
-1. Reconstruct the symmetry classes from the row and column offsets of White's second ply relative to the center. Check the size of each class. Black's third ply is fixed before White plays the fourth.
+1. Reconstruct the symmetry classes from the row and column offsets of White’s first stone relative to the center. Check the size of each class and fix Black’s move at ply three before considering White’s replies at ply four.
 2. Count the consecutive Black stones through the new move in four directions and examine the first empty point on each side. Count different completions of the same set of stones once. Check the legality of extensions to a straight four recursively.
 3. Handle listed White replies individually and send remaining vacant intersections to the default continuation. A set represents the possible locations of one unresolved White stone. If two sets arise, expand the smaller one and exclude collisions. Where the foul ruling is ambiguous, restore the unresolved stone at each possible location and check again. After every Black move, test whether White can win immediately.
 4. At a proposed immediate win, recompute every legal Black winning point and check that the unresolved White stone and the current reply cannot block them all. Recurse on the remaining branches. The run made 80,437,524 grouped node visits and 464,023 additional pointwise foul checks.
-5. At each Black move, take the latest finish over all White replies. The move establishes the bound only if every legal reply meets the deadline.
+5. On return from each branch, compare the latest finish over all legal White replies with the move budget at that node.
 
 ## Offline replay
 
-In the standalone verification kit, run the command below from the directory containing `replay.py`. It requires Python 3.10 or later, GNU g++ with C++17 support and libstdc++. The recorded run used Ubuntu 26.04, GCC 15.2 and Python 3.14.4. Compilation takes place in a temporary directory. Replay needs no network access, playing engine or GPU.
+The kit includes the original `strategy.h8` and retains only the JSON configuration from the web page in `docs/index.html`. Run the command below from the directory containing `replay.py` with Python 3.10 or later, GNU g++ with C++17 support and libstdc++. Compilation takes place in a temporary directory. The recorded run used Ubuntu 26.04, GCC 15.2 and Python 3.14.4.
 
 ```sh
 python3 replay.py --controls
 ```
 
-`read.py` unpacks the web strategy, `audit.cpp` checks it and `control.py` tests mutations on temporary copies. `logs/run.log` records the upstream replay and `logs/independent.log` the second checker's output. `logs/controls.log`, `logs/sanitized.log` and `logs/diff.log` record the mutation tests, sanitizer run and referee comparison respectively. The extra referee comparison requires compiling `diff.cpp` together with the upstream `proof/work/v77/fastverify78/replay.cpp`.
+`read.py` unpacks the strategy, `audit.cpp` checks the moves and `control.py` tests mutations on temporary copies. `logs/run.log` and `logs/independent.log` record the upstream replay and independent check. `logs/controls.log`, `logs/sanitized.log` and `logs/diff.log` cover mutation tests, runtime checks and referee comparison respectively. To repeat the referee comparison, compile `diff.cpp` with the upstream `proof/work/v77/fastverify78/replay.cpp`.
 
-The offline kit omits the original 62 volumes. To replay them, check out the pinned upstream revision, run the following commands there and compare the first output with the commit below.
+## Replaying the 62 original volumes
+
+Check out the upstream revision listed below. Compare the output of `git rev-parse HEAD` with the commit in the table before running the two `make` commands.
 
 ```sh
 git rev-parse HEAD
@@ -65,5 +67,3 @@ make verify JOBS=4
 | Git commit | `f19fe9375dfe5fbef5b61722b6fccf0f656913cc` |
 | SHA-256 of `proof/SHA256SUMS` | `8f734558bdb2cebc76e171ddf235af97939bad95527aa3b001a195b0719f615a` |
 | SHA-256 of `docs/strategy.h8` | `3a0a52e8db9bac70dc1073d5ccc5c5bb8696743edba8b2802e1f8ed25aa709b7` |
-
-The strategy and game data are from H8 v80 by [pphy96826-coder / Renju](https://github.com/pphy96826-coder/Renju), under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). The kit retains the original `strategy.h8`. Only the JSON configuration from the upstream page is included in `docs/index.html` for the verifier.

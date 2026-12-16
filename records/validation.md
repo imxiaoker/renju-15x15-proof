@@ -2,9 +2,7 @@
 
 # 连珠35手上界验证记录
 
-2026-12-16，[Upper.lean](../Upper.lean)中的三个定理均通过Lean编译。`upper35`以剩余手数递归表述上界，`renju35`使用棋盘坐标和禁手规则，`strategy35`给出同一黑方策略对任意合法白方策略的获胜保证。
-
-棋盘为15×15，黑一固定H8，黑方有禁手，双方不交换、不停着。35手计入双方落子，包含首手和终局一手。证明未确定最短必胜手数，也未涉及其他开局协议。
+2026年12月16日，Lean验证了[Upper.lean](../Upper.lean)中的`upper35`、`renju35`和`strategy35`。H8开局的规则和定理陈述见[项目说明](../README.md)。
 
 ## 环境与结果
 
@@ -21,19 +19,19 @@
 | 规则与异常输入 | 16,008组定向及随机规则对照、18项边界及棋谱变异测试全部通过 | [regression.txt](regression.txt) |
 | 定理引用 | [tests/Use.lean](../tests/Use.lean)导入`Upper`，用`#check`检查三个定理的类型，验证两个引用示例，并用`#print axioms`列出六个通用结果的公理依赖 | [use.txt](use.txt) |
 
-[proof.sha256](proof.sha256)记录了57个文件的摘要，涵盖证明源码、审计程序和构建配置。棋谱摘要及转换步骤见[SHA256SUMS](../data/SHA256SUMS)和[数据来源](../data/PROVENANCE.md)。比对记录中的`<upstream>`指固定提交对应的上游仓库根目录，例如`../upstream-renju`。
+[proof.sha256](proof.sha256)记录57个证明、审计和配置文件的摘要。棋谱摘要及转换步骤见[校验清单](../data/SHA256SUMS)和[数据来源](../data/PROVENANCE.md)。
 
 ## 构建与计时
 
-**证书计算**　主项目从20:58:02至21:44:01完成全部35组计算，首尾相距45分59秒。首批部分任务因内存压力中止，随后按剩余可提交内存调节并发量，分批重算，所有中止项均已通过。[cases.csv](cases.csv)仅列最终成功的构建。`setup_local`和`olean_local`分别取自对应配置文件与编译产物的最后写入时间，两者之差近似表示单组耗时。Lake报告的时间可能包含等待同批其他任务的时间。
+**证书计算**　35组计算从20:58:02到21:44:01，共45分59秒。首批部分任务因内存不足中止，调低并发后分批重算通过。[cases.csv](cases.csv)只列每组最终成功的构建。`setup_local`和`olean_local`分别记录配置文件和编译产物的最后写入时间，差值为单组耗时的近似值。Lake计时可能包含等待同批任务的时间。
 
-**通用证明**　另在不带编译缓存的副本中执行以下命令，仅重建通用部分。35组证书计算均在主项目内完成。
+**通用证明**　在无编译缓存的副本中单独构建通用模块。
 
 ```sh
 lake build Renju:shared Cases.Backend:dynlib Upper.Entry Upper.Strategy
 ```
 
-**最终复查**　21:44:04至21:46:35，以下命令复用已完成的35组计算，构建总定理并运行依赖审计、内核重放和回归测试。此时段不含从零计算棋谱的时间。[audit.txt](audit.txt)与[replay.txt](replay.txt)摘自这次运行的[完整输出](reproduction.txt)。
+**最终复查**　21:44:04至21:46:35，复用已完成的35组计算，构建总定理并执行依赖审计、内核重放及回归测试，共2分31秒。[audit.txt](audit.txt)和[replay.txt](replay.txt)摘自[完整输出](reproduction.txt)。
 
 ```sh
 python tools/build.py -j 4 --group 4 --logs logs/release
@@ -41,6 +39,6 @@ python tools/build.py -j 4 --group 4 --logs logs/release
 
 ## 公理依赖与重放范围
 
-[Audit.lean](../Audit.lean)检查编译后的声明，并通过`#print axioms`列出三个最终定理的公理依赖。三者依赖集合相同，均为`propext`、`Classical.choice`、`Quot.sound`和35条`native_decide`计算结果，每份棋谱一条。包括白二覆盖定理在内的16个关键结果只依赖前三项常规公理的子集。
+[Audit.lean](../Audit.lean)用`#print axioms`列出三个总定理的依赖。三者共用`propext`、`Classical.choice`、`Quot.sound`和35个`native_decide`结果，每份棋谱对应一个结果。包括白二覆盖定理在内的16个关键结果只依赖前三项常规公理的子集。
 
-`leanchecker --fresh`从空环境重放声明，将这些原生计算结果作为公理接受，重放期间不重新求值。因此证书计算仍需信任Lean编译器和原生运行环境。回归测试、数据转换程序和运行日志均不参与逻辑推导。
+`leanchecker --fresh`从空环境重放声明，将这35个原生计算结果作为公理接受，不重新求值。这些计算需要信任Lean编译器和原生运行环境。

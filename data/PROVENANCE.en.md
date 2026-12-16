@@ -1,12 +1,12 @@
 [中文](PROVENANCE.md) [English](PROVENANCE.en.md) [Project overview](../README.en.md)
 
-# H8 proof book v80 — data sources and encoding
+# Sources and encoding of the H8 v80 proof book
 
 ## Original strategy and license
 
-The strategy comes from *H8 证明谱 v80* (H8 proof book v80), published by [pphy96826-coder / Renju](https://github.com/pphy96826-coder/Renju) at commit [f19fe9375dfe5fbef5b61722b6fccf0f656913cc](https://github.com/pphy96826-coder/Renju/tree/f19fe9375dfe5fbef5b61722b6fccf0f656913cc). The data in this directory retain the [Creative Commons Attribution 4.0 International license](https://creativecommons.org/licenses/by/4.0/). See the [license text](CC-BY-4.0.txt) and [upstream attribution and licensing terms](https://github.com/pphy96826-coder/Renju/blob/f19fe9375dfe5fbef5b61722b6fccf0f656913cc/README.md).
+The strategy comes from [H8 v80 by pphy96826-coder](https://github.com/pphy96826-coder/Renju) at commit [f19fe9375dfe5fbef5b61722b6fccf0f656913cc](https://github.com/pphy96826-coder/Renju/tree/f19fe9375dfe5fbef5b61722b6fccf0f656913cc). The data retain the [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) license. See the [license text](CC-BY-4.0.txt) and [upstream attribution](https://github.com/pphy96826-coder/Renju/blob/f19fe9375dfe5fbef5b61722b6fccf0f656913cc/README.md).
 
-The upstream [strategy compiler](https://github.com/pphy96826-coder/Renju/blob/f19fe9375dfe5fbef5b61722b6fccf0f656913cc/viewer/README.md) compiled 62 certificate volumes into a web version of the strategy. The conversion here extracts the JSON opening table, decompresses the strategy, selects the reachable subgraph for each representative first White move, reorders records, rewrites addresses and drops the original ply counts. Both conversion and edge comparison start from the published web strategy. These steps do not execute upstream code or browser scripts. They do not replay the 62 original volumes.
+The upstream [strategy compiler](https://github.com/pphy96826-coder/Renju/blob/f19fe9375dfe5fbef5b61722b6fccf0f656913cc/viewer/README.md) converted 62 certificate volumes into a web strategy. Packing and edge comparison read the JSON opening table and compressed strategy file directly. For each representative White reply, the packer extracts the reachable subgraph, reorders records, rewrites addresses and drops the original ply counts. The [independent verification report](../verification/README.en.md) covers replay of the 62 volumes.
 
 | Upstream input | SHA-256 |
 | --- | --- |
@@ -20,7 +20,7 @@ Black plays H8 on ply 1. White 2, Black 3 and White 4 denote plies 2, 3 and 4 of
 
 The upstream strategy has 1,148,137 entries. ID 0 denotes an immediate win on Black’s next move. The White 4 branches for the representatives reach 1,143,863 distinct nonzero IDs, leaving 4,273 entries unused.
 
-[orientations.csv](orientations.csv) gives the representative, orientation code and Black 3 response for each of the 224 actual White 2 points. From low to high, the three bits of the orientation code control transposition, left–right reflection and top–bottom reflection, in that order. When multiple orientations map a representative to the same White 2 point, the smallest code determines Black 3 and remains fixed for the rest of the game. Fourteen classes have 4 orientations each, and 21 have 8 each. With 222 empty points after Black 3, the books cover 224 × 222 = 49,728 White 2 and White 4 pairs. The checker verifies each orientation on the actual board, without assuming that symmetries preserve the forbidden-move rules.
+[orientations.csv](orientations.csv) lists the representative, orientation code and Black 3 response for each of the 224 White 2 points. From low to high, the three bits control transposition, left–right reflection and top–bottom reflection. If several orientations map the representative to the same point, the smallest code determines Black 3 and stays fixed throughout the game. Fourteen classes have 4 orientations each and 21 have 8 each. The 222 vacant points after Black 3 give 224 × 222 = 49,728 White 2 and White 4 pairs.
 
 [SHA256SUMS](SHA256SUMS) covers the 35 binary files, the index and the license text. The SHA-256 digest of the manifest itself is `d8aeba32e4a2f25aa2b75565e3f68541ae47129d02f3b3706b6263bddf577fab`.
 
@@ -39,7 +39,7 @@ The root exception table starts at offset 6 and lists all 222 White 4 points. Th
 
 ## Reproducing the checks
 
-Run the following commands from the project root with Python 3.10 or later. The local book checks, Lean case-file comparisons and workload estimates use only the Python standard library and require no upstream checkout.
+From the project root, run these commands to check the books and Lean case files and estimate the workload. The scripts use only the standard library of Python 3.10 or later.
 
 ```sh
 python tools/audit_books.py
@@ -47,9 +47,9 @@ python tools/generate_cases.py --check
 python tools/estimate_cases.py
 ```
 
-[forecast.csv](forecast.csv) orders the classes by decreasing estimated visits across all orientations. The estimate treats every explicit White reply as playable and ignores the possibility that a later reply rules out a candidate point for an earlier White stone. It predicts 483,450,352 visits in total, about 93.68 times the estimate for all four orientations of A15 combined.
+[forecast.csv](forecast.csv) ranks the classes by estimated visits across all orientations. The estimate treats every explicit White reply as playable and ignores the possibility that later replies rule out candidate points for an earlier White stone. The estimated total is 483,450,352 visits.
 
-To compare the books against the upstream strategy, check out the specified commit in the adjacent directory `../upstream-renju`.
+To compare against the upstream strategy, check out the pinned revision in `../upstream-renju`.
 
 ```sh
 git clone https://github.com/pphy96826-coder/Renju.git ../upstream-renju
@@ -58,12 +58,10 @@ python tools/pack_books.py ../upstream-renju --check
 python tools/audit_books.py --source ../upstream-renju
 ```
 
-`pack_books.py` orders the reachable records by upstream ID and compares the regenerated files byte for byte. `audit_books.py` independently parses the files, checks record boundaries and addresses, and follows all 222 White 4 branches in each book to compare Black moves, White replies and successors. Both checks passed. In the [comparison log](../records/source-comparison.txt), `<upstream>` stands for the root of the upstream repository at the pinned commit, `../upstream-renju` in this example.
+`pack_books.py` orders reachable records by upstream ID and compares the regenerated files byte for byte. `audit_books.py` independently checks record boundaries and addresses, then follows all 222 White 4 branches in each book to compare Black moves, White replies and successors. In the [comparison log](../records/source-comparison.txt), `<upstream>` denotes the upstream repository root.
 
-To update the books or Lean case files, run `pack_books.py` or `generate_cases.py` respectively without `--check`. Rebuild the affected cases in a directory without cached artifacts after changing any input.
+To regenerate books or case modules, run `pack_books.py` or `generate_cases.py` respectively without `--check`, then start a clean build.
 
-## Role of the data in the proof
+## Embedding the books in Lean
 
-During Lean elaboration, [`book%`](../Renju/Embed.lean) encodes a book as a string literal and checks that decoding recovers every byte of the file. The [checker](../Renju/Check.lean) treats all bytes, addresses and orientations as untrusted input. The theorem imposes no additional restrictions on Black’s play such as the prescribed moves and move-generation region used upstream.
-
-The bound follows from the soundness of the checker and the results of the certificate computations. The proof does not depend on the conversion software, file digests, original ply counts or estimated visits. The use of `native_decide` for the certificate computations requires trust in the Lean compiler and native runtime. See the [verification record](../records/validation.en.md).
+During elaboration, [`book%`](../Renju/Embed.lean) embeds each book as a string literal and checks the decoded bytes against the original file. The [checker](../Renju/Check.lean) follows the recorded addresses and checks the moves on the oriented board. See the [verification record](../records/validation.en.md) for certificate computations and axiom dependencies.

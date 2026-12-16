@@ -4,9 +4,9 @@
 
 ## 原始策略与许可
 
-[pphy96826-coder / Renju](https://github.com/pphy96826-coder/Renju)发布的「H8证明谱v80」是本项目的策略来源。所用版本为[f19fe9375dfe5fbef5b61722b6fccf0f656913cc](https://github.com/pphy96826-coder/Renju/tree/f19fe9375dfe5fbef5b61722b6fccf0f656913cc)。本目录的数据沿用[知识共享署名4.0国际许可协议（CC BY 4.0）](https://creativecommons.org/licenses/by/4.0/)，详见[许可全文](CC-BY-4.0.txt)和[原项目署名与授权](https://github.com/pphy96826-coder/Renju/blob/f19fe9375dfe5fbef5b61722b6fccf0f656913cc/README.md)。
+本项目使用[pphy96826-coder发布的H8证明谱v80](https://github.com/pphy96826-coder/Renju)，固定版本为[f19fe9375dfe5fbef5b61722b6fccf0f656913cc](https://github.com/pphy96826-coder/Renju/tree/f19fe9375dfe5fbef5b61722b6fccf0f656913cc)。棋谱数据沿用[CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)许可，详见[许可全文](CC-BY-4.0.txt)及[上游署名与授权](https://github.com/pphy96826-coder/Renju/blob/f19fe9375dfe5fbef5b61722b6fccf0f656913cc/README.md)。
 
-上游的[策略编译器](https://github.com/pphy96826-coder/Renju/blob/f19fe9375dfe5fbef5b61722b6fccf0f656913cc/viewer/README.md)将62卷原始证书编译为网页策略。本项目从网页提取JSON开局表，解压策略文件，按白二落点选取可达子图，重排记录并重新编码地址，省去原有的手数标注。打包和逐边比对均从已发布的网页策略开始，期间不执行网页脚本或上游程序，也不重放62卷原始证书。
+上游[策略编译器](https://github.com/pphy96826-coder/Renju/blob/f19fe9375dfe5fbef5b61722b6fccf0f656913cc/viewer/README.md)将62卷原始证书编译为网页策略。打包与逐边比对直接读取网页的JSON开局表和压缩策略文件。打包时按白二代表点提取可达子图，重排记录、重编地址并去掉原手数标注。原始62卷的重放见[独立复核报告](../verification/README.md)。
 
 | 上游输入 | SHA-256 |
 | --- | --- |
@@ -20,7 +20,7 @@
 
 上游策略共1,148,137项。编号0表示黑方下一手可立即取胜。从各代表点对应的白四分支可抵达1,143,863个不同的非零编号，其余4,273项未使用。
 
-[orientations.csv](orientations.csv)记录224个实际白二落点各自的代表点、方向码和黑三应着。方向码的最低三位从低到高依次控制行列互换、左右镜像、上下镜像。若多个方向把代表点映射到同一白二，选取最小方向码。该方向同时确定黑三，并沿用至终局。14类各有4个方向，21类各有8个方向。黑三后尚有222个空点，合计覆盖224 × 222 = 49,728种白二和白四组合。检查器按各方向在实际棋盘上验证着法，无需假定对称变换保持禁手判定。
+[orientations.csv](orientations.csv)列出224个白二落点各自的代表点、方向码和黑三应着。方向码最低三位从低到高依次控制行列互换、左右镜像和上下镜像。若有多个方向可将代表点映射到同一白二，取最小方向码。该方向确定黑三并沿用至终局。14类各有4个方向，21类各有8个方向。黑三后有222个空点，共覆盖224×222=49,728种白二、白四组合。
 
 [SHA256SUMS](SHA256SUMS)收录35份二进制文件、索引和许可文本的摘要。清单本身的SHA-256为`d8aeba32e4a2f25aa2b75565e3f68541ae47129d02f3b3706b6263bddf577fab`。
 
@@ -39,7 +39,7 @@
 
 ## 复核方法
 
-在项目根目录运行以下命令。Python 3.10及以上版本的标准库即可完成本地棋谱、Lean案例文件和工作量估计的复核，无需上游仓库。
+在项目根目录运行以下命令，核对棋谱、检查Lean案例文件并估算工作量。脚本只用Python 3.10或更高版本的标准库。
 
 ```sh
 python tools/audit_books.py
@@ -47,9 +47,9 @@ python tools/generate_cases.py --check
 python tools/estimate_cases.py
 ```
 
-[forecast.csv](forecast.csv)按各类所有方向的估计访问总数降序排列。估计将各条显式白应视为可下，并忽略后续白应可能排除先前白子候选点的影响。全盘估计有483,450,352次访问，约为A15四个方向总数的93.68倍。
+[forecast.csv](forecast.csv)按各类所有方向的预计访问次数之和降序排列。估算时将显式白应均视为可下，忽略后续白应对先前白子候选点的排除，预计共访问483,450,352次。
 
-如需与上游比对，可将指定版本检出至相邻目录`../upstream-renju`。
+与上游比对时，将固定版本检出到相邻目录`../upstream-renju`。
 
 ```sh
 git clone https://github.com/pphy96826-coder/Renju.git ../upstream-renju
@@ -58,12 +58,10 @@ python tools/pack_books.py ../upstream-renju --check
 python tools/audit_books.py --source ../upstream-renju
 ```
 
-`pack_books.py`按上游编号排列可达记录，逐字节比对重新生成的文件。`audit_books.py`独立解析文件，核对记录边界和地址，再从每份棋谱的222个白四分支出发，逐项比对黑着、白应和后继。两项检查均已通过。[比对记录](../records/source-comparison.txt)中的`<upstream>`指固定提交对应的上游仓库根目录，即上例的`../upstream-renju`。
+`pack_books.py`按上游编号排列可达记录，逐字节核对重建文件。`audit_books.py`独立解析记录边界和地址，从每份棋谱的222个白四分支逐边核对黑着、白应与后继。[比对记录](../records/source-comparison.txt)中的`<upstream>`指上游仓库根目录。
 
-要更新棋谱或Lean案例文件，分别运行`pack_books.py`或`generate_cases.py`并去掉`--check`。修改输入后应在无旧缓存的目录重新编译相应案例。
+更新棋谱或Lean案例时，分别去掉`pack_books.py`或`generate_cases.py`命令中的`--check`，重新生成文件后从干净目录构建。
 
-## 数据与证明
+## 棋谱如何进入Lean
 
-[`book%`](../Renju/Embed.lean)在Lean展开时把棋谱编码为字符串字面量，再将解码结果与原文件逐字节核对。[检查器](../Renju/Check.lean)仍将字节、地址和方向视为待验证的输入。原策略对黑方另设的固定着和生成范围不属于上界定理的规则。
-
-上界的逻辑依据是检查器的可靠性证明及各份证书的计算结果。数据转换程序、文件摘要、原手数标注和访问数估计均不参与推导。证书计算使用`native_decide`，需信任Lean编译器和原生运行环境。详见[验证记录](../records/validation.md)。
+[`book%`](../Renju/Embed.lean)在展开源码时将棋谱嵌入字符串字面量，解码后与原文件逐字节核对。[检查器](../Renju/Check.lean)按记录地址和棋盘方向读取着法，逐步检验策略。证书计算及公理依赖见[验证记录](../records/validation.md)。
