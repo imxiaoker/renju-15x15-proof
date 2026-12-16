@@ -1,0 +1,25 @@
+Normal, win, overline, double-four, double-three: [13216, 1187, 1150, 363, 92]
+'Renju.safe_sound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Renju.foul' depends on axioms: [propext, Quot.sound]
+'Renju.fastSafe_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+Local windows: 2860 fives, 3000 sixes, 2000 straights
+Passed 16008 random and targeted cases
+PASS empty book
+PASS White on the center
+PASS White outside the board
+PASS Black on the center twice
+PASS Black on White
+PASS Black outside the board
+PASS all White 4 exceptions removed
+PASS first exception points to the root
+PASS first exception points outside the book
+PASS truncated first record
+PASS no budget
+PASS White can win now
+PASS White threat with variable stone
+PASS White overline wins
+PASS Black overline forbidden
+PASS five cannot wrap a row
+PASS immediate win can be blocked
+PASS one of three winning points survives
+PASS independent referee and rejection tests

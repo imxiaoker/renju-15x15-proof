@@ -1,0 +1,7 @@
+.lake/
+build-logs/
+/logs/
+__pycache__/
+*.pyc
+*.zip
+*.zip.sha256

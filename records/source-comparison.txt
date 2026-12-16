@@ -1,0 +1,44 @@
+Input f19fe9375dfe5fbef5b61722b6fccf0f656913cc
+python -B tools/pack_books.py <upstream> --check
+A15.bin Black 3 I7 28639 records 454864 bytes
+B15.bin Black 3 I7 28629 records 455566 bytes
+C15.bin Black 3 I7 30942 records 493627 bytes
+D15.bin Black 3 I7 33554 records 541631 bytes
+E15.bin Black 3 I7 30994 records 504555 bytes
+F15.bin Black 3 I7 31390 records 510307 bytes
+G15.bin Black 3 I7 33313 records 545614 bytes
+H15.bin Black 3 I7 31151 records 512268 bytes
+B14.bin Black 3 I7 32312 records 517569 bytes
+C14.bin Black 3 I7 33368 records 538697 bytes
+D14.bin Black 3 I7 34890 records 563915 bytes
+E14.bin Black 3 I7 41507 records 672584 bytes
+F14.bin Black 3 I7 34760 records 561937 bytes
+G14.bin Black 3 I7 39975 records 653280 bytes
+H14.bin Black 3 I7 36710 records 601047 bytes
+C13.bin Black 3 I7 44668 records 733969 bytes
+D13.bin Black 3 I7 50225 records 830450 bytes
+E13.bin Black 3 I7 46580 records 766805 bytes
+F13.bin Black 3 I7 53972 records 893141 bytes
+G13.bin Black 3 I7 50576 records 838697 bytes
+H13.bin Black 3 I7 44907 records 740928 bytes
+D12.bin Black 3 I7 55877 records 934674 bytes
+E12.bin Black 3 I7 65541 records 1088486 bytes
+F12.bin Black 3 I7 65163 records 1067696 bytes
+G12.bin Black 3 I7 55135 records 918168 bytes
+H12.bin Black 3 I7 51626 records 852755 bytes
+E11.bin Black 3 I7 62431 records 999616 bytes
+F11.bin Black 3 I7 63473 records 1053262 bytes
+G11.bin Black 3 I9 62031 records 994280 bytes
+H11.bin Black 3 H6 69467 records 1126804 bytes
+F10.bin Black 3 J8 76575 records 1215372 bytes
+G10.bin Black 3 H7 71563 records 1157840 bytes
+H10.bin Black 3 G7 95219 records 1539188 bytes
+G9.bin Black 3 G7 192768 records 3182013 bytes
+H9.bin Black 3 I9 292767 records 5072292 bytes
+PASS 35 books, 34133897 bytes, 1143863 distinct nonzero upstream record IDs
+SHA256SUMS d8aeba32e4a2f25aa2b75565e3f68541ae47129d02f3b3706b6263bddf577fab
+python -B tools/audit_books.py --source <upstream>
+PASS 35 books, 34133897 bytes, 2072698 records including 35 roots
+PASS edge comparison, 1143863 distinct nonzero upstream IDs
+python -B tools/generate_cases.py --check
+PASS 35 case modules, 224 distinct oriented White 2, 49728 White 4

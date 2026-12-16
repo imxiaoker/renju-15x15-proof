@@ -1,0 +1,282 @@
+PASS 57 pinned Lean and project files, 35 case proofs with one native_decide each
+PASS source screen, no forbidden tokens in theorem sources
+PASS 35 books, 34133897 bytes, 2072698 records including 35 roots
+PASS 35 case modules, 224 distinct oriented White 2, 49728 White 4
+Build completed successfully (61 jobs).
+2026-12-16T21:44:08 start ['H9', 'F11', 'G13', 'G9'] pid 82532 free commit MiB 22691
+2026-12-16T21:44:09 end ['H9', 'F11', 'G13', 'G9'] exit 0
+2026-12-16T21:44:09 start ['E12', 'F12', 'G10', 'G12'] pid 106068 free commit MiB 22717
+2026-12-16T21:44:10 end ['E12', 'F12', 'G10', 'G12'] exit 0
+2026-12-16T21:44:10 start ['H10', 'E13', 'G11', 'F13'] pid 119908 free commit MiB 22427
+2026-12-16T21:44:11 end ['H10', 'E13', 'G11', 'F13'] exit 0
+2026-12-16T21:44:11 start ['D13', 'E14', 'G14', 'F14'] pid 90552 free commit MiB 22505
+2026-12-16T21:44:12 end ['D13', 'E14', 'G14', 'F14'] exit 0
+2026-12-16T21:44:12 start ['E15', 'F15', 'G15', 'D15'] pid 58416 free commit MiB 22456
+2026-12-16T21:44:13 end ['E15', 'F15', 'G15', 'D15'] exit 0
+2026-12-16T21:44:13 start ['D14', 'C14', 'C15', 'F10'] pid 32316 free commit MiB 22526
+2026-12-16T21:44:14 end ['D14', 'C14', 'C15', 'F10'] exit 0
+2026-12-16T21:44:14 start ['B15', 'E11', 'H11', 'D12'] pid 3752 free commit MiB 22484
+2026-12-16T21:44:15 end ['B15', 'E11', 'H11', 'D12'] exit 0
+2026-12-16T21:44:15 start ['H13', 'H12', 'H14', 'C13'] pid 6128 free commit MiB 22155
+2026-12-16T21:44:16 end ['H13', 'H12', 'H14', 'C13'] exit 0
+2026-12-16T21:44:16 start ['H15', 'B14', 'A15'] pid 101444 free commit MiB 22220
+2026-12-16T21:44:16 end ['H15', 'B14', 'A15'] exit 0
+✔ [131/212] Built Cases.A15:c.o (70ms)
+✔ [132/212] Built Cases.B15:c.o (70ms)
+✔ [133/212] Built Cases.C15:c.o (69ms)
+✔ [134/212] Built Cases.D15:c.o (70ms)
+✔ [135/212] Built Cases.E15:c.o (80ms)
+✔ [136/212] Built Cases.F15:c.o (80ms)
+✔ [137/212] Built Cases.G15:c.o (80ms)
+✔ [138/212] Built Cases.H15:c.o (80ms)
+✔ [139/212] Built Cases.B14:c.o (83ms)
+✔ [140/212] Built Cases.C14:c.o (83ms)
+✔ [141/212] Built Cases.D14:c.o (83ms)
+✔ [142/212] Built Cases.E14:c.o (83ms)
+✔ [143/212] Built Cases.F14:c.o (72ms)
+✔ [144/212] Built Cases.G14:c.o (72ms)
+✔ [145/212] Built Cases.H14:c.o (72ms)
+✔ [146/212] Built Cases.C13:c.o (72ms)
+✔ [147/212] Built Cases.D13:c.o (66ms)
+✔ [148/212] Built Cases.E13:c.o (66ms)
+✔ [149/212] Built Cases.F13:c.o (66ms)
+✔ [150/212] Built Cases.G13:c.o (66ms)
+✔ [151/212] Built Cases.H13:c.o (68ms)
+✔ [152/212] Built Cases.D12:c.o (68ms)
+✔ [153/212] Built Cases.E12:c.o (72ms)
+✔ [154/212] Built Cases.F12:c.o (71ms)
+✔ [155/212] Built Cases.G12:c.o (67ms)
+✔ [156/212] Built Cases.H12:c.o (67ms)
+✔ [157/212] Built Cases.E11:c.o (67ms)
+✔ [158/212] Built Cases.F11:c.o (66ms)
+✔ [160/212] Built Cases.G11:c.o (73ms)
+✔ [161/212] Built Cases.H11:c.o (73ms)
+✔ [162/212] Built Cases.F10:c.o (69ms)
+✔ [163/212] Built Cases.G10:c.o (71ms)
+✔ [164/212] Built Cases.H10:c.o (93ms)
+✔ [165/212] Built Cases.G9:c.o (126ms)
+✔ [166/212] Built Upper.Entry:c.o (87ms)
+✔ [167/212] Built Upper.Strategy:c.o (87ms)
+✔ [168/212] Built Cases.A15:dynlib (240ms)
+✔ [169/212] Built Cases.B15:dynlib (246ms)
+✔ [170/212] Built Cases.C15:dynlib (245ms)
+✔ [171/212] Built Cases.D15:dynlib (230ms)
+✔ [172/212] Built Cases.E15:dynlib (258ms)
+✔ [173/212] Built Cases.F15:dynlib (259ms)
+✔ [174/212] Built Cases.G15:dynlib (257ms)
+✔ [175/212] Built Cases.H15:dynlib (259ms)
+✔ [176/212] Built Cases.B14:dynlib (286ms)
+✔ [177/212] Built Cases.D14:dynlib (286ms)
+✔ [178/212] Built Cases.E14:dynlib (286ms)
+✔ [179/212] Built Cases.C14:dynlib (276ms)
+✔ [180/212] Built Cases.F14:dynlib (291ms)
+✔ [181/212] Built Cases.G14:dynlib (292ms)
+✔ [182/212] Built Cases.H14:dynlib (276ms)
+✔ [183/212] Built Cases.C13:dynlib (292ms)
+✔ [184/212] Built Cases.D13:dynlib (279ms)
+✔ [185/212] Built Cases.E13:dynlib (284ms)
+✔ [186/212] Built Cases.F13:dynlib (282ms)
+✔ [187/212] Built Cases.G13:dynlib (281ms)
+✔ [188/212] Built Cases.H13:dynlib (307ms)
+✔ [189/212] Built Cases.D12:dynlib (307ms)
+✔ [190/212] Built Cases.E12:dynlib (301ms)
+✔ [191/212] Built Cases.F12:dynlib (302ms)
+✔ [192/212] Built Cases.H12:dynlib (299ms)
+✔ [193/212] Built Cases.G12:dynlib (301ms)
+✔ [194/212] Built Cases.E11:dynlib (302ms)
+✔ [195/212] Built Cases.F11:dynlib (300ms)
+✔ [196/212] Built Cases.G11:dynlib (327ms)
+✔ [197/212] Built Cases.H11:dynlib (322ms)
+✔ [198/212] Built Cases.F10:dynlib (327ms)
+✔ [199/212] Built Cases.G10:dynlib (332ms)
+✔ [200/212] Built Cases.H10:dynlib (260ms)
+✔ [201/212] Built Cases.H9:c.o (275ms)
+✔ [202/212] Built Upper.Entry:dynlib (272ms)
+✔ [203/212] Built Upper.Strategy:dynlib (274ms)
+✔ [204/212] Built Cases.G9:dynlib (267ms)
+✔ [205/212] Built Cases.H9:dynlib (271ms)
+✔ [206/212] Built Cases (2.0s)
+✔ [208/212] Built Cases:c.o (71ms)
+✔ [209/212] Built Cases:shared (343ms)
+✔ [210/212] Built Upper (3.1s)
+Build completed successfully (212 jobs).
+Only ordinary Lean dependencies on 16 core results.
+A15: 454864 bytes equal, direct, Cases.A15.checked._native.native_decide.ax_1_1
+B15: 455566 bytes equal, cached, Cases.B15.checked._native.native_decide.ax_1_1
+C15: 493627 bytes equal, cached, Cases.C15.checked._native.native_decide.ax_1_1
+D15: 541631 bytes equal, cached, Cases.D15.checked._native.native_decide.ax_1_1
+E15: 504555 bytes equal, cached, Cases.E15.checked._native.native_decide.ax_1_1
+F15: 510307 bytes equal, cached, Cases.F15.checked._native.native_decide.ax_1_1
+G15: 545614 bytes equal, cached, Cases.G15.checked._native.native_decide.ax_1_1
+H15: 512268 bytes equal, cached, Cases.H15.checked._native.native_decide.ax_1_1
+B14: 517569 bytes equal, cached, Cases.B14.checked._native.native_decide.ax_1_1
+C14: 538697 bytes equal, cached, Cases.C14.checked._native.native_decide.ax_1_1
+D14: 563915 bytes equal, cached, Cases.D14.checked._native.native_decide.ax_1_1
+E14: 672584 bytes equal, cached, Cases.E14.checked._native.native_decide.ax_1_1
+F14: 561937 bytes equal, cached, Cases.F14.checked._native.native_decide.ax_1_1
+G14: 653280 bytes equal, cached, Cases.G14.checked._native.native_decide.ax_1_1
+H14: 601047 bytes equal, cached, Cases.H14.checked._native.native_decide.ax_1_1
+C13: 733969 bytes equal, cached, Cases.C13.checked._native.native_decide.ax_1_1
+D13: 830450 bytes equal, cached, Cases.D13.checked._native.native_decide.ax_1_1
+E13: 766805 bytes equal, cached, Cases.E13.checked._native.native_decide.ax_1_1
+F13: 893141 bytes equal, cached, Cases.F13.checked._native.native_decide.ax_1_1
+G13: 838697 bytes equal, direct, Cases.G13.checked._native.native_decide.ax_1_1
+H13: 740928 bytes equal, cached, Cases.H13.checked._native.native_decide.ax_1_1
+D12: 934674 bytes equal, cached, Cases.D12.checked._native.native_decide.ax_1_1
+E12: 1088486 bytes equal, direct, Cases.E12.checked._native.native_decide.ax_1_1
+F12: 1067696 bytes equal, direct, Cases.F12.checked._native.native_decide.ax_1_1
+G12: 918168 bytes equal, direct, Cases.G12.checked._native.native_decide.ax_1_1
+H12: 852755 bytes equal, cached, Cases.H12.checked._native.native_decide.ax_1_1
+E11: 999616 bytes equal, cached, Cases.E11.checked._native.native_decide.ax_1_1
+F11: 1053262 bytes equal, direct, Cases.F11.checked._native.native_decide.ax_1_1
+G11: 994280 bytes equal, cached, Cases.G11.checked._native.native_decide.ax_1_1
+H11: 1126804 bytes equal, cached, Cases.H11.checked._native.native_decide.ax_1_1
+F10: 1215372 bytes equal, cached, Cases.F10.checked._native.native_decide.ax_1_1
+G10: 1157840 bytes equal, direct, Cases.G10.checked._native.native_decide.ax_1_1
+H10: 1539188 bytes equal, cached, Cases.H10.checked._native.native_decide.ax_1_1
+G9: 3182013 bytes equal, direct, Cases.G9.checked._native.native_decide.ax_1_1
+H9: 5072292 bytes equal, direct, Cases.H9.checked._native.native_decide.ax_1_1
+Checked all 525 project theorems and 35 native declarations.
+PASS. All three theorems use exactly 35 book computations, 34133897 bytes checked.
+'upper35' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound,
+ Cases.A15.checked._native.native_decide.ax_1_1,
+ Cases.B14.checked._native.native_decide.ax_1_1,
+ Cases.B15.checked._native.native_decide.ax_1_1,
+ Cases.C13.checked._native.native_decide.ax_1_1,
+ Cases.C14.checked._native.native_decide.ax_1_1,
+ Cases.C15.checked._native.native_decide.ax_1_1,
+ Cases.D12.checked._native.native_decide.ax_1_1,
+ Cases.D13.checked._native.native_decide.ax_1_1,
+ Cases.D14.checked._native.native_decide.ax_1_1,
+ Cases.D15.checked._native.native_decide.ax_1_1,
+ Cases.E11.checked._native.native_decide.ax_1_1,
+ Cases.E12.checked._native.native_decide.ax_1_1,
+ Cases.E13.checked._native.native_decide.ax_1_1,
+ Cases.E14.checked._native.native_decide.ax_1_1,
+ Cases.E15.checked._native.native_decide.ax_1_1,
+ Cases.F10.checked._native.native_decide.ax_1_1,
+ Cases.F11.checked._native.native_decide.ax_1_1,
+ Cases.F12.checked._native.native_decide.ax_1_1,
+ Cases.F13.checked._native.native_decide.ax_1_1,
+ Cases.F14.checked._native.native_decide.ax_1_1,
+ Cases.F15.checked._native.native_decide.ax_1_1,
+ Cases.G10.checked._native.native_decide.ax_1_1,
+ Cases.G11.checked._native.native_decide.ax_1_1,
+ Cases.G12.checked._native.native_decide.ax_1_1,
+ Cases.G13.checked._native.native_decide.ax_1_1,
+ Cases.G14.checked._native.native_decide.ax_1_1,
+ Cases.G15.checked._native.native_decide.ax_1_1,
+ Cases.G9.checked._native.native_decide.ax_1_1,
+ Cases.H10.checked._native.native_decide.ax_1_1,
+ Cases.H11.checked._native.native_decide.ax_1_1,
+ Cases.H12.checked._native.native_decide.ax_1_1,
+ Cases.H13.checked._native.native_decide.ax_1_1,
+ Cases.H14.checked._native.native_decide.ax_1_1,
+ Cases.H15.checked._native.native_decide.ax_1_1,
+ Cases.H9.checked._native.native_decide.ax_1_1]
+'renju35' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound,
+ Cases.A15.checked._native.native_decide.ax_1_1,
+ Cases.B14.checked._native.native_decide.ax_1_1,
+ Cases.B15.checked._native.native_decide.ax_1_1,
+ Cases.C13.checked._native.native_decide.ax_1_1,
+ Cases.C14.checked._native.native_decide.ax_1_1,
+ Cases.C15.checked._native.native_decide.ax_1_1,
+ Cases.D12.checked._native.native_decide.ax_1_1,
+ Cases.D13.checked._native.native_decide.ax_1_1,
+ Cases.D14.checked._native.native_decide.ax_1_1,
+ Cases.D15.checked._native.native_decide.ax_1_1,
+ Cases.E11.checked._native.native_decide.ax_1_1,
+ Cases.E12.checked._native.native_decide.ax_1_1,
+ Cases.E13.checked._native.native_decide.ax_1_1,
+ Cases.E14.checked._native.native_decide.ax_1_1,
+ Cases.E15.checked._native.native_decide.ax_1_1,
+ Cases.F10.checked._native.native_decide.ax_1_1,
+ Cases.F11.checked._native.native_decide.ax_1_1,
+ Cases.F12.checked._native.native_decide.ax_1_1,
+ Cases.F13.checked._native.native_decide.ax_1_1,
+ Cases.F14.checked._native.native_decide.ax_1_1,
+ Cases.F15.checked._native.native_decide.ax_1_1,
+ Cases.G10.checked._native.native_decide.ax_1_1,
+ Cases.G11.checked._native.native_decide.ax_1_1,
+ Cases.G12.checked._native.native_decide.ax_1_1,
+ Cases.G13.checked._native.native_decide.ax_1_1,
+ Cases.G14.checked._native.native_decide.ax_1_1,
+ Cases.G15.checked._native.native_decide.ax_1_1,
+ Cases.G9.checked._native.native_decide.ax_1_1,
+ Cases.H10.checked._native.native_decide.ax_1_1,
+ Cases.H11.checked._native.native_decide.ax_1_1,
+ Cases.H12.checked._native.native_decide.ax_1_1,
+ Cases.H13.checked._native.native_decide.ax_1_1,
+ Cases.H14.checked._native.native_decide.ax_1_1,
+ Cases.H15.checked._native.native_decide.ax_1_1,
+ Cases.H9.checked._native.native_decide.ax_1_1]
+'strategy35' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound,
+ Cases.A15.checked._native.native_decide.ax_1_1,
+ Cases.B14.checked._native.native_decide.ax_1_1,
+ Cases.B15.checked._native.native_decide.ax_1_1,
+ Cases.C13.checked._native.native_decide.ax_1_1,
+ Cases.C14.checked._native.native_decide.ax_1_1,
+ Cases.C15.checked._native.native_decide.ax_1_1,
+ Cases.D12.checked._native.native_decide.ax_1_1,
+ Cases.D13.checked._native.native_decide.ax_1_1,
+ Cases.D14.checked._native.native_decide.ax_1_1,
+ Cases.D15.checked._native.native_decide.ax_1_1,
+ Cases.E11.checked._native.native_decide.ax_1_1,
+ Cases.E12.checked._native.native_decide.ax_1_1,
+ Cases.E13.checked._native.native_decide.ax_1_1,
+ Cases.E14.checked._native.native_decide.ax_1_1,
+ Cases.E15.checked._native.native_decide.ax_1_1,
+ Cases.F10.checked._native.native_decide.ax_1_1,
+ Cases.F11.checked._native.native_decide.ax_1_1,
+ Cases.F12.checked._native.native_decide.ax_1_1,
+ Cases.F13.checked._native.native_decide.ax_1_1,
+ Cases.F14.checked._native.native_decide.ax_1_1,
+ Cases.F15.checked._native.native_decide.ax_1_1,
+ Cases.G10.checked._native.native_decide.ax_1_1,
+ Cases.G11.checked._native.native_decide.ax_1_1,
+ Cases.G12.checked._native.native_decide.ax_1_1,
+ Cases.G13.checked._native.native_decide.ax_1_1,
+ Cases.G14.checked._native.native_decide.ax_1_1,
+ Cases.G15.checked._native.native_decide.ax_1_1,
+ Cases.G9.checked._native.native_decide.ax_1_1,
+ Cases.H10.checked._native.native_decide.ax_1_1,
+ Cases.H11.checked._native.native_decide.ax_1_1,
+ Cases.H12.checked._native.native_decide.ax_1_1,
+ Cases.H13.checked._native.native_decide.ax_1_1,
+ Cases.H14.checked._native.native_decide.ax_1_1,
+ Cases.H15.checked._native.native_decide.ax_1_1,
+ Cases.H9.checked._native.native_decide.ax_1_1]
+replaying Upper with --fresh
+PASS fresh kernel replay (native results treated as axioms)
+Normal, win, overline, double-four, double-three: [13216, 1187, 1150, 363, 92]
+'Renju.safe_sound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Renju.foul' depends on axioms: [propext, Quot.sound]
+'Renju.fastSafe_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+Local windows: 2860 fives, 3000 sixes, 2000 straights
+Passed 16008 random and targeted cases
+PASS empty book
+PASS White on the center
+PASS White outside the board
+PASS Black on the center twice
+PASS Black on White
+PASS Black outside the board
+PASS all White 4 exceptions removed
+PASS first exception points to the root
+PASS first exception points outside the book
+PASS truncated first record
+PASS no budget
+PASS White can win now
+PASS White threat with variable stone
+PASS White overline wins
+PASS Black overline forbidden
+PASS five cannot wrap a row
+PASS immediate win can be blocked
+PASS one of three winning points survives
+PASS independent referee and rejection tests
+2026-12-16T21:46:35 finished
