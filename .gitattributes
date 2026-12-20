@@ -3,3 +3,4 @@
 *.h8 binary
 /records/*.txt -text
 /verification/logs/*.log -text
+/exact35/** -text

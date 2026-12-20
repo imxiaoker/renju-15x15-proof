@@ -1,0 +1,617 @@
+[
+  {
+    "key": "K15-O13",
+    "hist": "H8 H9 K15 I9 O13 G9",
+    "plies": [
+      112,
+      97,
+      10,
+      98,
+      44,
+      96
+    ],
+    "nodes": 19334,
+    "rotations": 0,
+    "sha": "89113920f8f7f64dc55ff66a51aabe839a5f530dd67421cf57d2b2b7905ab11d"
+  },
+  {
+    "key": "K15-O9",
+    "hist": "H8 H9 K15 I9 O9 G9",
+    "plies": [
+      112,
+      97,
+      10,
+      98,
+      104,
+      96
+    ],
+    "nodes": 19348,
+    "rotations": 0,
+    "sha": "721938eaa18110cfbf554f571198ef069a40ccd9e51e0b3ac26c01d2943c67ad"
+  },
+  {
+    "key": "K15-G6",
+    "hist": "H8 H9 K15 I9 G6 G9",
+    "plies": [
+      112,
+      97,
+      10,
+      98,
+      141,
+      96
+    ],
+    "nodes": 13223,
+    "rotations": 0,
+    "sha": "43720b8a397d366730eca92a770e00cbed4e7cee623e9161e4f52fdad5f1007c"
+  },
+  {
+    "key": "K15-I6",
+    "hist": "H8 H9 K15 I9 I6 G9",
+    "plies": [
+      112,
+      97,
+      10,
+      98,
+      143,
+      96
+    ],
+    "nodes": 13209,
+    "rotations": 0,
+    "sha": "26b759af7eb7d0222bf5f210931626b170647e6e02a0249ba5372775383bed44"
+  },
+  {
+    "key": "K15-O5",
+    "hist": "H8 H9 K15 I9 O5 G9",
+    "plies": [
+      112,
+      97,
+      10,
+      98,
+      164,
+      96
+    ],
+    "nodes": 19382,
+    "rotations": 0,
+    "sha": "4d5f54c44cdb4641666395a2a56af1cdd687530e4ab200efcae25105fa637b94"
+  },
+  {
+    "key": "H14-B10",
+    "hist": "H8 H9 H14 G9 B10 I9",
+    "plies": [
+      112,
+      97,
+      22,
+      96,
+      76,
+      98
+    ],
+    "nodes": 18877,
+    "rotations": 1,
+    "sha": "ecd7d3fac92af3e3b23cfe57ca4d86880ffb8ae3c51d34e9b4b1e3dd7bf0cc9d"
+  },
+  {
+    "key": "H14-N10",
+    "hist": "H8 H9 H14 G9 N10 I9",
+    "plies": [
+      112,
+      97,
+      22,
+      96,
+      88,
+      98
+    ],
+    "nodes": 18877,
+    "rotations": 0,
+    "sha": "75e31e21692894e54e52c2f79bc99209a5f08e4161250023759ed7faba9412bd"
+  },
+  {
+    "key": "H14-B8",
+    "hist": "H8 H9 H14 G9 B8 I9",
+    "plies": [
+      112,
+      97,
+      22,
+      96,
+      106,
+      98
+    ],
+    "nodes": 19458,
+    "rotations": 9,
+    "sha": "e05f45b9a0deb872870f8a055f51811392c1bfb9c4dc8fc968b91cef9ec892ce"
+  },
+  {
+    "key": "H14-N8",
+    "hist": "H8 H9 H14 G9 N8 I9",
+    "plies": [
+      112,
+      97,
+      22,
+      96,
+      118,
+      98
+    ],
+    "nodes": 19458,
+    "rotations": 8,
+    "sha": "b5aab433b816d28994620c38d0e7f71976066e6967a0bf66842b810dba849b87"
+  },
+  {
+    "key": "H14-C6",
+    "hist": "H8 H9 H14 G9 C6 I9",
+    "plies": [
+      112,
+      97,
+      22,
+      96,
+      137,
+      98
+    ],
+    "nodes": 19205,
+    "rotations": 1,
+    "sha": "248e4eaa82233b5049f5cbb2b321fc77525c47da8acb530508bb623cb71957d5"
+  },
+  {
+    "key": "H14-G6",
+    "hist": "H8 H9 H14 G9 G6 I9",
+    "plies": [
+      112,
+      97,
+      22,
+      96,
+      141,
+      98
+    ],
+    "nodes": 17798,
+    "rotations": 2,
+    "sha": "496a3ae5c91562e1e81a854ba087aba06d9c83f291db186f5228eafe7c7ac0d0"
+  },
+  {
+    "key": "H14-I6",
+    "hist": "H8 H9 H14 G9 I6 I9",
+    "plies": [
+      112,
+      97,
+      22,
+      96,
+      143,
+      98
+    ],
+    "nodes": 17798,
+    "rotations": 1,
+    "sha": "61819634170b6841867ec3e04566ddf539859ff9ba86e1a92e9b9a652a41c58b"
+  },
+  {
+    "key": "H14-M6",
+    "hist": "H8 H9 H14 G9 M6 I9",
+    "plies": [
+      112,
+      97,
+      22,
+      96,
+      147,
+      98
+    ],
+    "nodes": 19205,
+    "rotations": 0,
+    "sha": "3351d7b93bd48bcac6c8f305d5589616a733fc4758c7db06fb1ef0407be80072"
+  },
+  {
+    "key": "H14-C5",
+    "hist": "H8 H9 H14 G9 C5 I9",
+    "plies": [
+      112,
+      97,
+      22,
+      96,
+      152,
+      98
+    ],
+    "nodes": 18893,
+    "rotations": 1,
+    "sha": "2140300149a69c059aa749e04c37d01fea70db346105dbf306cc9df91f06aabc"
+  },
+  {
+    "key": "H14-M5",
+    "hist": "H8 H9 H14 G9 M5 I9",
+    "plies": [
+      112,
+      97,
+      22,
+      96,
+      162,
+      98
+    ],
+    "nodes": 18893,
+    "rotations": 0,
+    "sha": "c356fda955749a67d32c94b696c87e487bc5c4b4a41538d719c8e85056d54068"
+  },
+  {
+    "key": "H14-C4",
+    "hist": "H8 H9 H14 G9 C4 I9",
+    "plies": [
+      112,
+      97,
+      22,
+      96,
+      167,
+      98
+    ],
+    "nodes": 19732,
+    "rotations": 1,
+    "sha": "755d338110cfe2b1717eff0d7ff6daf843e9235b71f83ec2f21823e194b16e03"
+  },
+  {
+    "key": "H14-M4",
+    "hist": "H8 H9 H14 G9 M4 I9",
+    "plies": [
+      112,
+      97,
+      22,
+      96,
+      177,
+      98
+    ],
+    "nodes": 19732,
+    "rotations": 0,
+    "sha": "f696864f90e1644e34eb895ca0667385b8948498267610b8c9229f538b52eed1"
+  },
+  {
+    "key": "J14-M6",
+    "hist": "H8 H9 J14 I9 M6 G9",
+    "plies": [
+      112,
+      97,
+      24,
+      98,
+      147,
+      96
+    ],
+    "nodes": 19920,
+    "rotations": 0,
+    "sha": "bc07d5ca168732f184be31801d89d7f65e2374356da7f5b422293d3c35950bb2"
+  },
+  {
+    "key": "L14-I6",
+    "hist": "H8 H9 L14 G9 I6 I9",
+    "plies": [
+      112,
+      97,
+      26,
+      96,
+      143,
+      98
+    ],
+    "nodes": 14316,
+    "rotations": 0,
+    "sha": "70573013740fc57b3a58f6190b36637149735a6a414b98f6c4012afa9bff9d86"
+  },
+  {
+    "key": "O13-K15",
+    "hist": "H8 H9 O13 I9 K15 G9",
+    "plies": [
+      112,
+      97,
+      44,
+      98,
+      10,
+      96
+    ],
+    "nodes": 19334,
+    "rotations": 0,
+    "sha": "bf886e4893dcf573e45e056e925a272cf44aac94a88ed0cf11169c6117d7f21c"
+  },
+  {
+    "key": "O13-A13",
+    "hist": "H8 H9 O13 I9 A13 G9",
+    "plies": [
+      112,
+      97,
+      44,
+      98,
+      30,
+      96
+    ],
+    "nodes": 18801,
+    "rotations": 1,
+    "sha": "2400d73fd7e4c874e626d4c7346c7a75a91e109f8fb78af18b3c2af64c62d4fa"
+  },
+  {
+    "key": "O13-A1",
+    "hist": "H8 H9 O13 I9 A1 G9",
+    "plies": [
+      112,
+      97,
+      44,
+      98,
+      210,
+      96
+    ],
+    "nodes": 18041,
+    "rotations": 0,
+    "sha": "9d677f81bc65ce4955f502d69fd62a3b2ce5093bb0264095481792e525593c35"
+  },
+  {
+    "key": "N10-H14",
+    "hist": "H8 H9 N10 G9 H14 I9",
+    "plies": [
+      112,
+      97,
+      88,
+      96,
+      22,
+      98
+    ],
+    "nodes": 18877,
+    "rotations": 0,
+    "sha": "bab45280ae974a8bee4308e7634ce265e4b85001d2a07fedc9fa8d7efc906955"
+  },
+  {
+    "key": "N9-K14",
+    "hist": "H8 H9 N9 G9 K14 I9",
+    "plies": [
+      112,
+      97,
+      103,
+      96,
+      25,
+      98
+    ],
+    "nodes": 19196,
+    "rotations": 0,
+    "sha": "92824f2f6c32336255caf78a57dae37e0f84cf90f0cad77756a4a62057ffebd0"
+  },
+  {
+    "key": "N9-O9",
+    "hist": "H8 H9 N9 G9 O9 I9",
+    "plies": [
+      112,
+      97,
+      103,
+      96,
+      104,
+      98
+    ],
+    "nodes": 19005,
+    "rotations": 0,
+    "sha": "50c03781f28b480936edb2e24dd8658393c9c2fe292abd6af245b311b0f2315f"
+  },
+  {
+    "key": "N9-I6",
+    "hist": "H8 H9 N9 G9 I6 I9",
+    "plies": [
+      112,
+      97,
+      103,
+      96,
+      143,
+      98
+    ],
+    "nodes": 16570,
+    "rotations": 0,
+    "sha": "6da343c4d923b41bb5925407403ac1d5c4c95b6b50cb916d6229002cc7206cfe"
+  },
+  {
+    "key": "O9-K15",
+    "hist": "H8 H9 O9 I9 K15 G9",
+    "plies": [
+      112,
+      97,
+      104,
+      98,
+      10,
+      96
+    ],
+    "nodes": 19348,
+    "rotations": 0,
+    "sha": "b93fec346cad31e5226241fcec39006306961ff6b7d5d862da0697b120cbdc9a"
+  },
+  {
+    "key": "O9-A9",
+    "hist": "H8 H9 O9 I9 A9 G9",
+    "plies": [
+      112,
+      97,
+      104,
+      98,
+      90,
+      96
+    ],
+    "nodes": 18991,
+    "rotations": 1,
+    "sha": "ff127b86bd2f832e2f56c382682afa6875e3c33a3d1d3eaa48e55a0686bde7ef"
+  },
+  {
+    "key": "O9-N9",
+    "hist": "H8 H9 O9 I9 N9 G9",
+    "plies": [
+      112,
+      97,
+      104,
+      98,
+      103,
+      96
+    ],
+    "nodes": 19005,
+    "rotations": 0,
+    "sha": "d78b6e3cc877030523c9418cfd0a3bac029c517d4b076f7589e11342cd98ccb2"
+  },
+  {
+    "key": "O9-A1",
+    "hist": "H8 H9 O9 I9 A1 G9",
+    "plies": [
+      112,
+      97,
+      104,
+      98,
+      210,
+      96
+    ],
+    "nodes": 18079,
+    "rotations": 0,
+    "sha": "87c95d08d070885daaade6361a0a74b017fd12fb0dd0cd7aa5d84a0d3ec9fd40"
+  },
+  {
+    "key": "N8-H14",
+    "hist": "H8 H9 N8 G9 H14 I9",
+    "plies": [
+      112,
+      97,
+      118,
+      96,
+      22,
+      98
+    ],
+    "nodes": 19458,
+    "rotations": 8,
+    "sha": "6a86abc07ac2800ee9b1f62ac6d88e1bdb886a15040c9dc8c8408126f07dcb40"
+  },
+  {
+    "key": "N6-O5",
+    "hist": "H8 H9 N6 G9 O5 I9",
+    "plies": [
+      112,
+      97,
+      148,
+      96,
+      164,
+      98
+    ],
+    "nodes": 19564,
+    "rotations": 0,
+    "sha": "90881f4e9ac2221e80f812ae0dd01c30608208169b3cb8dacde48c7ef69f8c99"
+  },
+  {
+    "key": "O5-K15",
+    "hist": "H8 H9 O5 I9 K15 G9",
+    "plies": [
+      112,
+      97,
+      164,
+      98,
+      10,
+      96
+    ],
+    "nodes": 19382,
+    "rotations": 0,
+    "sha": "2250d9afe069241720e854079ebb560ad1e380de000361dc13e2241e6573fce5"
+  },
+  {
+    "key": "O5-E14",
+    "hist": "H8 H9 O5 I9 E14 G9",
+    "plies": [
+      112,
+      97,
+      164,
+      98,
+      19,
+      96
+    ],
+    "nodes": 19911,
+    "rotations": 0,
+    "sha": "3d8e1a9dfc026ecb066a1557c62227a55ecc5211fa6c1b5465fc06ee0f626bc2"
+  },
+  {
+    "key": "O5-N6",
+    "hist": "H8 H9 O5 I9 N6 G9",
+    "plies": [
+      112,
+      97,
+      164,
+      98,
+      148,
+      96
+    ],
+    "nodes": 19564,
+    "rotations": 0,
+    "sha": "6be8b47d4e9fca8d713cb551c3eabf44496c7689524e5d9e6f950acd9b373784"
+  },
+  {
+    "key": "O5-A5",
+    "hist": "H8 H9 O5 I9 A5 G9",
+    "plies": [
+      112,
+      97,
+      164,
+      98,
+      150,
+      96
+    ],
+    "nodes": 19033,
+    "rotations": 1,
+    "sha": "f043fb75b32eb28bf105a9855393a6ad578f9a373d0a0c9fef46996c30364e15"
+  },
+  {
+    "key": "O5-A1",
+    "hist": "H8 H9 O5 I9 A1 G9",
+    "plies": [
+      112,
+      97,
+      164,
+      98,
+      210,
+      96
+    ],
+    "nodes": 18072,
+    "rotations": 0,
+    "sha": "9b32af2ca2f498a29b3f9334e44acaf59cf22b7dbd0d27b734cd9b0d47522fde"
+  },
+  {
+    "key": "N1-N12",
+    "hist": "H8 H9 N1 G9 N12 I9",
+    "plies": [
+      112,
+      97,
+      223,
+      96,
+      58,
+      98
+    ],
+    "nodes": 19349,
+    "rotations": 0,
+    "sha": "cf42f0a77ad43d255ceb4c9c12955a07ba3f2654bb2375b3f78e1458e17f0ec0"
+  },
+  {
+    "key": "O1-A13",
+    "hist": "H8 H9 O1 G9 A13 I9",
+    "plies": [
+      112,
+      97,
+      224,
+      96,
+      30,
+      98
+    ],
+    "nodes": 18041,
+    "rotations": 1,
+    "sha": "710d8564227f68edf646ab787e6e2527824e1cf4132302963646e2d8ac580ed6"
+  },
+  {
+    "key": "O1-A9",
+    "hist": "H8 H9 O1 G9 A9 I9",
+    "plies": [
+      112,
+      97,
+      224,
+      96,
+      90,
+      98
+    ],
+    "nodes": 18079,
+    "rotations": 1,
+    "sha": "cea6a4682c4169525dfe1d5ced5ecd0e76a4e2566e179c86553a4209a88d4940"
+  },
+  {
+    "key": "O1-A5",
+    "hist": "H8 H9 O1 G9 A5 I9",
+    "plies": [
+      112,
+      97,
+      224,
+      96,
+      150,
+      98
+    ],
+    "nodes": 18072,
+    "rotations": 1,
+    "sha": "c67354df0e05c10e16d413173ba9c754924b2c0afb2097bd93f0f09072345ce0"
+  }
+]

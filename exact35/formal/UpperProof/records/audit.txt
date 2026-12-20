@@ -1,0 +1,152 @@
+Only ordinary Lean dependencies on 16 core results.
+A15: 454864 bytes equal, direct, Cases.A15.checked._native.native_decide.ax_1_1
+B15: 455566 bytes equal, cached, Cases.B15.checked._native.native_decide.ax_1_1
+C15: 493627 bytes equal, cached, Cases.C15.checked._native.native_decide.ax_1_1
+D15: 541631 bytes equal, cached, Cases.D15.checked._native.native_decide.ax_1_1
+E15: 504555 bytes equal, cached, Cases.E15.checked._native.native_decide.ax_1_1
+F15: 510307 bytes equal, cached, Cases.F15.checked._native.native_decide.ax_1_1
+G15: 545614 bytes equal, cached, Cases.G15.checked._native.native_decide.ax_1_1
+H15: 512268 bytes equal, cached, Cases.H15.checked._native.native_decide.ax_1_1
+B14: 517569 bytes equal, cached, Cases.B14.checked._native.native_decide.ax_1_1
+C14: 538697 bytes equal, cached, Cases.C14.checked._native.native_decide.ax_1_1
+D14: 563915 bytes equal, cached, Cases.D14.checked._native.native_decide.ax_1_1
+E14: 672584 bytes equal, cached, Cases.E14.checked._native.native_decide.ax_1_1
+F14: 561937 bytes equal, cached, Cases.F14.checked._native.native_decide.ax_1_1
+G14: 653280 bytes equal, cached, Cases.G14.checked._native.native_decide.ax_1_1
+H14: 601047 bytes equal, cached, Cases.H14.checked._native.native_decide.ax_1_1
+C13: 733969 bytes equal, cached, Cases.C13.checked._native.native_decide.ax_1_1
+D13: 830450 bytes equal, cached, Cases.D13.checked._native.native_decide.ax_1_1
+E13: 766805 bytes equal, cached, Cases.E13.checked._native.native_decide.ax_1_1
+F13: 893141 bytes equal, cached, Cases.F13.checked._native.native_decide.ax_1_1
+G13: 838697 bytes equal, direct, Cases.G13.checked._native.native_decide.ax_1_1
+H13: 740928 bytes equal, cached, Cases.H13.checked._native.native_decide.ax_1_1
+D12: 934674 bytes equal, cached, Cases.D12.checked._native.native_decide.ax_1_1
+E12: 1088486 bytes equal, direct, Cases.E12.checked._native.native_decide.ax_1_1
+F12: 1067696 bytes equal, direct, Cases.F12.checked._native.native_decide.ax_1_1
+G12: 918168 bytes equal, direct, Cases.G12.checked._native.native_decide.ax_1_1
+H12: 852755 bytes equal, cached, Cases.H12.checked._native.native_decide.ax_1_1
+E11: 999616 bytes equal, cached, Cases.E11.checked._native.native_decide.ax_1_1
+F11: 1053262 bytes equal, direct, Cases.F11.checked._native.native_decide.ax_1_1
+G11: 994280 bytes equal, cached, Cases.G11.checked._native.native_decide.ax_1_1
+H11: 1126804 bytes equal, cached, Cases.H11.checked._native.native_decide.ax_1_1
+F10: 1215372 bytes equal, cached, Cases.F10.checked._native.native_decide.ax_1_1
+G10: 1157840 bytes equal, direct, Cases.G10.checked._native.native_decide.ax_1_1
+H10: 1539188 bytes equal, cached, Cases.H10.checked._native.native_decide.ax_1_1
+G9: 3182013 bytes equal, direct, Cases.G9.checked._native.native_decide.ax_1_1
+H9: 5072292 bytes equal, direct, Cases.H9.checked._native.native_decide.ax_1_1
+Checked all 525 project theorems and 35 native declarations.
+PASS. All three theorems use exactly 35 book computations, 34133897 bytes checked.
+'upper35' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound,
+ Cases.A15.checked._native.native_decide.ax_1_1,
+ Cases.B14.checked._native.native_decide.ax_1_1,
+ Cases.B15.checked._native.native_decide.ax_1_1,
+ Cases.C13.checked._native.native_decide.ax_1_1,
+ Cases.C14.checked._native.native_decide.ax_1_1,
+ Cases.C15.checked._native.native_decide.ax_1_1,
+ Cases.D12.checked._native.native_decide.ax_1_1,
+ Cases.D13.checked._native.native_decide.ax_1_1,
+ Cases.D14.checked._native.native_decide.ax_1_1,
+ Cases.D15.checked._native.native_decide.ax_1_1,
+ Cases.E11.checked._native.native_decide.ax_1_1,
+ Cases.E12.checked._native.native_decide.ax_1_1,
+ Cases.E13.checked._native.native_decide.ax_1_1,
+ Cases.E14.checked._native.native_decide.ax_1_1,
+ Cases.E15.checked._native.native_decide.ax_1_1,
+ Cases.F10.checked._native.native_decide.ax_1_1,
+ Cases.F11.checked._native.native_decide.ax_1_1,
+ Cases.F12.checked._native.native_decide.ax_1_1,
+ Cases.F13.checked._native.native_decide.ax_1_1,
+ Cases.F14.checked._native.native_decide.ax_1_1,
+ Cases.F15.checked._native.native_decide.ax_1_1,
+ Cases.G10.checked._native.native_decide.ax_1_1,
+ Cases.G11.checked._native.native_decide.ax_1_1,
+ Cases.G12.checked._native.native_decide.ax_1_1,
+ Cases.G13.checked._native.native_decide.ax_1_1,
+ Cases.G14.checked._native.native_decide.ax_1_1,
+ Cases.G15.checked._native.native_decide.ax_1_1,
+ Cases.G9.checked._native.native_decide.ax_1_1,
+ Cases.H10.checked._native.native_decide.ax_1_1,
+ Cases.H11.checked._native.native_decide.ax_1_1,
+ Cases.H12.checked._native.native_decide.ax_1_1,
+ Cases.H13.checked._native.native_decide.ax_1_1,
+ Cases.H14.checked._native.native_decide.ax_1_1,
+ Cases.H15.checked._native.native_decide.ax_1_1,
+ Cases.H9.checked._native.native_decide.ax_1_1]
+'renju35' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound,
+ Cases.A15.checked._native.native_decide.ax_1_1,
+ Cases.B14.checked._native.native_decide.ax_1_1,
+ Cases.B15.checked._native.native_decide.ax_1_1,
+ Cases.C13.checked._native.native_decide.ax_1_1,
+ Cases.C14.checked._native.native_decide.ax_1_1,
+ Cases.C15.checked._native.native_decide.ax_1_1,
+ Cases.D12.checked._native.native_decide.ax_1_1,
+ Cases.D13.checked._native.native_decide.ax_1_1,
+ Cases.D14.checked._native.native_decide.ax_1_1,
+ Cases.D15.checked._native.native_decide.ax_1_1,
+ Cases.E11.checked._native.native_decide.ax_1_1,
+ Cases.E12.checked._native.native_decide.ax_1_1,
+ Cases.E13.checked._native.native_decide.ax_1_1,
+ Cases.E14.checked._native.native_decide.ax_1_1,
+ Cases.E15.checked._native.native_decide.ax_1_1,
+ Cases.F10.checked._native.native_decide.ax_1_1,
+ Cases.F11.checked._native.native_decide.ax_1_1,
+ Cases.F12.checked._native.native_decide.ax_1_1,
+ Cases.F13.checked._native.native_decide.ax_1_1,
+ Cases.F14.checked._native.native_decide.ax_1_1,
+ Cases.F15.checked._native.native_decide.ax_1_1,
+ Cases.G10.checked._native.native_decide.ax_1_1,
+ Cases.G11.checked._native.native_decide.ax_1_1,
+ Cases.G12.checked._native.native_decide.ax_1_1,
+ Cases.G13.checked._native.native_decide.ax_1_1,
+ Cases.G14.checked._native.native_decide.ax_1_1,
+ Cases.G15.checked._native.native_decide.ax_1_1,
+ Cases.G9.checked._native.native_decide.ax_1_1,
+ Cases.H10.checked._native.native_decide.ax_1_1,
+ Cases.H11.checked._native.native_decide.ax_1_1,
+ Cases.H12.checked._native.native_decide.ax_1_1,
+ Cases.H13.checked._native.native_decide.ax_1_1,
+ Cases.H14.checked._native.native_decide.ax_1_1,
+ Cases.H15.checked._native.native_decide.ax_1_1,
+ Cases.H9.checked._native.native_decide.ax_1_1]
+'strategy35' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound,
+ Cases.A15.checked._native.native_decide.ax_1_1,
+ Cases.B14.checked._native.native_decide.ax_1_1,
+ Cases.B15.checked._native.native_decide.ax_1_1,
+ Cases.C13.checked._native.native_decide.ax_1_1,
+ Cases.C14.checked._native.native_decide.ax_1_1,
+ Cases.C15.checked._native.native_decide.ax_1_1,
+ Cases.D12.checked._native.native_decide.ax_1_1,
+ Cases.D13.checked._native.native_decide.ax_1_1,
+ Cases.D14.checked._native.native_decide.ax_1_1,
+ Cases.D15.checked._native.native_decide.ax_1_1,
+ Cases.E11.checked._native.native_decide.ax_1_1,
+ Cases.E12.checked._native.native_decide.ax_1_1,
+ Cases.E13.checked._native.native_decide.ax_1_1,
+ Cases.E14.checked._native.native_decide.ax_1_1,
+ Cases.E15.checked._native.native_decide.ax_1_1,
+ Cases.F10.checked._native.native_decide.ax_1_1,
+ Cases.F11.checked._native.native_decide.ax_1_1,
+ Cases.F12.checked._native.native_decide.ax_1_1,
+ Cases.F13.checked._native.native_decide.ax_1_1,
+ Cases.F14.checked._native.native_decide.ax_1_1,
+ Cases.F15.checked._native.native_decide.ax_1_1,
+ Cases.G10.checked._native.native_decide.ax_1_1,
+ Cases.G11.checked._native.native_decide.ax_1_1,
+ Cases.G12.checked._native.native_decide.ax_1_1,
+ Cases.G13.checked._native.native_decide.ax_1_1,
+ Cases.G14.checked._native.native_decide.ax_1_1,
+ Cases.G15.checked._native.native_decide.ax_1_1,
+ Cases.G9.checked._native.native_decide.ax_1_1,
+ Cases.H10.checked._native.native_decide.ax_1_1,
+ Cases.H11.checked._native.native_decide.ax_1_1,
+ Cases.H12.checked._native.native_decide.ax_1_1,
+ Cases.H13.checked._native.native_decide.ax_1_1,
+ Cases.H14.checked._native.native_decide.ax_1_1,
+ Cases.H15.checked._native.native_decide.ax_1_1,
+ Cases.H9.checked._native.native_decide.ax_1_1]

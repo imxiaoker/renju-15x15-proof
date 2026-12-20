@@ -1,0 +1,105 @@
+{
+ "commit": "35d8663935fb2906284708faebc438ab7c295869",
+ "files": [
+  {
+   "path": "PROOF.md",
+   "sha": "b1b62fcfebd3fee30f31313db365b1a186d43058",
+   "size": 12563
+  },
+  {
+   "path": "README.md",
+   "sha": "4cfa04d0d6d75e4f292e43974c9bcaf46068383c",
+   "size": 15395
+  },
+  {
+   "path": "VERIFY.en.md",
+   "sha": "cd7065153ba383162c911200a719bd704e090c73",
+   "size": 6402
+  },
+  {
+   "path": "check.py",
+   "sha": "9256fc8e9e7b71c6c151fefb616023f05f930089",
+   "size": 12176
+  },
+  {
+   "path": "cover.py",
+   "sha": "d0b9649c14934af1858e50869cb9c5159618899b",
+   "size": 6050
+  },
+  {
+   "path": "data/SHA256SUMS",
+   "sha": "8e7f2c26a1d5b39f7f25ef1b344238d4fb1258cc",
+   "size": 25884
+  },
+  {
+   "path": "data/black-thirds.csv",
+   "sha": "fbe134e7315acb102b7abc67cb9aa4830cb25b74",
+   "size": 7886
+  },
+  {
+   "path": "data/manifest.json",
+   "sha": "e444eb8d6daf2af631f571f01814de168669d55d",
+   "size": 113171
+  },
+  {
+   "path": "data/replay.json",
+   "sha": "e778919fd3755187543c9de9438a8bbc40ea07d3",
+   "size": 39956
+  },
+  {
+   "path": "data/white-six.csv",
+   "sha": "6e95ea6e0ef328bae18b4ab2a94180b289c08aa7",
+   "size": 982710
+  },
+  {
+   "path": "defense.py",
+   "sha": "ec857aeafdab99f82b803a1790416e0b2df25312",
+   "size": 12319
+  },
+  {
+   "path": "h9_six.py",
+   "sha": "f6a5d55adf01cdb5d2e98b59e8481bc0bbd49882",
+   "size": 2700
+  },
+  {
+   "path": "h9_test_foul_reuse.py",
+   "sha": "a02c4a9553dca81f549ddabcd83b1ed4b896275e",
+   "size": 2769
+  },
+  {
+   "path": "reference.py",
+   "sha": "5000d6edf8c3c8379b3bb6a18d6946aaa296eb12",
+   "size": 2823
+  },
+  {
+   "path": "src/forbidden.c",
+   "sha": "f056d604d1299e467cafcfda4f718be05d27aff2",
+   "size": 3383
+  },
+  {
+   "path": "src/replay.cpp",
+   "sha": "71c69f93939a432462786d802b818de0a35e9d50",
+   "size": 19900
+  },
+  {
+   "path": "src/rules.c",
+   "sha": "31cf745cd0c83d36b472e8b77d5474332d8f768e",
+   "size": 4038
+  },
+  {
+   "path": "src/rules.h",
+   "sha": "bd135a1609f1617f338640562e20653c529c9519",
+   "size": 798
+  },
+  {
+   "path": "src/separate.c",
+   "sha": "33c709e4e8426eb02fc8ac39c53a9863f561d109",
+   "size": 2985
+  },
+  {
+   "path": "verify.py",
+   "sha": "c527dc8f2e3cf483ed81238f2554362584e05a1f",
+   "size": 13151
+  }
+ ]
+}

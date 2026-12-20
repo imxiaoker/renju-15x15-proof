@@ -1,0 +1,2 @@
+replaying Upper with --fresh
+PASS fresh kernel replay (native results treated as axioms)

@@ -1,0 +1,10 @@
+upper35 : Renju.Upper35
+renju35 : WinWithin 35 Renju.Side.black 0 0
+strategy35 :
+  ∃ σ, σ 0 0 = (7, 7) ∧ ∀ (τ : Reply), Permitted τ → ∃ t, t ≤ 35 ∧ t % 2 = 1 ∧ EndsInFive σ τ [] Renju.Side.black 0 0 t
+'Renju.fullBoard' depends on axioms: [propext]
+'Renju.Game.from_empty' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Renju.Game.bw_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Renju.FoulSpec.foul_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Renju.check_sound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Renju.quickCheck_eq' depends on axioms: [propext, Classical.choice, Quot.sound]

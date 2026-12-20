@@ -1,0 +1,19 @@
+cff-version: 1.2.0
+message: "Please cite this release when using the Renju formalization. The strategy data are credited separately in data/PROVENANCE.en.md."
+title: "A Lean 4 Proof of a 35-Ply Win in 15×15 Renju"
+type: software
+authors:
+  - family-names: Yan
+    given-names: Peixu
+    email: yan@xiaoker.cn
+    website: https://github.com/imxiaoker
+version: "1.1.0"
+date-released: 2026-12-17
+repository-code: https://github.com/imxiaoker/renju-15x15-proof
+url: https://github.com/imxiaoker/renju-15x15-proof/releases/tag/v1.1.0
+keywords:
+  - Renju
+  - Lean 4
+  - formal verification
+  - computer-assisted proof
+  - combinatorial games

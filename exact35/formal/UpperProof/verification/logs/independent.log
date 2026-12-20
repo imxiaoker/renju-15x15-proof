@@ -1,0 +1,79 @@
+Wed Dec 16 12:38:16 UTC 2026
+strategy.h8 SHA256 3a0a52e8db9bac70dc1073d5ccc5c5bb8696743edba8b2802e1f8ed25aa709b7
+decompressed SHA256 21f0c8b18f43e6bc501d577aded789bfed6b76fa2b10842db0ae056f8e1b6081
+White 2 orbits 35 points 224
+Entries 1148137
+Checked 500 representative starts
+Checked 1000 representative starts
+Checked 1500 representative starts
+Checked 2000 representative starts
+Checked 2500 representative starts
+Checked 3000 representative starts
+Checked 3500 representative starts
+Checked 4000 representative starts
+Checked 4500 representative starts
+Checked 5000 representative starts
+Checked 5500 representative starts
+Checked 6000 representative starts
+Checked 6500 representative starts
+Checked 7000 representative starts
+Checked 7500 representative starts
+H8 A15 I7 copies 4 white4 222 max 31
+H8 B14 I7 copies 4 white4 222 max 31
+H8 B15 I7 copies 8 white4 222 max 31
+H8 C13 I7 copies 4 white4 222 max 35
+H8 C14 I7 copies 8 white4 222 max 33
+H8 C15 I7 copies 8 white4 222 max 33
+H8 D12 I7 copies 4 white4 222 max 33
+H8 D13 I7 copies 8 white4 222 max 35
+H8 D14 I7 copies 8 white4 222 max 33
+H8 D15 I7 copies 8 white4 222 max 33
+H8 E12 I7 copies 8 white4 222 max 35
+H8 E13 I7 copies 8 white4 222 max 35
+H8 E14 I7 copies 8 white4 222 max 33
+H8 E15 I7 copies 8 white4 222 max 33
+H8 F11 I7 copies 8 white4 222 max 35
+H8 F12 I7 copies 8 white4 222 max 35
+H8 F13 I7 copies 8 white4 222 max 35
+H8 F14 I7 copies 8 white4 222 max 33
+H8 F15 I7 copies 8 white4 222 max 33
+H8 G12 I7 copies 8 white4 222 max 35
+H8 G13 I7 copies 8 white4 222 max 35
+H8 G14 I7 copies 8 white4 222 max 33
+H8 G15 I7 copies 8 white4 222 max 33
+H8 H12 I7 copies 4 white4 222 max 35
+H8 H13 I7 copies 4 white4 222 max 35
+H8 H14 I7 copies 4 white4 222 max 35
+H8 H15 I7 copies 4 white4 222 max 33
+H8 E11 I7 copies 4 white4 222 max 31
+H8 G11 I9 copies 8 white4 222 max 35
+H8 H11 H6 copies 4 white4 222 max 35
+H8 F10 J8 copies 4 white4 222 max 33
+H8 G10 H7 copies 8 white4 222 max 35
+H8 H10 G7 copies 4 white4 222 max 35
+H8 G9 G7 copies 4 white4 222 max 35
+H8 H9 I9 copies 4 white4 222 max 35
+Ply 5 finished 0
+Ply 7 finished 0
+Ply 9 finished 73062808
+Ply 11 finished 497566670236
+Ply 13 finished 380384187908
+Ply 15 finished 1101685561124
+Ply 17 finished 2259846491632
+Ply 19 finished 1175658256772
+Ply 21 finished 947895180756
+Ply 23 finished 551206645672
+Ply 25 finished 276460025648
+Ply 27 finished 94180048468
+Ply 29 finished 57588768668
+Ply 31 finished 23482574796
+Ply 33 finished 9547512540
+Ply 35 finished 884633856
+Terminal histories 7376459620884 grouped visits 80437524 separate foul checks 464023
+White 4 starts reaching 35: representatives 108 physical 664
+PASS all 35 orbits, 7770 representative starts, 49728 physical starts, max 35
+
+real	0m3.380s
+user	0m9.051s
+sys	0m0.120s
+Wed Dec 16 12:38:21 UTC 2026

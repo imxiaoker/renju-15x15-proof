@@ -1,0 +1,29 @@
+Wed Dec 16 12:38:21 UTC 2026
+strategy.h8 SHA256 3a0a52e8db9bac70dc1073d5ccc5c5bb8696743edba8b2802e1f8ed25aa709b7
+decompressed SHA256 21f0c8b18f43e6bc501d577aded789bfed6b76fa2b10842db0ae056f8e1b6081
+White 2 orbits 35 points 224
+Correctly rejected one missing White 4 -> FAIL missing white 4
+Correctly rejected Black 5 placed on H8 -> H8 A15 I7 B15, ply 5, entry 28392, bound exceeded or collision
+Correctly rejected false win in 7 -> H8 A15 I7 B15, ply 5, entry 28392, no guaranteed exact five
+All 1148137 distance bytes replaced by 0, result unchanged
+Ply 5 finished 0
+Ply 7 finished 0
+Ply 9 finished 73062808
+Ply 11 finished 497566670236
+Ply 13 finished 380384187908
+Ply 15 finished 1101685561124
+Ply 17 finished 2259846491632
+Ply 19 finished 1175658256772
+Ply 21 finished 947895180756
+Ply 23 finished 551206645672
+Ply 25 finished 276460025648
+Ply 27 finished 94180048468
+Ply 29 finished 57588768668
+Ply 31 finished 23482574796
+Ply 33 finished 9547512540
+Ply 35 finished 884633856
+Terminal histories 7376459620884 grouped visits 80437524 separate foul checks 464023
+White 4 starts reaching 35: representatives 108 physical 664
+PASS all 35 orbits, 7770 representative starts, 49728 physical starts, max 35
+
+Wed Dec 16 12:38:26 UTC 2026

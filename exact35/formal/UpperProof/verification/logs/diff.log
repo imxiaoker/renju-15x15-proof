@@ -1,0 +1,6 @@
+PASS 9 special cases
+PASS 300000 comparisons (normal, five, overline, double-four, double-three) 256699 20144 13877 8194 1086
+
+real	0m3.971s
+user	0m3.968s
+sys	0m0.000s
