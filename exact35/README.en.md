@@ -1,10 +1,10 @@
 [中文](README.md)
 
-# The shortest forced win in 15×15 Renju with Black opening at H8
+# Black needs exactly 35 plies to force a win in 15×15 Renju
 
-Black needs exactly 35 plies to force a win. Each stone counts as one ply, so ply 35 is Black's 18th move.
+Black opens at H8, the center of the board. Each stone counts as one ply, so ply 35 is Black's 18th turn.
 
-A single Black strategy, based on the current position alone, forces an exact five by ply 35 against every legal defense. White can reply at H9 and keep Black from winning through ply 34. When those two strategies meet, Black wins on ply 35.
+One positional strategy lets Black make an exact five by ply 35 against every legal defense. White can answer at H9 and keep Black from winning through ply 34. When these strategies meet, Black wins on ply 35.
 
 The [main theorem](formal/Exact.lean), `Renju.Lower.sharp35`, holds for every natural number d.
 
@@ -12,13 +12,13 @@ The [main theorem](formal/Exact.lean), `Renju.Lower.sharp35`, holds for every na
 Guaranteed d ↔ 35 ≤ d
 ```
 
-Here `Guaranteed d` means that Black can choose one strategy that wins within d plies against every legal White strategy.
+Here `Guaranteed d` means that one Black strategy wins within d plies against every legal White strategy. The least such d is the length of the shortest forced win.
 
 ## White's reply at H9
 
-Black moves 16 times from ply 3 through ply 33. If White can defend against all 16 moves, Black cannot force a win by ply 34, since White plays next.
+After H9, White can defend against all 16 Black moves from ply 3 through ply 33. White plays next, so Black cannot beat this defense before ply 35.
 
-The [opening theorem](formal/AfterH9.lean) gives the exact length after H9, G8, I8 or H7. From Black's turn at ply 3, the shortest forced win takes 33 more plies. The first two stones are already on the board.
+The [opening theorem](formal/AfterH9.lean) covers H9 and its three symmetric images, G8, I8 and H7. After any of these replies, counting from ply 3, Black needs exactly 33 more plies to force a win.
 
 ## Rules
 

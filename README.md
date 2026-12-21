@@ -1,10 +1,10 @@
 [English](README.en.md)　[完整证明](exact35/README.md)　[核验记录](exact35/RESULTS.md)　[复验方法](exact35/REPRODUCE.md)　[引用](CITATION.cff)
 
-# 15×15有禁手五子棋的最短保证胜手数
+# 15×15有禁手五子棋中黑方最短必胜手数恰为35
 
-黑1落在H8时，黑方恰需35手才能保证取胜。双方每落一子计一手，第35手是黑方的第18子。
+黑方第一手走天元H8。双方每落一子计一手，黑方的第18子是全局第35手。
 
-黑方有一套只看盘面的策略，无论白方怎样合法应对，都能在35手内走出恰五。白方以H9应对H8，也有一套防守能让黑方在前34手内无法获胜。两套策略对弈，黑方恰在第35手获胜。
+黑方有一套只看盘面的策略，无论白方怎样合法应对，都能在35手内恰好连成五子。白方若以H9应H8，也有一套策略能阻止黑方在前34手内获胜。两套策略对弈时，黑方恰在第35手获胜。
 
 [主定理](exact35/formal/Exact.lean)为`Renju.Lower.sharp35`。对任意自然数d，
 
@@ -12,19 +12,19 @@
 Guaranteed d ↔ 35 ≤ d
 ```
 
-`Guaranteed d`表示黑方可以先选定一套策略，保证对每种合法白应都能在d手内取胜。
+`Guaranteed d`表示有一套黑方策略能在d手内战胜任意合法的白方策略。使这个命题成立的最小自然数d就是黑方的最短必胜手数。
 
-完整证明工程有[中文注释版](https://github.com/imxiaoker/renju-15x15-proof/releases/download/v2.0.1/renju-15x15-proof-v2.0.1-zh.zip)和[英文注释版](https://github.com/imxiaoker/renju-15x15-proof/releases/download/v2.0.1/renju-15x15-proof-v2.0.1.zip)。两版的证明代码和数据相同，校验值见[v2.0.1](https://github.com/imxiaoker/renju-15x15-proof/releases/tag/v2.0.1)。
+完整证明可下载[中文注释版](https://github.com/imxiaoker/renju-15x15-proof/releases/download/v2.1.0/renju-15x15-proof-v2.1.0-zh.zip)或[英文注释版](https://github.com/imxiaoker/renju-15x15-proof/releases/download/v2.1.0/renju-15x15-proof-v2.1.0.zip)。两版的证明代码和数据相同，校验值见[v2.1.0](https://github.com/imxiaoker/renju-15x15-proof/releases/tag/v2.1.0)。
 
 ## 白2走H9
 
-从黑3到黑33，黑方还可落16子。只要白方能守住这16次黑着，黑方就无法保证在第34手或之前取胜，因为第34手轮到白方。
+白2走H9后，黑方从第3手到第33手共落16子。白方能守住这16次黑着。第34手轮白，黑方最早也要到第35手才能攻破这套防守。
 
-[开局定理](exact35/formal/AfterH9.lean)还给出了白2落在H9、G8、I8或H7时的精确手数。从黑3起，黑方还需要33手才能保证取胜。这里没有把黑1和白2再算一次。
+[开局定理](exact35/formal/AfterH9.lean)给出了白2走H9、G8、I8或H7后的精确手数。从黑3算起，四种局面下黑方的最短必胜手数都是33。
 
 ## 棋规
 
-首着之后，双方轮流在空点落子，不交换、不停着。黑方恰五立即胜。若未成恰五，长连、四四和三三为禁手。判活三时，须有一个延伸点能形成活四，在该点落子既不当即成五，也不犯任何禁手。延伸着本身按同一规则递归判禁。白方五连或长连均胜。详见[坐标定义](exact35/formal/UpperProof/Upper/Model.lean)、[位集定义](exact35/formal/UpperProof/Upper/Spec.lean)和[禁手判定](exact35/formal/UpperProof/Upper/FoulSpec.lean)。
+首着之后，双方轮流在空点落子，不交换、不停着。黑方恰五立即胜。若未成恰五，长连、四四和三三为禁手。活三至少有一个延伸点，黑方在该点能走成活四，既不当即成五，也不犯禁。若这一步又形成三三，就按同一规则递归判断。白方五连或长连均胜。详见[坐标定义](exact35/formal/UpperProof/Upper/Model.lean)、[位集定义](exact35/formal/UpperProof/Upper/Spec.lean)和[禁手判定](exact35/formal/UpperProof/Upper/FoulSpec.lean)。
 
 ## 证明
 
@@ -33,7 +33,7 @@ Guaranteed d ↔ 35 ≤ d
 | 黑方能应付全部224种白2，在35手内取胜 | [Upper.lean](exact35/formal/UpperProof/Upper.lean) |
 | 白方固定走H9后，能守住接下来的16次黑着 | [Solutions.lean](exact35/formal/Proofs/Solutions.lean) |
 | 同一套白方策略可以对付所有黑方盘面策略 | [FixedH9.lean](exact35/formal/Lower/FixedH9.lean) |
-| 最短手数及两套策略对弈的结果 | [Exact.lean](exact35/formal/Exact.lean) |
+| 最短必胜手数及两套策略对弈的结果 | [Exact.lean](exact35/formal/Exact.lean) |
 
 [核验记录](exact35/RESULTS.md)列出局面覆盖、计算依赖和原始数据。[复验方法](exact35/REPRODUCE.md)说明如何从258个分卷重建证明。主定理用到`native_decide`，须信任Lean编译器和原生运行环境。
 
