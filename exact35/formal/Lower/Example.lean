@@ -11,8 +11,7 @@ def white := bit 97 ||| bit 98 ||| bit 96
 
 theorem checked : walk advice 14 root black white = true := by native_decide
 
-/-- Every legal Black continuation after H8 H9 K15 I9 I6 G9 is defended
-through Black 33. This discharges one instance of AfterSix, not all of them. -/
+/-- White can prevent a Black win through ply 33 after H8 H9 K15 I9 I6 G9. -/
 theorem through33 : Holds 14 (B6 10 143) (W6 10 143) := by
   have eq : W6 10 143 = white := by native_decide
   rw [eq]

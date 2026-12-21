@@ -7,10 +7,10 @@ authors:
     given-names: Peixu
     email: yan@xiaoker.cn
     website: https://github.com/imxiaoker
-version: "2.0.0"
+version: "2.0.1"
 date-released: 2026-12-21
 repository-code: https://github.com/imxiaoker/renju-15x15-proof
-url: https://github.com/imxiaoker/renju-15x15-proof/releases/tag/v2.0.0
+url: https://github.com/imxiaoker/renju-15x15-proof/releases/tag/v2.0.1
 keywords:
   - Renju
   - Lean 4

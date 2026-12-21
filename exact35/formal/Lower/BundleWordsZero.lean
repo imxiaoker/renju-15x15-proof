@@ -1,9 +1,10 @@
 import Lower.BundleWordsLanes
 import Lower.BundleWordsBlocked
 
-/-! At rank zero every accepted list of hidden stones is empty. The
-explicit-branch scan therefore keeps only the cursor and discards guards.
-As in Bundle.visit, each step removes the least remaining bit. -/
+/-!
+With no hidden stones, drop the lowest set bit after each branch and carry the byte
+offset forward.
+-/
 namespace Renju.Lower.WordsZero
 open Seg hiding Position
 open WordsDirect (Position)

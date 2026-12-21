@@ -1,7 +1,6 @@
 import Lower.BundleVisit
 
-/-! Visit a 225-point mask in ascending order. Local extraction of the
-least set bit avoids shifting or copying a large integer after each move. -/
+/-! Clear the lowest set bit of each word to visit the board points in ascending order. -/
 namespace Renju.Lower.BoardVisit
 
 abbrev Read := Nat → Nat → Option Nat

@@ -2,17 +2,17 @@ import Upper.Spec
 import Upper.FoulSpec
 
 /-!
-# Rules in board coordinates
+# The game in board coordinates
 
-A second presentation of the game with points in Fin 15 × Fin 15,
-coordinate segments, sets of occurrences and the recursive, propositional
-foul rule. The equivalence to BW is independent of all book computations.
+A `Point` gives the row and column. Lines determine wins, and
+`Foul` decides which Black moves are forbidden. The theorem
+`bw_iff` relates `WinWithin` to the bitboard predicate `BW`.
 -/
 namespace Renju.Game
 open FoulSpec
 abbrev Point := Fin 15 × Fin 15
 
-/-- Row from the top, then column from the left. -/
+/-- Count rows from the top and columns from the left, starting at zero. -/
 def idx (q : Point) : Nat := 15 * q.1.val + q.2.val
 def vacant (B W : Nat) (q : Point) : Prop :=
   ¬ stones B (idx q) ∧ ¬ stones W (idx q)
@@ -23,10 +23,10 @@ def blackLine (B : Nat) (q : Point) : Prop :=
 def whiteLine (W : Nat) (q : Point) : Prop :=
   ∃ a p, Geometry.Five (W ||| bit (idx q)) (idx q) a p
 
-/-- A game won by Black before the given ply budget is exhausted.
-White may play on every vacant point and wins also with an overline.
-Black wins on an exact five, and otherwise must not play a forbidden move.
-A board with no available move is never an automatic win for Black. -/
+/-- Black can force a win within the given number of plies.
+An exact five wins immediately. Other Black moves must be legal.
+White may play on any vacant point and wins with five or more.
+If White has no move, Black cannot claim a win. -/
 def WinWithin : Nat → Side → Nat → Nat → Prop
   | 0, _, _, _ => False
   | n+1, .black, B, W =>

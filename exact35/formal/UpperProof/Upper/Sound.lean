@@ -3,11 +3,8 @@ import Renju.Check
 import Upper.Finish
 
 /-!
-# The link between the executable checker and the game
-
-The induction hypothesis is quantified over physical boards. It does not
-require that a given book address uniquely determine the stone sets. In
-particular a compressed subgraph can be entered with different histories.
+Different histories can reach the same address with different stones on the board. The
+induction hypothesis must hold for each such position.
 -/
 namespace Renju
 
@@ -55,9 +52,8 @@ theorem swap_stones (W x w : Nat) :
     W ||| bit x ||| bit w = W ||| bit w ||| bit x := by
   rw [Nat.or_assoc, Nat.or_comm (bit x), ← Nat.or_assoc]
 
-/-- A certified step works for every compatible White placement, not merely
-one representative. Its hypothesis notably does not include the move order,
-the original book generator, or any trusted receipt. -/
+/-- An accepted step gives Black a win within `d` plies for every compatible placement of the
+White stones. -/
 def Supports (step : CheckStep) (d : Nat) : Prop :=
   ∀ p B W X, step p B W X = true → ∀ V, Realizes W X V →
     B ≠ 0 → B &&& V = 0 → BW d .black B V
@@ -113,8 +109,8 @@ theorem defaults_sound {step : CheckStep} {d p B W X V R w : Nat}
       have accepted := withRest_sound (every_sound h hx) hw ne
       exact ih _ _ _ _ accepted _ (Or.inr ⟨w,by simp [hw,ne],rfl⟩) hn disj
 
-/-- Removing a checked exception cannot lose a different White reply.
-The lemma also handles ignored, invalid and repeated exception indices. -/
+/-- Checking an exception removes only that reply. Repeated or invalid indices leave the
+other replies in place. -/
 theorem cover_sound {c : Book} {step : CheckStep} {d p B W X V w n q R : Nat}
     (ih : Supports step (d+1)) (h : cover c step p B W X n q R = true)
     (hv : Realizes W X V) (hn : B ≠ 0) (hd : B &&& V = 0)
@@ -132,8 +128,7 @@ theorem cover_sound {c : Book} {step : CheckStep} {d p B W X V w n q R : Nat}
       · exact rec h.2 (by simp [Nat.testBit_xor, hw,eq])
     · exact rec h hw
 
-/-- The budget decreases by two exactly when a Black and a White
-stone have both been placed. Nothing about the DAG is axiomatized. -/
+/-- Each recursive step accounts for one Black move and one White reply, using two plies. -/
 theorem visit_sound (c : Book) (n : Nat) : Supports (visit c n) (2*n+1) := by
   induction n with
   | zero =>

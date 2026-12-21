@@ -1,15 +1,13 @@
 import Lower.Logic
 
 /-!
-Each of the three generating reflections preserves the complete rules. We work
-with coordinate witnesses so that the treatment of boundaries and the
-identification of distinct formations do not depend on a search program.
+Prove in board coordinates that the three generating reflections preserve formations,
+edges and recursive foul decisions.
 -/
 namespace Renju.Lower
 open Geometry FoulSpec
 
-/-- Reflection in the H file. This is an involution on all natural
-indices, including the unused rows above bit 224. -/
+/-- Reflecting twice across the H file restores every index, including those above 224. -/
 def reflect (p : Nat) : Nat := 15 * (p / 15) + (14 - p % 15)
 
 @[simp] theorem reflect_col (p : Nat) : reflect p % 15 = 14 - p % 15 := by
@@ -32,8 +30,8 @@ inductive Reflection
   | ranks
   | diagonal
 
-/-- The maps extend to involutions on all indices. This makes it possible
-to transport predicates on cells without choosing a finite encoding. -/
+/-- Extend each reflection to all natural indices so the proofs can compare boards bit by
+bit. -/
 def act : Reflection → Nat → Nat
   | .files, p => reflect p
   | .ranks, p => if p < 225 then 15 * (14 - p/15) + p%15 else p
@@ -51,7 +49,7 @@ def act : Reflection → Nat → Nat
 @[simp] theorem act_eq {r : Reflection} {p q : Nat} : act r p = act r q ↔ p = q :=
   ⟨fun h => by simpa using congrArg (act r) h, fun h => congrArg _ h⟩
 
-/-- The two sets of stones correspond square by square. -/
+/-- Match the stones point by point. -/
 def Reflected (r : Reflection) (B C : Nat) : Prop := ∀ i, B.testBit i = C.testBit (act r i)
 
 namespace Reflected
@@ -102,7 +100,7 @@ private def newRow : Reflection → Int → Int → Int
   | .ranks,_,y => 14 - y
   | .diagonal,x,_ => x
 
-/-- Corresponding signed offsets are allowed to point outside the board. -/
+/-- Signed offsets may land outside the board. -/
 private def Aligned (r : Reflection) (a d : Direction) (p q : Nat) (k l : Int) : Prop :=
   col d q l = newCol r (col a p k) (row a p k) ∧
   row d q l = newRow r (col a p k) (row a p k)
@@ -140,7 +138,7 @@ private theorem anchor {a : Direction} {p : Nat} {k : Int}
     (hk : 0 ≤ k) (ok : Inside a p k) : p < 225 := by
   cases a <;> simp [Inside,row,Direction.dy] at ok <;> omega
 
-/-- Reversing a line exchanges its first and last squares. -/
+/-- Reversing the line exchanges its endpoints. -/
 private def start (r : Reflection) (a : Direction) (p : Nat) : Nat :=
   act r (if reversed r a then index a p 4 else p)
 
@@ -215,9 +213,8 @@ private theorem white_imp (h : Reflected r W U) {w : Nat} (winW : whiteWin W w =
 theorem white_eq (h : Reflected r W U) (w : Nat) : whiteWin W w = whiteWin U (act r w) := by
   exact Bool.eq_iff_iff.mpr ⟨h.white_imp,fun ok => by simpa using h.symm.white_imp ok⟩
 
-/- Forbidden patterns use intervals based at the newly placed stone.
-   In a reversed interval whose last index is n, both the origin
-   offset j and the tested offset k are reflected about its midpoint. -/
+/- If the last index is `n`, reversal sends the new stone at `j` to `n-j` and the test point
+at `k` to `n-k`. -/
 private def moveJ (r : Reflection) (a : Direction) (n j : Nat) : Nat :=
   if reversed r a then n - j else j
 
@@ -360,8 +357,8 @@ private theorem increase {q : Nat} (hq : Fresh B q) : B < B ||| bit q := by
   apply hq.2
   simpa [stones] using e
 
-/-- For an apparent three, the reflected continuation must be legal.
-The recursive call uses the opposite orientation on the extended boards. -/
+/-- Reflect the extension of the three as well. The recursive step uses the converse relation
+on the extended boards. -/
 private theorem mapFoul {B C W U : Nat} (h : Reflected r B C) (g : Reflected r W U) (hb : B < 2^225)
     (hc : C < 2^225) {b : Nat} (bad : Foul B W b) : Foul C U (act r b) := by
   rw [Foul] at bad ⊢
@@ -401,7 +398,7 @@ theorem width (h : Reflected r B C) (hb : B < 2^225) : C < 2^225 := by
   rw [h.symm]
   exact Nat.testBit_lt_two_pow (Nat.lt_of_lt_of_le hb (Nat.pow_le_pow_right (by decide) hi'))
 
-/-- Transfer every legal Black branch and the White reply chosen on it. -/
+/-- Transport each legal Black move together with its White reply. -/
 theorem holds (h : Reflected r B C) (g : Reflected r W U) (hb : B < 2^225)
     (hc : C < 2^225) {k : Nat} (safe : Holds k B W) : Holds k C U := by
   induction k generalizing B C W U with

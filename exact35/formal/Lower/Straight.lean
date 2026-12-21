@@ -1,8 +1,9 @@
 import Lower.StraightFour
 
-/-! The only way to threaten two distinct exact fives after a legal Black
-move, provided there was no previous win, is to complete the four interior
-stones of an open six-cell interval. -/
+/-!
+If Black had no immediate win before a legal move, two new winning points must be the
+ends of the same straight four.
+-/
 namespace Renju.Lower.Straight
 open Geometry Windows FoulSpec
 
@@ -87,8 +88,7 @@ private theorem before {B W b x y p q : Nat} {a : Direction}
     exact filled ex.1 ⟨j,rfl⟩ nn
 
 
-/-- Two different legal winning exits force one open straight four.
-The endpoints of that six-cell interval are exactly the winning squares. -/
+/-- The two winning points are the ends of this six-cell interval. -/
 theorem two_wins {B W b x y : Nat} (bound : B < 2^225) (sep : W &&& B = 0)
     (now : clear B W = true) (vb : Vacant B W b) (legal : foul (B ||| bit b) W b = false)
     (vx : Vacant (B ||| bit b) W x) (vy : Vacant (B ||| bit b) W y)
@@ -111,8 +111,7 @@ theorem two_wins {B W b x y : Nat} (bound : B < 2^225) (sep : W &&& B = 0)
   · obtain ⟨o,f,t⟩ := before d vy vx ey ex (gap_in_line now vy ey) eq.symm gt
     exact ⟨a,q,o,f,Or.inr t⟩
 
-/-- One unoccupied White reply is enough if any winning continuations
-coincide. If there is none, pick any spare square. -/
+/-- Block the common winning point. If there is no threat, any vacant point will do. -/
 theorem block {S W : Nat}
     (space : ∃ w, Vacant S W w)
     (unique : ∀ x y, Vacant S W x → Vacant S W y →
@@ -136,8 +135,8 @@ theorem block {S W : Nat}
   have ey := ok y ⟨vy.1,vy.2.1,freeY.1⟩ hy
   simpa [ey] using freeY.2
 
-/-- The restriction can also be used for a single Black move, e.g. the
-forced block of White's unique winning move in a terminal branch. -/
+/-- The same argument works for a single move, such as Black's forced block of White's only
+win. -/
 theorem safeAt {B W b : Nat} (bound : B < 2^225) (sep : W &&& B = 0)
     (now : clear B W = true) (space : twoEmpty (free B W) = true)
     (vb : Vacant B W b) (legal : foul (B ||| bit b) W b = false)

@@ -1,8 +1,9 @@
 import Lower.StraightSweep
 
-/-! Incrementally maintain open six-cell intervals and unobstructed five-cell intervals.
-The two masks record only boundary conditions. Occupancy inside a window
-is kept separately in the histogram. -/
+/-!
+Two masks track the boundary conditions of five- and six-cell windows. The histogram
+counts the stones inside.
+-/
 namespace Renju.Lower.Seg.Filters
 
 structure Active where

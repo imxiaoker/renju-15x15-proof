@@ -1,7 +1,6 @@
 import Lower.StraightBits
 
-/-! Small sanity checks at board edges, on crossing fours, and on
-an existing White win that forces just one Black reply. -/
+/-! Test board edges, intersecting fours and a forced block of White's win. -/
 namespace Renju.Lower.Straight.Examples
 open Geometry
 

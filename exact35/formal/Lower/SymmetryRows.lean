@@ -1,7 +1,7 @@
 import Lower.SymmetryOpenings
 import Lower.Inventory
 
-/-! Interface from checked certificate rows to the reduced proof obligation. -/
+/-! Relate the checked rows to the representative third moves. -/
 namespace Renju.Lower
 open Rows
 
@@ -41,7 +41,8 @@ theorem lowerFromRepresentativeRemaining {checked : List Key} (valid : AllSolved
     ¬ Game.WinWithin d .black 0 0 :=
   lowerFromRepresentatives ((representativeRemaining_iff valid).mp h) hd
 
-/-- A coverage test can be checked independently of the row contents. -/
+/-- Coverage depends on which opening pairs occur, so it can be checked separately from their
+continuations. -/
 theorem allRepresentatives {checked : List Key} (valid : AllSolved checked)
     (complete : representativePending checked = []) : RepresentativeAfterSix 14 := by
   apply (representativeRemaining_iff valid).mp

@@ -1,16 +1,16 @@
 import Std
 
 /-!
-The 225 cells have indices A15 = 0, ..., O1 = 224. A set of cells is
-represented by the natural number whose i-th bit indicates membership.
+Number the board row by row from A15 at 0 to O1 at 224.
+Bit `i` of a set records whether it contains point `i`.
 -/
 namespace Renju
 
 def bit (i : Nat) : Nat := 1 <<< i
 def sub (a b : Nat) : Prop := ∀ i, a.testBit i = true → b.testBit i = true
 
-/-- A nonempty domain X stands for exactly one White stone, at some x in X.
-When X is empty there is no unspecified stone. -/
+/-- `W` contains the fixed White stones. A nonempty `X` locates one more White stone
+somewhere in `X`. -/
 def Realizes (W X V : Nat) : Prop :=
   (X = 0 ∧ V = W) ∨ ∃ x : Nat, X.testBit x = true ∧ V = W ||| bit x
 
@@ -51,16 +51,16 @@ theorem every_sound {s : Nat} {f : Nat → Bool} {x : Nat}
     (h : every s f = true) (hx : s.testBit x = true) : f x = true :=
   scanBits_sound h hx
 
-/-- Full board and legal cells left over after both colors. -/
+/-- The low 225 bits cover the board. -/
 def boardMask : Nat := 2^225 - 1
 @[inline] def free (B W : Nat) := without boardMask (B ||| W)
 
-/-- A reserve of points survives the placement of at most one stone from X. -/
+/-- At least one point of `s` survives any one placement in `X`. -/
 @[inline] def reserve (s X : Nat) : Bool :=
   s != 0 && (!X.testBit s.log2 || (s ^^^ bit s.log2) != 0)
 
-/-- Each white move in R must leave at least one attainable exact five in F.
-X is a prior (optional) unspecified stone of White. -/
+/-- Each reply in `R` must leave Black a win in `F`, even after accounting for the earlier
+White stone in `X`, if any. -/
 @[inline] def finish (F X R : Nat) : Bool :=
   if R == 0 then true else
   F != 0 &&
@@ -68,7 +68,7 @@ X is a prior (optional) unspecified stone of White. -/
   let rest := F ^^^ bit i
   (!R.testBit i || reserve rest X) && (!X.testBit i || reserve rest R)
 
-/-- No remaining points after subtracting x, or the property holds for that domain. -/
+/-- Apply `f` to the remaining points only if removing `x` leaves any. -/
 @[inline] def withRest (R : Nat) (x : Nat) (f : Nat → Bool) : Bool :=
   let Y := without R (bit x)
   Y == 0 || f Y

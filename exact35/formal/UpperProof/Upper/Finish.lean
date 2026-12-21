@@ -1,12 +1,8 @@
 import Renju.Bits
 
 /-!
-# Finishing against one or two choices of White
-
-Masks denote sets of cells. A nonempty mask contributes its highest set bit.
-XOR with that bit removes just this point. If White can occupy it, we
-use a surviving point of the remaining mask. No count of unplayed points
-or choice of a representative reply is assumed.
+Take the highest set bit in Black's winning mask. If either White stone can occupy that
+point, remove it and check that a win survives the other stone.
 -/
 namespace Renju
 

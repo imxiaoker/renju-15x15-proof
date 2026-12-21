@@ -1,6 +1,6 @@
 import Lower.SymmetryAxes
 
-/-! Reflection in the H file, specialized to the fixed H8 H9 opening. -/
+/-! Reflection across the H file fixes H8 and H9. -/
 namespace Renju.Lower
 open FoulSpec
 

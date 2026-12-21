@@ -1,7 +1,9 @@
 import Lower.BundleWordsRepeat
 
-/-! Compute marker 252's double replies without reconstructing a full
-900-bit mask. Every affected window is projected with a native-word scan. -/
+/-!
+For tag 252, scan White's windows one word at a time for moves that leave two winning
+points.
+-/
 namespace Renju.Lower.WordsDirect.Doubles
 open Seg Seg.Spoilers
 

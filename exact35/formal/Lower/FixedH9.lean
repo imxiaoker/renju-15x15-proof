@@ -1,8 +1,9 @@
 import Lower.Strategies
 
-/-! A single legal White defense beginning at H9. The witness can depend on
-all previous moves. Once the opening is fixed, the existing minimax reply
-works at every later decision with the same 34-ply horizon. -/
+/-!
+White answers H8 at H9. On later turns, `testReply 34` subtracts the history length and
+the current White move from 34.
+-/
 namespace Renju.Lower
 open Game
 
@@ -32,8 +33,7 @@ private theorem afterH9 {σ : Policy} {h : List Point} {s : Side} {B W t : Nat}
     rw [eq] at e n rest
     exact .white e n rest
 
-/-- H8 has coordinates `(7,7)` and H9 has coordinates `(6,7)` because
-rows are counted from the top. The game length includes both stones. -/
+/-- Numbering rows and columns from the top left gives H8 at `(7,7)` and H9 at `(6,7)`. -/
 theorem singleH9 (guard : Holds 16 (bit 112) (bit 97)) :
     ∃ τ : Reply, Permitted τ ∧ τ [(7,7)] (bit 112) 0 = (6,7) ∧
       ∀ σ : Policy, ∀ t, t ≤ 34 → ¬ EndsInFive σ τ [] .black 0 0 t := by
@@ -57,9 +57,8 @@ theorem singleH9 (guard : Holds 16 (bit 112) (bit 97)) :
         exact win
       exact reject guard (d := 32) (by decide) ((bw_iff 32 .black _ _ (by decide)).mpr wins)
 
-/-- A Black strategy wins by ply 35 against every legal White reply.
-A single White defense with second move H9 prevents every Black strategy
-from winning by ply 34. Against each other they finish on ply 35. -/
+/-- One Black policy wins by ply 35 against every legal defence. One White defence holds
+through ply 34 against every Black policy. Played together they end on ply 35. -/
 theorem sharpStrategies (upper : WinWithin 35 .black 0 0)
     (guard : Holds 16 (bit 112) (bit 97)) :
     ∃ σ : Policy, ∃ τ : Reply,

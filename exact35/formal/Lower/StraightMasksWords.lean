@@ -1,9 +1,10 @@
 import Lower.StraightMasks
 import Lower.BundleWordsState
 
-/-! Dispatch the last-three check directly on the surviving machine words.
-The two checks on the empty squares of a single interval still use board
-coordinates, independent of the histogram representation. -/
+/-!
+Scan the surviving words for the last three Black turns. Use board coordinates for the
+two gaps in each window.
+-/
 namespace Renju.Lower.Seg.Filters
 
 open Straight Straight.Sweep
@@ -255,8 +256,6 @@ private theorem words_ok {step : Step} {B W : Nat} {Q : Nat → Nat → Nat → 
 
 end Reduced
 
-/-- The caller can test the intersection directly in UInt64 words and need
-only convert the two masks to a logical view in the correctness proof. -/
 def checkReduced (B W : Nat) (blocked : Bool) (highMask lowMask : Words.Mask) : Bool :=
   if blocked then false else
     match Reduced.words (Reduced.high B) highMask 15 (Vector.replicate 225 (free B W)) with

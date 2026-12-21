@@ -1,8 +1,9 @@
 import Lower.Spoilers
 
-/-! A reduced candidate set for the 252 marker. Any genuine double must use
-at least two different three-stone White intervals through the same move.
-Compute a mask of repeated cells before constructing the exit sets. -/
+/-!
+A White fork must lie in at least two windows with three White stones. Find repeated
+points before computing their winning sets.
+-/
 namespace Renju.Lower.Seg.Spoilers.Repeated
 
 private def sweep : Nat → Nat → Nat → Nat → Nat
@@ -150,8 +151,8 @@ end Renju.Lower.Seg.Spoilers.Repeated
 
 namespace Renju.Lower.Seg
 
-/-- Only the computation of the White fork masks differs from spoilers.
-All guard components and the explicit Black replies are unchanged. -/
+/-- Filtering by repeated points gives the same exceptional Black moves and the same guard as
+`spoilers`. -/
 def fastSpoilers (s t : Hist) (B W r : Nat) : Nat × Bundle :=
   let F := free B W
   let forks := Spoilers.Repeated.fast t F

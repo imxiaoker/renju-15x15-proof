@@ -2,10 +2,9 @@ import Lower.SpoilersFork
 import Lower.White
 
 /-!
-The fork argument is valid on each board represented by the hidden stones.
-The first Black move must miss the open three-stone windows. Additional
-restrictions on two-, one- and zero-stone windows ensure that even after
-that Black move no exact five can be completed in the following turn.
+Check the gaps in each window with three Black stones, no White stones and no Black stone
+just beyond either end. In sparser windows, limit hidden stones so Black cannot win
+before White completes the fork.
 -/
 namespace Renju.Lower.Seg
 
@@ -108,8 +107,7 @@ private theorem blank {B W b u : Nat} {xs : List Nat}
 
 end Spoilers
 
-/-- The first component is the mask of Black moves that still require
-individual proofs. The second is the guard for all other moves. -/
+/-- Return the Black moves that need individual checks and the guard for the remaining moves. -/
 def spoilers (s t : Hist) (B W r : Nat) : Nat × Bundle :=
   let F := free B W
   let forks := Spoilers.collectForks t F

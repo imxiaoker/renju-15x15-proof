@@ -2,8 +2,10 @@ import Lower.BundleWordsViews
 import Lower.BundleVisit
 import Lower.SymmetryD4
 
-/-! Check a certificate with word-based histogram updates. Only sparse
-buckets needed by the current tag are converted to ordinary masks. -/
+/-!
+Update counts one word at a time. Convert a bucket to a `Nat` only when the current rule
+needs it.
+-/
 namespace Renju.Lower.WordsReader
 open Seg hiding Position
 
@@ -296,8 +298,6 @@ theorem oriented_ok {data : ByteArray} {step : Step} {a : Position} {k c d : Nat
     · cases h
   · cases h
 
-/-- Orientation is consumed by a nonrecursive wrapper. All recursive
-calls through a reply, including common replies, decrease the budget. -/
 def walk (data : ByteArray) : Nat → Step
   | 0, _, _, c => some (c,.empty)
   | k+1, a, r, c =>
@@ -340,8 +340,6 @@ theorem sound (data : ByteArray) (k : Nat) : Sound (walk data k) k := by
       · exact node_ok ih p res
     · cases h
 
-/-- The endpoint is checked even for a subtree cut from the middle of a
-larger certificate. An incorrect offset cannot supply missing moves. -/
 def check (data : ByteArray) (k B W c stop : Nat) : Bool :=
   c <= stop && stop <= data.size && ample B W k &&
     match walk data k (Words.Position.initial B W) 0 c with

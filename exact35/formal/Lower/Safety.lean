@@ -38,8 +38,7 @@ theorem place_le (i B : Nat) (xs : List Nat) : weight B i ≤ weight (place B xs
     | false =>
       cases z : (place B xs).testBit y <;> simp [h,z] <;> omega
 
-/-- The cap for a window can be dropped if too few stones remain hidden
-to exceed it. This matters because most checked positions have rank zero. -/
+/-- At most `r` stones are hidden, so a limit of `r` or more cannot bind. -/
 @[inline] def limits (r avoid q1 q2 q3 : Nat) : Bundle :=
   if r == 0 then .empty else
   ⟨avoid,if r > 1 then q1 else 0,if r > 2 then q2 else 0,if r > 3 then q3 else 0⟩

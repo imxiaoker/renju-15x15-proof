@@ -2,12 +2,12 @@ import Upper.Entry
 import Upper.Strategy
 import Cases
 
-/-! The final theorem, with all physical orientations checked on the board. -/
+/-! Combine the 35 attack books to prove the upper bound. -/
 open Renju
 
 namespace Renju
 
-/-- Physical White 2 locations from the 35 books. -/
+/-- Book orientations paired with the corresponding White replies to H8. -/
 def allEntries : List Choices :=
   [Cases.A15.entries, Cases.B15.entries, Cases.C15.entries, Cases.D15.entries,
    Cases.E15.entries, Cases.F15.entries, Cases.G15.entries, Cases.H15.entries,
@@ -19,14 +19,13 @@ def allEntries : List Choices :=
    Cases.G11.entries, Cases.H11.entries, Cases.F10.entries, Cases.G10.entries,
    Cases.H10.entries, Cases.G9.entries, Cases.H9.entries]
 
-/-- Coverage is decided by the kernel on the explicit 224-cell set.
-The computed entries are the very same definitions used in the book checks. -/
+/-- The kernel checks that the entries used by the books cover exactly the 224 points other
+than H8. -/
 theorem fullBoard : union allEntries = free center 0 := by decide +kernel
 
 end Renju
 
-/-- Black can force a legal exact five by ply 35 inclusive from the empty
-board, with the first move at H8, no exchange and no passing. -/
+/-- Opening at H8, Black can force an exact five by ply 35 without swaps or passes. -/
 theorem upper35 : Renju.Upper35 := by
   apply reduce35 allEntries fullBoard
   simp only [allEntries, List.forall_mem_cons, List.not_mem_nil, false_implies,
@@ -50,15 +49,14 @@ theorem upper35 : Renju.Upper35 := by
    accepted Cases.H10.checked, accepted Cases.G9.checked,
    accepted Cases.H9.checked⟩
 
-/-- The same bound with quantified board coordinates, exact lines and the
-well-founded recursive definition of forbidden threes. -/
+/-- The same 35-ply bound in board coordinates with the recursive foul rule. -/
 theorem renju35 : Renju.Game.WinWithin 35 .black 0 0 :=
   (Renju.Game.bw_iff 35 .black 0 0 (by decide)).mp upper35
 
 open Renju.Game
 
-/-- A board-only Black strategy, winning against every permitted White
-strategy, including strategies that observe the entire history. -/
+/-- One board-based Black policy wins by ply 35 even against White replies that use the
+entire history. -/
 theorem strategy35 :
     ∃ σ : Policy, σ 0 0 = (7,7) ∧ ∀ τ : Reply, Permitted τ →
       ∃ t, t ≤ 35 ∧ t % 2 = 1 ∧ EndsInFive σ τ [] .black 0 0 t :=

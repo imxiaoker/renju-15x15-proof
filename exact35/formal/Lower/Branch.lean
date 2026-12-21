@@ -1,8 +1,8 @@
 import Lower.Guards
 namespace Renju.Lower
 
-/-- At a nonfinal Black turn, a foul or an available White answer suffices.
-The absence of immediate exact Black fives must be checked separately. -/
+/-- The caller rules out an immediate Black win. After a legal Black move, White must win or
+withstand the remaining Black turns. `finalTurn` handles the last move separately. -/
 def Answer (k B W b : Nat) : Prop :=
   foul (B ||| bit b) W b = false →
     ∃ w, Vacant (B ||| bit b) W w ∧
@@ -45,8 +45,8 @@ theorem explicitReply {k B W r b w : Nat} {g : Guard}
   rw [← place_add]
   exact ⟨w,a,rest.imp_right fun z => z xs hf⟩
 
-/-- A foul on the base board excludes a move only with no omitted stones.
-The full free mask forces the representation back to its base board. -/
+/-- An extra Black stone can change a foul verdict. Reserving every vacant point forces the
+hidden list to be empty. -/
 theorem explicitFoul {k B W r b : Nat}
     (bad : foul (B ||| bit b) W b = true) :
     Explicit k B W r b ⟨free B W,[]⟩ := by
@@ -65,8 +65,8 @@ theorem finalTurn {B W r : Nat} {g : Guard} (safe : NoFive B W r g) :
     Covers 1 B W r g :=
   fun xs f => clearOne (safe xs f)
 
-/-- Every vacant Black point is used. The guard of the default continuation
-decides which points are left for individual proofs. -/
+/-- Check each vacant point in `d.avoid` separately. The general branch covers all other
+Black moves. -/
 theorem splitBranches {k B W r : Nat} {g d : Guard}
     (safe : NoFive B W r g)
     (generic : Universal k B W r d)

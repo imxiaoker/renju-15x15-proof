@@ -2,25 +2,25 @@ import Renju.Rules
 import Renju.Lines
 
 /-!
-# Statement of the problem
+# Counting plies from the empty board
 
-15 × 15, Black first at H8, alternating actual stones. No swaps, prescribed
-opening triples, or passes. Both players' stones count toward the stated limit.
-This specification has no reference to books, move generators or rankings.
-Masks are little endian, index 15*r+c. Each board reachable from 0 consists
-of disjoint subsets of the first 225 bits. -/
+Black opens at H8. Play then alternates without swaps, passes or
+further opening restrictions. Each stone counts as one ply.
+
+Bit `15*r+c` represents row `r`, column `c`, in each colour's mask.
+-/
 namespace Renju
 inductive Side where
   | black | white
 
-/-- The unrestricted choice of a vacant intersection. -/
+/-- A point on the board occupied by neither player. -/
 def Vacant (B W p : Nat) : Prop :=
   p < 225 ∧ B.testBit p = false ∧ W.testBit p = false
 
-/-- Black can force victory within the given number of remaining plies.
-An exact five wins immediately, taking precedence over any simultaneous
-foul. Otherwise every Black move must pass the recursive forbidden-move
-test. On a White turn a filled board is *not* a win for Black. -/
+/-- Black can force a win within the remaining plies. An exact five
+takes precedence over a simultaneous foul. Otherwise Black must
+pass the recursive foul test. On White's turn there must be a move,
+and Black must still win after every legal reply. -/
 def BW : Nat → Side → Nat → Nat → Prop
   | 0, _, _, _ => False
   | d+1, .black, B, W =>
@@ -32,6 +32,6 @@ def BW : Nat → Side → Nat → Nat → Prop
       ∀ w, Vacant B W w →
         whiteWin W w = false ∧ BW d .black B (W ||| bit w)
 
-/-- The empty-board bound, including the first and last stones. -/
+/-- At most 35 plies, counting both the opening and the winning stone. -/
 def Upper35 : Prop := BW 35 .black 0 0
 end Renju

@@ -2,17 +2,15 @@ import Renju.Rules
 import Upper.Geometry
 
 /-!
-The local array used by the foul classifier and the global bit-parallel
-verifier use different algorithms for exact fives. Both agree with the
-coordinate statement about contiguous runs through the new move.
+The foul test looks near the new stone, while the winning mask scans the board. Both
+detect exactly the fives through that stone with no Black neighbour at either end.
 -/
 namespace Renju.Geometry
 open Forbidden
 
 private abbrev State := List Band × List Nat × List Band
 
-/-- The bit for the cell at displacement k from b in the given direction.
-    Zero means off the board. -/
+/-- The bit at offset `k` from `b`, or zero beyond the board. -/
 private def point (b : Nat) (dx dy k : Int) : Nat :=
   let x := (b % 15 : Nat) + k * dx
   let y := (b / 15 : Nat) + k * dy
@@ -300,8 +298,8 @@ private theorem fit (B b : Nat) (a : Direction) (p : Nat) (sg : Segment a p b) :
   rw [covers,full5 B a p sg.1]
   simp only [interval,avoids_or,far,Exact,Five,sg.2,and_true]
 
-/-- The local classifier recognizes exactly the contiguous Black fives
-    through b on the occupied board, including those at the edges. -/
+/-- The local test agrees with the coordinate definition, including fives that end at the
+edge. -/
 theorem local_exact_iff (B b : Nat) (hb : b < 225) :
     Forbidden.exact B b = true ↔ ∃ a p, Exact B b a p := by
   simp only [Forbidden.exact,List.any_eq_true, Bool.and_eq_true,beq_iff_eq,local_intervals hb]
@@ -312,8 +310,8 @@ theorem local_exact_iff (B b : Nat) (hb : b < 225) :
     have sg : Segment a p b := ⟨fun k => (h.1.1 k).1,h.1.2⟩
     exact ⟨interval (span a p),⟨a,p,sg,rfl⟩,(fit B b a p sg).mpr h⟩
 
-/-- The global finishing mask and the local exact-five precedence test
-    used in recursive foul classification agree on every new Black move. -/
+/-- For an on-board point `b` with no Black stone, the winning mask agrees with the local
+test after placing the stone. -/
 theorem wins_local (B b : Nat) (hb : b < 225) (fresh : B.testBit b = false) :
     (wins B).testBit b = Forbidden.exact (B ||| bit b) b := by
   apply Bool.eq_iff_iff.mpr

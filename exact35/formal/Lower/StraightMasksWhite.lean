@@ -1,8 +1,9 @@
 import Lower.BundleWordsDirectViews
 
-/-! A window in the White four-stone bucket is on the board and contains
-no Black stones. Its empty points are obtained by deleting White stones
-alone. The result equals the full projection on every valid histogram. -/
+/-!
+A window in White's four-stone bucket contains no Black stones. Removing the White stones
+leaves the gap.
+-/
 namespace Renju.Lower.WordsDirect
 open Words (Mask)
 

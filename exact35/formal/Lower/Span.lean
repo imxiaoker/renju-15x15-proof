@@ -1,8 +1,9 @@
 import Lower.Windows
 
-/-! Bit index 225*a+p describes the five starting at p on axis a.
-Only actual on-board intervals are used. The tables also describe the
-six-cell extension at the positive end of each interval. -/
+/-!
+Window `225*a+p` starts at `p` on axis `a`. The table also records the next cell in that
+direction. Only on-board windows count.
+-/
 namespace Renju.Lower.Seg
 open Geometry
 

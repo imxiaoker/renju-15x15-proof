@@ -1,8 +1,10 @@
 import Lower.BundleWordsState
 import Lower.StraightMasks
 
-/-! A position shares the two edge-condition masks between all terminal
-rules. Ordinary updates require only the points added by this reply. -/
+/-!
+The endgame tests share two boundary masks. Each move changes only the bits for the
+affected windows.
+-/
 namespace Renju.Lower.WordsFinal
 
 structure Position where

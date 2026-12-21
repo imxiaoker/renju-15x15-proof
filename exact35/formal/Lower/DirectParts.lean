@@ -38,8 +38,8 @@ theorem finish_ok {res : WordsDirect.Output} {a : Position} {r d k : Nat} {g : B
     · exact Bundle.covers_clip_iff.mpr proof
   · cases h
 
-/-- Byte 247 is an extension of the upstream format used only on the
-boundary of a proved subtree with zero hidden Black stones. -/
+/-- Tag 247 requires at least four Black turns left and no hidden stones. The turn count and
+both bitboards must match the cited goal. -/
 def walk (data : ByteArray) (l : List Goal) : Nat → WordsDirect.Step
   | 0, _, _, c => some (c,.empty)
   | k+1, a, r, c =>

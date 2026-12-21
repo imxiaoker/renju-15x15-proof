@@ -1,7 +1,9 @@
 import Lower.H35
 
-/-! A cut is a lemma about a particular board. Only the full state is
-compared. No identifier, digest or offset can authorize a cut. -/
+/-!
+A subtree can end at a proved goal only if both bitboards and the number of Black turns
+left match.
+-/
 namespace Renju.Lower.Leaves
 open Seg
 
@@ -61,8 +63,7 @@ theorem finish_ok {res : Stream.Output} {a : Position} {r d k : Nat} {g : Bundle
     · exact Bundle.covers_clip_iff.mpr proof
   · cases h
 
-/-- Byte 247 is an extension of the upstream format used only on the
-boundary of a proved subtree with zero hidden Black stones. -/
+/-- Tag 247 requires at least four Black turns left and no hidden stones. -/
 def walk (data : ByteArray) (l : List Goal) : Nat → Stream.Step
   | 0, _, _, c => some (c,.empty)
   | k+1, a, r, c =>

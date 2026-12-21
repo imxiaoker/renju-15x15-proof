@@ -1,7 +1,9 @@
 import Lower.BundleWordsDirectViews
 
-/-! Four words are enough for every on-board cell. Only the first 225
-bits matter when computing candidate replies against a vacant-cell mask. -/
+/-!
+Four 64-bit words hold the board. Intersecting with the vacant points clears all bits
+above 224.
+-/
 namespace Renju.Lower.WordsDirect
 
 structure Cells where

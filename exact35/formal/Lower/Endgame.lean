@@ -1,8 +1,9 @@
 import Lower.Openings
 
-/-! Short endgames. The fast path gives Black an additional stone on any
-vacant square and even counts overlines as threats. The other path tests
-each possible attack on the actual board. -/
+/-!
+`fastPair` allows an extra Black stone on any vacant point and treats even overlines as
+threats. If that test fails, check Black's moves and White's blocks individually.
+-/
 namespace Renju.Lower
 
 def clear (B W : Nat) : Bool := (wins B &&& free B W) == 0

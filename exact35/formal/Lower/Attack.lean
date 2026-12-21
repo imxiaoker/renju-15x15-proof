@@ -1,8 +1,8 @@
 import Lower.ThirdTurn
 namespace Renju.Lower
 
-/-- Use a winning point for White to reduce Black's freedom to a single reply.
-Both the threat and the exceptional reply are verified. -/
+/-- Once an immediate Black win is ruled out, only the block at White’s winning point needs a
+separate check. -/
 def withThreat (answer : Nat → Bool) (B W : Nat) : Bool :=
   let T := wins W &&& free B W
   T != 0 && clear B W && answer T.log2

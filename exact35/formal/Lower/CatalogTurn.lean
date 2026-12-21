@@ -1,8 +1,6 @@
 import Lower.TurnParts
 import Lower.Catalog
 
-/-! Reuse the existing catalog encoding. Both segmented readers receive
-exactly the same jobs, dependency lists and byte ranges. -/
 namespace Renju.Lower.CatalogTurn
 
 abbrev num := Catalog.num

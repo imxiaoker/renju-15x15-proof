@@ -1,9 +1,10 @@
 import Lower.StraightDefense
 import Lower.Transitions
 
-/-! Direct interfaces for the replay checker. Tag 253 applies at rank zero.
-Tag 248 permits zero or one omitted Black stone, excluding the cells computed
-by the extra-stone check and those banned by the immediate-win check. -/
+/-!
+Tag 253 requires no hidden stones. Tag 248 allows at most one. It must avoid every point
+excluded by either the immediate-win test or the extra-stone test.
+-/
 namespace Renju.Lower.Straight
 open Seg
 

@@ -2,9 +2,8 @@ import Lower.Symmetry
 import Lower.Openings
 
 /-!
-H8 and H9 are fixed by reflection. Black 3 on the H file is its own
-representative. White 4 need not be fixed then, so we retain *every*
-Black 5 under each retained choice of Black 3.
+Reflection fixes H8, H9 and a third move on the H file. White can play off that file at
+ply 4, so all 221 fifth moves still need checking.
 -/
 namespace Renju.Lower
 
@@ -27,8 +26,7 @@ theorem representative_reflect {b : Nat} (l : b % 15 < 7) : 7 ≤ reflect b % 15
 theorem representativeOfAfterSix {k : Nat} (h : AfterSix k) : RepresentativeAfterSix k :=
   fun b v _ => h b v
 
-/-- The direct proof reflects the White strategy itself. Only the choices
-stored for the representatives are used in it. -/
+/-- Reflect the entire White strategy for the representative opening. -/
 theorem representativeStrategy {k : Nat} (ok : opening = true)
     (h : RepresentativeAfterSix k) : Holds (k+2) B2 W2 := by
   unfold opening at ok
@@ -58,9 +56,8 @@ theorem lowerFromRepresentatives (h : RepresentativeAfterSix 14) {d : Nat} (hd :
     ¬ Game.WinWithin d .black 0 0 :=
   fromH9 (representativeOpenings h) hd
 
-/-- Optional consistency test for the fully expanded White reply tables.
-The direct proof above needs no equality between the stored replies on
-opposite sides of the board. -/
+/-- Check whether the reply tables agree under reflection. The strategy proof above uses only
+the representative entries. -/
 def reflectionCheck : Bool :=
   every (free B2 W2) fun b =>
     if b % 15 < 7 then
@@ -88,8 +85,8 @@ theorem mirrorRow {b e : Nat} (ok : reflectionCheck = true)
   rw [h6]
   exact h4.place _
 
-/-- Transfer to the original all-positions statement for any verified
-expansion of the two reply tables. -/
+/-- When the tables agree under reflection, the representatives cover every six-ply position
+reached after H8 and H9 with White’s replies at plies 4 and 6 fixed by the tables. -/
 theorem afterSixOfRepresentatives {k : Nat} (ok : reflectionCheck = true)
     (h : RepresentativeAfterSix k) : AfterSix k := by
   intro b vb e ve

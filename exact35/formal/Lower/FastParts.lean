@@ -39,8 +39,6 @@ theorem finish_ok {res : WordsFinal.Output} {a : Position} {r d k : Nat} {g : Bu
     · exact Bundle.covers_clip_iff.mpr proof
   · cases h
 
-/-- Byte 247 is an extension of the upstream format used only on the
-boundary of a proved subtree with zero hidden Black stones. -/
 def walk (data : ByteArray) (l : List Goal) : Nat → WordsFinal.Step
   | 0, _, _, c => some (c,.empty)
   | k+1, a, r, c =>

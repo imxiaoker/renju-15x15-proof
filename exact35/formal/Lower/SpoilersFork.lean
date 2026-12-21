@@ -2,21 +2,19 @@ import Lower.BundleExtra
 import Lower.Histogram
 
 /-!
-Marker 252 groups moves for which White can create two winning exits.
-The destinations of a White move are the other gaps in its unobstructed
-three-stone windows. They form a set, so overlapping windows never
-contribute the same winning exit twice.
+Tag 252 looks for a White move that leaves two distinct wins. Each unblocked window
+through that move with three White stones contributes its other gap. Overlapping windows
+may give the same point.
 -/
 namespace Renju.Lower.Seg.Spoilers
 
-/-- Candidate White moves and the winning points left after one of them. -/
 @[inline] def candidates (t : Hist) (F : Nat) : Nat := Bundle.project t.h &&& F
 
 @[inline] def destinations (t : Hist) (F w : Nat) : Nat :=
   without (Bundle.project (t.h &&& touched w) &&& F) (bit w)
 
-/-- A Black stone can remove at most one exit. With exactly two exits
-it must miss both, with three or more it need only miss the fork move. -/
+/-- Black can prevent the fork by occupying the proposed White move. If it would leave
+exactly two winning points, taking either one also suffices. -/
 @[inline] def fork (F w D : Nat) : Nat × Nat :=
   if twoEmpty D then
     let used := bit w ||| D
@@ -28,8 +26,8 @@ it must miss both, with three or more it need only miss the fork move. -/
   let pair := fork F w (destinations t F w)
   (acc.1 ||| pair.1,acc.2 ||| pair.2)
 
-/-- The first component records moves answered by some fork. The second
-protects the move and every possible destination against hidden stones. -/
+/-- The first mask records Black moves answered by a White fork. The second reserves the fork
+moves and their winning points against hidden stones. -/
 def collectForks (t : Hist) (F : Nat) : Nat × Nat :=
   Bundle.fold (candidates t F) (addFork t F) (0,0)
 

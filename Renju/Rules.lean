@@ -1,19 +1,15 @@
 import Renju.Bits
 
 /-!
-# Black's forbidden moves
-
-The position already includes the newly played Black stone `b`.
-Rows are indexed A15 = 0 through O1 = 224. Only formations through b
-count. The rule is defined on actual stones, independently of the strategy.
+Black's new stone at `b` is already in `B`. Only formations through that stone count
+towards a foul.
 -/
 namespace Renju
 namespace Forbidden
 
-/-- A five-cell interval (testing fours) or the four internal cells of
-a six-cell interval (testing threes). A candidate must be missing just
-one Black stone in `core`. The remaining two masks say which cells must
-be free of Black or White respectively. -/
+/-- For a four, `core` spans five cells. For a three, it spans the middle four cells of a
+six. In either case Black is one stone short. The other two masks specify where Black and
+White stones would block the formation. -/
 structure Band where
   core : Nat
   noBlack : Nat
@@ -26,16 +22,14 @@ structure Local where
   straights : List Band
   deriving Inhabited
 
-/-- The bit of the point displaced from b along direction (dx,dy), or
-zero for points off the board. -/
+/-- The bit for the point `k` steps from `b` in the given direction, or zero off the board. -/
 private def atOffset (b : Nat) (dx dy k : Int) : Nat :=
   let x := (b % 15 : Nat) + k * dx
   let y := (b / 15 : Nat) + k * dy
   if 0 ≤ x ∧ x < 15 ∧ 0 ≤ y ∧ y < 15 then bit (15 * y.toNat + x.toNat) else 0
 
-/-- Enumerate exactly the length 5 and 6 intervals through b on four
-axes. For a straight four both end moves must form exact fives, so
-neither of the cells beyond the two open ends may be Black. -/
+/-- Enumerate fives and sixes through `b` along all four axes. Both ends of a straight four
+must yield exact fives, so neither open end can have a Black stone just beyond it. -/
 def localGeometry (b : Nat) : Local := Id.run do
   let mut fives := []
   let mut sixes := []
@@ -69,8 +63,7 @@ structure Candidate where
   gap : Nat
   noWhite : Nat
 
-/-- Every candidate consists of all but one of its required core cells.
-The one-bit test recognizes positive powers of two. -/
+/-- A core is one Black stone short exactly when `missing` has a single set bit. -/
 @[inline] def candidates (B : Nat) (lines : List Band) : List Candidate :=
   lines.filterMap fun a =>
     let occupied := B &&& a.core
@@ -79,8 +72,8 @@ The one-bit test recognizes positive powers of two. -/
       some ⟨occupied, missing, a.noWhite⟩
     else none
 
-/-- Two distinct *sets of stones*, even if collinear. An open four
-with two ends contributes one four. A three can have multiple extensions. -/
+/-- Count formations by their Black stones. A straight four has two winning points but counts
+once. A three may likewise have several extensions. -/
 @[inline] def pair (W : Nat) (ls : List Candidate) (valid : Nat → Bool) : Bool :=
   ls.any fun r => (W &&& r.noWhite == 0) &&
     ls.any fun s => (r.stones != s.stones) && (W &&& s.noWhite == 0) &&
@@ -97,8 +90,8 @@ theorem clear_of_sub {W V m : Nat} (hw : sub W V) (h : V &&& m = 0) : W &&& m = 
   | false => rfl
   | true => rwa [hw i hs] at hj
 
-/-- Removing White stones can never eliminate a *geometric* candidate.
-This lemma makes no monotonicity assumption on recursively legal threes. -/
+/-- Removing White stones preserves the two geometric candidates. Their extensions may change
+legality, so the conclusion uses `anyGap`. -/
 theorem pair_sub {W V : Nat} {ls : List Candidate} {valid : Nat → Bool}
     (hw : sub W V) (h : pair V ls valid = true) : pair W ls anyGap = true := by
   simp only [pair, List.any_eq_true, Bool.and_eq_true, beq_iff_eq] at h ⊢
@@ -108,10 +101,9 @@ theorem pair_sub {W V : Nat} {ls : List Candidate} {valid : Nat → Bool}
 end Forbidden
 open Forbidden
 
-/-- Black's foul verdict after playing b. An exact five takes precedence.
-An extension of a three must produce a straight four without winning, and
-must itself pass the entire forbidden-move test. Each recursive call adds
-a missing Black stone. The bounded numeric measure eliminates depth cutoffs. -/
+/-- An exact five wins first. A three counts only if the same extension makes a straight four
+without winning or committing a foul. Each recursive call adds a Black stone, decreasing
+`2^225 - B`. -/
 def foul (B W b : Nat) : Bool :=
   !exact B b && (
     long B b ||
@@ -124,8 +116,8 @@ def foul (B W b : Nat) : Bool :=
 termination_by 2^225 - B
 decreasing_by omega
 
-/-- A sufficient condition for absence of a foul, without evaluating
-any recursive extensions. -/
+/-- With no overline and no geometric pair of fours or threes, the move needs no recursive
+test. -/
 def clearGeometry (B W b : Nat) : Bool :=
   !long B b &&
   !pair W (candidates B (geometry b).fives) anyGap &&
@@ -143,9 +135,8 @@ theorem clearGeometry_sound {B W b V : Nat} (h : clearGeometry B W b = true) (hw
   · exact Bool.false_ne_true (h.1.2.symm.trans (pair_sub hw z))
   · exact Bool.false_ne_true (h.2.symm.trans (pair_sub hw z))
 
-/-- A single check covers all possible locations of the unspecified
-White stone. If either double formation is geometrically possible we
-re-evaluate every individual placement, including the full recursion. -/
+/-- Try the fixed White stones first. If they leave a possible foul, run the recursive test
+for each possible placement of the remaining stone. -/
 def safe (B W X b : Nat) : Bool :=
   clearGeometry B W b ||
     if X == 0 then !foul B W b else every X fun x => !foul B (W ||| bit x) b

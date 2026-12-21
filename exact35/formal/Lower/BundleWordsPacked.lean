@@ -1,7 +1,6 @@
 import Lower.BundleWordsCells
 
-/-! Compute repeated board cells entirely in four native lanes. Only
-the resulting set of candidate moves is decoded as a board mask. -/
+/-! Track repeated points in four words and convert only the final candidate set to a `Nat`. -/
 namespace Renju.Lower.WordsDirect.PackedForks
 open Seg Seg.Spoilers
 

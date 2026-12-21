@@ -70,8 +70,8 @@ theorem touched_bit {i b : Nat} (hi : i < 900) (hb : b < 225) :
   rw [grid_get _ hb]
   exact Bool.eq_iff_iff.mpr (collect_iff (f := memberAt b) hi)
 
-/-- The five disjoint buckets hold the intervals still open to one colour,
-according to the number of that colour's stones already in each interval. -/
+/-- Group windows free of opposing stones by the number of friendly stones they contain, from
+zero to four. -/
 structure Hist where
   z : Nat
   o : Nat

@@ -1,8 +1,10 @@
 import Lower.BundleWordsPacked
 import Lower.StraightMasksPlay
 
-/-! Compute marker 252's double replies without reconstructing a full
-900-bit mask. Every affected window is projected with a native-word scan. -/
+/-!
+For tag 252, try points shared by several three-stone windows. For a reply at `w`,
+collect the other gap in each such window through `w`.
+-/
 namespace Renju.Lower.WordsDirect.PackedForks
 open Seg Seg.Spoilers
 open WordsDirect.Position.Lanes (stone stone_eq cut cut_eq)

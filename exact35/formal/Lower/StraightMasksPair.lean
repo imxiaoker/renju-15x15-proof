@@ -1,8 +1,7 @@
 import Lower.StraightMasks
 import Lower.LastPair
 
-/-! The last two Black turns. The mask of relevant six-cell intervals
-is shared by the ordinary exit and tags 249 and 251. -/
+/-! The ordinary two-turn check and tags 249 and 251 use the same six-cell windows. -/
 namespace Renju.Lower.Seg.Filters
 
 def inner (b : Nat) : Nat := grid (fun x => collect fun i => (line i).mid.testBit x) b

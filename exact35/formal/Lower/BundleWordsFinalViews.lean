@@ -2,7 +2,7 @@ import Lower.BundleWordsFinalState
 import Lower.BundleWordsViews
 import Lower.StraightMasksEnd
 
-/-! Avoid decoding any bucket unused by the particular certificate rule. -/
+/-! Decode only the buckets used by the current rule. -/
 namespace Renju.Lower.WordsFinal
 open Seg.Filters
 

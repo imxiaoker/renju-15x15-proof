@@ -1,7 +1,9 @@
 import Upper.Sound
 
-/-! From verified books to all legal White openings, then the empty board.
-This file contains no strategy data and uses no native evaluation. -/
+/-!
+Once the books cover all 224 replies to H8, counting the first two moves gives the bound
+from the empty board.
+-/
 namespace Renju
 
 abbrev Choices := List (Nat × Nat)

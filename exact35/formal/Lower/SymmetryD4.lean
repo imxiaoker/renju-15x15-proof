@@ -1,10 +1,8 @@
 import Lower.SymmetryAxes
 
 /-!
-The orientation byte of marker 250 selects a transpose, a file reflection,
-and a rank reflection in this order. Their composition is applied once per
-stone, using a table of one-bit masks. The proof derives the table contents
-from the coordinate maps and the rules for the three generating reflections.
+For tag 250, masks 4, 1 and 2 select the transpose, file reflection and rank reflection
+in that order. Each table entry gives the image of one stone.
 -/
 namespace Renju.Lower.D4
 
@@ -23,8 +21,8 @@ private def compose (t i : Nat) : Nat :=
   choose .ranks (t.testBit 1)
     (choose .files (t.testBit 0) (choose .diagonal (t.testBit 2) i))
 
-/-- Coordinate convention of the proof stream. A byte outside 0 to 7
-acts as the identity here. The stream parser can reject invalid bytes. -/
+/-- Out-of-range codes act as the identity here. The reader checks that the code is between 0
+and 7. -/
 def point (t i : Nat) : Nat := if t < 8 then compose t i else i
 
 def inverse (t i : Nat) : Nat :=
@@ -45,7 +43,7 @@ def inverse (t i : Nat) : Nat :=
 @[simp] theorem point_eq (t i j : Nat) : point t i = point t j ↔ i = j :=
   ⟨fun h => by simpa using congrArg (inverse t) h,fun h => congrArg _ h⟩
 
-/-- Explicit row and column form for comparison with the certificate format. -/
+/-- Give the certificate's coordinate map in rows and columns. -/
 theorem coordinates {t i : Nat} (ht : t < 8) (hi : i < 225) :
     point t i =
       let x := if t.testBit 2 then i/15 else i%15
@@ -63,7 +61,7 @@ private def masks (f : Nat → Nat) : Array Nat :=
 private def tables : Array (Array Nat) :=
   (Array.range 8).map fun t => masks (point t)
 
-/-- Fuel is a bound on bit width. Each step removes the highest set bit. -/
+/-- Each step clears the highest set bit, so the bit width bounds the number of steps. -/
 private def scan (table : Array Nat) : Nat → Nat → Nat → Nat
   | 0, _, acc => acc
   | k+1, s, acc =>
@@ -71,7 +69,7 @@ private def scan (table : Array Nat) : Nat → Nat → Nat → Nat
     let i := s.log2
     scan table k (s ^^^ bit i) (acc ||| table[i]?.getD 0)
 
-/-- Transformed board. The hot path visits only occupied squares. -/
+/-- Transform only occupied points. -/
 def reorient (t B : Nat) : Nat :=
   if t < 8 then scan (tables[t]?.getD #[]) 225 B 0 else B
 
@@ -129,7 +127,7 @@ theorem width (t : Nat) {B : Nat} (hb : B < 2^225) : reorient t B < 2^225 := by
   rw [bit]
   exact Nat.testBit_lt_two_pow (Nat.lt_of_lt_of_le hb (Nat.pow_le_pow_right (by decide) big))
 
-/- The intermediate boards occur only in the proof. -/
+/- The proof keeps the intermediate boards between reflections. -/
 private def stage (r : Reflection) (enabled : Bool) (B : Nat) :=
   if enabled then scan (masks (act r)) 225 B 0 else B
 
@@ -170,8 +168,7 @@ private theorem reorient_stages {t B : Nat} (ht : t < 8) (hb : B < 2^225) :
   unfold point
   rw [ite_eq_left ht,compose, stage_bit _ _ hf, stage_bit _ _ hd, stage_bit _ _ hb]
 
-/-- A rank-zero continuation can be consumed in any orientation.
-The horizon is unchanged. -/
+/-- Reorienting the position preserves the number of Black turns left. -/
 theorem holds_iff (t : Nat) {k B W : Nat} (hb : B < 2^225) (hw : W < 2^225) :
     Holds k B W ↔ Holds k (reorient t B) (reorient t W) := by
   by_cases ht : t < 8

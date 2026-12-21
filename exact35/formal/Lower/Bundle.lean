@@ -1,8 +1,9 @@
 import Lower.Span
 
-/-! Three bit masks encode the quotas for the hidden Black stones.
-Mask bit i refers to the five cells of Seg.line i. Indices above 899
-are discarded before a scan, including on unrestricted Nat inputs. -/
+/-!
+`q1`, `q2` and `q3` limit a window to one, two or three hidden stones. Bit `i` denotes
+`Seg.line i`. The scan ends at bit 899.
+-/
 namespace Renju.Lower
 
 structure Bundle where
@@ -66,7 +67,7 @@ private theorem walk_iff {α : Type} {P : α → Prop} {Q : Nat → Prop}
     · rintro ⟨pa, ok⟩
       exact ⟨⟨pa,ok _ top⟩, fun i t => ok i ((tail_iff nz).mp t).1⟩
 
-/-- Visit only set bits in descending order, with one accumulator. -/
+/-- Fold over set bits, highest first. -/
 @[inline] def fold {α : Type} (q : Nat) (step : Nat → α → α) (init : α) : α :=
   let cut := q &&& (2^900 - 1)
   walk step (cut.log2+1) cut init
@@ -84,7 +85,7 @@ theorem fold_iff {α : Type} {P : α → Prop} {Q : Nat → Prop}
   simp only [cut]
   grind
 
-/-- Union the masks supplied by f over the indicated windows. -/
+/-- Take the union of the masks returned by `f` for the selected windows. -/
 @[inline] def scan (q : Nat) (f : Nat → Nat) : Nat :=
   fold q (fun i a => a ||| f i) 0
 
@@ -205,7 +206,7 @@ theorem project_zero {q : Nat} {xs : List Nat} :
   · exact fun h i hi t => zero_iff.mpr (fun u hu => project_clear.mp (h u hu) i hi t)
   · exact fun h u hu => project_clear.mpr (fun i hi t => zero_iff.mp (h i hi t) u hu)
 
-/-- Permit one more unspecified Black move by decrementing every quota. -/
+/-- Lower each window limit by one to allow for the new hidden stone. -/
 @[inline] def pull (g : Bundle) : Bundle :=
   ⟨g.avoid ||| project g.q1,g.q2,g.q3,0⟩
 

@@ -2,8 +2,7 @@ import Lower.Endgame
 
 namespace Renju.Lower
 
-/-- Overapproximate possible attacks. The soundness proof checks the complement
-with quiet, so even wraparound or a faulty hint cannot certify a false result. -/
+/-- The mask may include extra attacks. `quiet` checks the moves outside it. -/
 @[inline] def candidates (d B W : Nat) : Nat :=
   let b := B >>> d
   let c := B >>> (2*d)

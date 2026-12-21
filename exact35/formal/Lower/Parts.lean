@@ -1,9 +1,10 @@
 import Lower.Leaves
 import Lower.SymmetryCoverage
 
-/-! Segmented certificates are collections of implications. Every premise
-must be present as another checked conclusion at a smaller Black horizon.
-The last test concerns the actual six-ply boards from the opening table. -/
+/-!
+Each segment assumes a defence at the positions it cites. Every dependency must match a
+checked goal with strictly fewer Black turns left than its parent.
+-/
 namespace Renju.Lower.Parts
 open Leaves
 

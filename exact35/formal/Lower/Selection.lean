@@ -1,9 +1,10 @@
 import Lower.SymmetryCoverage
 import Renju.Embed
 
-/-! This small check certifies the choice of six-ply boards independently
-of the check on each of the continuations. The final theorem checks the
-actual concatenation again, without relying on the order of the plan. -/
+/-!
+Check the proposed selection against the opening table. The final proof repeats the
+coverage check with the rows that actually passed.
+-/
 namespace Renju.Lower.Selection
 
 set_option maxHeartbeats 0

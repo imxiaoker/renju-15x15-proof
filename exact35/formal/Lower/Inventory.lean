@@ -3,8 +3,8 @@ import Lower.Rows
 namespace Renju.Lower
 open Rows
 
-/-- Enumerate physical third and fifth move pairs. Each ply-four choice is
-fixed by the same data used to construct the upper-level strategy. -/
+/-- Enumerate all pairs of Black moves at plies 3 and 5, with White's reply at ply 4 fixed by
+the table. -/
 def allKeys : List Key :=
   (List.range 225).flatMap fun b =>
     ((List.range 225).filter fun e => valid (b,e)).map fun e => (b,e)

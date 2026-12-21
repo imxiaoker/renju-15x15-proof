@@ -1,8 +1,6 @@
 import Lower.BundleWords
 
-/-! Each bucket remains in native words across moves. Accessors decode
-one bucket on demand. The view functions are for the correctness proofs
-or callers that actually require every bucket. -/
+/-! Keep the window counts in machine words between moves. Each accessor decodes one bucket. -/
 namespace Renju.Lower.Words
 
 def Matches (x : Mask) (v : Nat) : Prop :=

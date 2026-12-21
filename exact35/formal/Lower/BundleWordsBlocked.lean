@@ -1,9 +1,10 @@
 import Lower.BundleWordsPackedForks
 
-/-! At rank zero, marker 252 need only return the Black moves not covered
-by any double exit. Intersecting the exceptional points avoids constructing
-a full answer mask for each move and stops the geometric tests once all
-points have been answered. -/
+/-!
+With no hidden stones, tag 252 intersects the sets of Black moves that spoil each White
+fork. Once the intersection is empty, skip further intersections. Vacant points in `high`
+still need individual checks.
+-/
 namespace Renju.Lower.WordsDirect.Unanswered
 open Seg Seg.Spoilers
 open Position.Lanes (stone stone_eq cut cut_eq)

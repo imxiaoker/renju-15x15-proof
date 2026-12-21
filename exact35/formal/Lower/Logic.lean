@@ -2,14 +2,14 @@ import Upper.Model
 import Upper.Strategy
 
 /-!
-A horizon counted in Black turns. No new game rules are introduced.
-The empty-board condition is needed only when lifting past H8.
+`Holds` counts Black turns. The proof uses the H8 opening rule when it goes back to the
+empty board.
 -/
 namespace Renju.Lower
 open Game
 
-/-- At each legal Black continuation, White can survive k further Black turns.
-The last Black move needs no subsequent White reply. -/
+/-- White can win earlier or keep Black from winning for `k` Black turns. The final Black
+move needs no White reply. -/
 def Holds : Nat → Nat → Nat → Prop
   | 0, _, _ => True
   | k+1, B, W =>
@@ -19,8 +19,8 @@ def Holds : Nat → Nat → Nat → Prop
         k = 0 ∨ ∃ w, Vacant (B ||| bit b) W w ∧
           (whiteWin W w = true ∨ Holds k (B ||| bit b) (W ||| bit w)))
 
-/-- Budget 2k includes the final *White* turn. This proves the even as
-well as the odd cutoff, without inferring a lower bound from a long line. -/
+/-- Ply `2*k` belongs to White. Surviving `k` Black turns therefore rules out a forced Black
+win through that ply. -/
 theorem reject {k B W : Nat} (h : Holds k B W) {d : Nat} (hd : d ≤ 2*k) :
     ¬ BW d .black B W := by
   induction k generalizing B W d with
@@ -50,7 +50,7 @@ theorem reject {k B W : Nat} (h : Holds k B W) {d : Nat} (hd : d ≤ 2*k) :
         · exact Bool.false_ne_true (nw.symm.trans finish)
         · exact ih smaller (by omega) rest
 
-/-- One counter-opening suffices. H9 has index 97, H8 has index 112. -/
+/-- Black must open at H8, so it suffices to defend after H9. Their indices are 112 and 97. -/
 theorem fromOpening {k : Nat} (h : Holds k (bit 112) (bit 97)) {d : Nat} (hd : d ≤ 2*k+2) :
     ¬ WinWithin d .black 0 0 := by
   intro win
@@ -77,7 +77,7 @@ theorem fromH9 (h : Holds 16 (bit 112) (bit 97)) {d : Nat} (hd : d < 35) :
     ¬ WinWithin d .black 0 0 :=
   fromOpening h (by omega)
 
-/-- No successful play can require a larger budget than its bound. -/
+/-- A forced win within `d` plies is also a forced win within any larger bound. -/
 theorem mono {d n : Nat} (le : d ≤ n) (s : Side) (B W : Nat) :
     WinWithin d s B W → WinWithin n s B W := by
   induction d generalizing n s B W with

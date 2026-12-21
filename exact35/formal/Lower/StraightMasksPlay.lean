@@ -1,8 +1,9 @@
 import Lower.BundleWordsDirectState
 
-/-! Pointwise operations for the ordinary transitions. Writing each lane
-directly gives the native compiler a fixed offset for every word.
-The equalities below compare the entire output states. -/
+/-!
+Writing each word separately gives the compiler fixed offsets. The proofs compare the
+full states after the update.
+-/
 namespace Renju.Lower.WordsDirect.Position
 
 open Words (Mask)

@@ -2,15 +2,13 @@ import Renju.Rules
 import Renju.Lines
 
 /-!
-Finite certificates for Black. We deliberately ignore claimed depths.
-Every address, move, orientation and default reply is untrusted. Only
-the residual budget controls descent, including on a cyclic input.
+Each descent through the attack book spends one Black move and one White reply. The
+remaining plies bound the recursion even if the addresses form a cycle.
 -/
 namespace Renju
 
-/-- The book uses one of eight coordinate maps. Correctness does not
-assume that the map preserves lines, is injective or even has a name:
-all checks below are on the *actual* board. -/
+/-- Map a book coordinate to the board. Checking the moves there avoids a separate proof that
+the map preserves lines. -/
 def orient (turn i : Nat) : Nat :=
   let r := i / 15
   let c := i % 15
@@ -33,26 +31,26 @@ def mkBook (bytes : ByteArray) (t : Nat) : Book :=
 @[inline] def loc (c : Book) (p : Nat) : Nat :=
   c.map[byte c p]?.getD 225
 
-/-- Address, Black stones, fixed White stones, domain of the one
-unspecified White stone. -/
+/-- Arguments in order are the book address, Black stones, fixed White stones and possible
+locations of one more White stone. -/
 abbrev CheckStep := Nat → Nat → Nat → Nat → Bool
 
-/-- Place a White stone at w. An older variable white stone cannot be there. -/
+/-- White plays at `w`, ruling it out as the earlier stone's location. -/
 def explicitReply (step : CheckStep) (p B W X w : Nat) : Bool :=
   let T := W ||| bit w
   if X == 0 then step p B T 0 else
     withRest X w fun Y => step p B T Y
 
-/-- R is the set of all White replies left after the exceptions.
-Address 0 means that Black must now be able to win immediately. -/
+/-- `R` holds the replies left for the default branch. Address zero requires an exact five on
+Black's next move. -/
 def defaults (step : CheckStep) (p B W X R : Nat) : Bool :=
   if R == 0 then true else
   if p == 0 then finish (wins B &&& free B W) X R else
   if X == 0 then step p B W R else
     every X fun x => withRest R x fun Y => step p B (W ||| bit x) Y
 
-/-- Each exception takes just one cell out of R. Coordinates outside the
-current set have no effect. The residual set goes to the default branch. -/
+/-- Remove each checked exception from `R`. Skip points already absent and send the remaining
+replies to the default branch. -/
 def cover (c : Book) (step : CheckStep) (p B W X : Nat) : Nat → Nat → Nat → Bool
   | 0, _, R => defaults step p B W X R
   | n+1, q, R =>
@@ -62,8 +60,8 @@ def cover (c : Book) (step : CheckStep) (p B W X : Nat) : Nat → Nat → Nat �
       cover c step p B W X n (q+4) (R ^^^ bit w)
     else cover c step p B W X n (q+4) R
 
-/-- A Black node with at most 2*n+1 plies left. Only the special default
-case can discharge the final one-ply obligation. -/
+/-- `visit c n` allows at most `2*n+1` plies. The default at address zero checks the final
+Black move. -/
 def visit (c : Book) : Nat → CheckStep
   | 0, _, _, _, _ => false
   | n+1, p, B, W, X =>
@@ -76,8 +74,7 @@ def visit (c : Book) : Nat → CheckStep
 
 def center : Nat := bit 112
 
-/-- White has put stone 2 on w. Black still has 33 plies, including the
-stone winning the game. -/
+/-- After H8 and White's reply at `w`, the 33 remaining plies include Black's winning move. -/
 def check (data : ByteArray) (turn w : Nat) : Bool :=
   decide (w < 225) && w != 112 &&
     visit (mkBook data turn) 16 1 center (bit w) 0

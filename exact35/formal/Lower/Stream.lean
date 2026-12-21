@@ -2,8 +2,7 @@ import Lower.LastPair
 import Lower.BundleVisit
 import Lower.BundleFast
 
-/-! A byte of move advice never discharges an obligation by itself. Explicit
-and common replies are checked at one smaller horizon. -/
+/-! Individual and shared replies both leave one fewer Black turn to check. -/
 namespace Renju.Lower.Stream
 open Seg
 

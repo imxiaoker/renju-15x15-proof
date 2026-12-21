@@ -1,8 +1,10 @@
 import Lower.BundleWordsScan
 import Lower.StraightMasksSeed
 
-/-! Each ordinary reply updates the two boundary masks and both occupancy
-histograms by native word operations. Their Nat views are proof interfaces. -/
+/-!
+After Black moves and White replies, update both boundary masks and both histograms. The
+proofs use `Nat` masks for the same state.
+-/
 namespace Renju.Lower.WordsDirect
 open Words (Mask)
 

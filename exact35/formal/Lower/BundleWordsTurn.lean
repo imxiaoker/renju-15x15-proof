@@ -1,8 +1,9 @@
 import Lower.BundleWordsBranch
 
-/-! When White already has an immediate winning move and no stones are
-hidden, a legal answer to the forced Black move needs no accumulated
-guard. The child proof can be returned directly. -/
+/-!
+With no hidden stones and one White winning point, a legal reply to Black's forced block
+lets the reader return the child result directly.
+-/
 namespace Renju.Lower.WordsTurn
 open Seg hiding Position
 open WordsDirect.Position.Lanes (cut cut_eq)
@@ -162,8 +163,6 @@ theorem oriented_ok {data : ByteArray} {step : Step} {a : Position} {k c d : Nat
     · cases h
   · cases h
 
-/-- Orientation is consumed by a nonrecursive wrapper. All recursive
-calls through a reply, including common replies, decrease the budget. -/
 def walk (data : ByteArray) : Nat → Step
   | 0, _, _, c => some (c,.empty)
   | k+1, a, r, c =>
@@ -206,8 +205,6 @@ theorem sound (data : ByteArray) (k : Nat) : Sound (walk data k) k := by
       · exact node_ok ih p res
     · cases h
 
-/-- The endpoint is checked even for a subtree cut from the middle of a
-larger certificate. An incorrect offset cannot supply missing moves. -/
 def check (data : ByteArray) (k B W c stop : Nat) : Bool :=
   c <= stop && stop <= data.size && ample B W k &&
     match walk data k (WordsDirect.Position.initial B W) 0 c with

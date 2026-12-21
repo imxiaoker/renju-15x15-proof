@@ -1,8 +1,9 @@
 import Lower.Three
 
-/-! Advice is untrusted. Every branch in this evaluator uses the actual
-stones from the current history, even if the same address is entered with
-different stones. A misdirected or cyclic pointer cannot extend the horizon. -/
+/-!
+Different positions can share an address. Check each move on the current board and limit
+recursion by the Black turns left.
+-/
 namespace Renju.Lower.Reader
 
 abbrev Step := Nat → Nat → Nat → Bool
@@ -11,8 +12,7 @@ abbrev Step := Nat → Nat → Nat → Bool
 @[inline] def offset (data : ByteArray) (p : Nat) : Nat :=
   code data p + 256 * code data (p+1) + 65536 * code data (p+2) + 16777216 * code data (p+3)
 
-/-- Search a short table of exceptional moves. Advice is never trusted:
-a malformed index can only change the move or continuation we try. -/
+/-- Use binary search on the exception table. On a miss, return the default offset. -/
 def lookup (data : ByteArray) (base fallback b : Nat) : Nat → Nat → Nat → Nat
   | 0, _, _ => fallback
   | fuel+1, lo, hi =>
@@ -37,9 +37,8 @@ def response (data : ByteArray) (step : Step) (k p B W b : Nat) : Bool :=
 
 def threat (B W w : Nat) := (free B W).testBit w && whiteWin W w
 
-/-- Use the reply to the highest vacant point as an optional hint.
-We check all premises on the current board. Outside the certified region,
-the advice must justify every single vacant point as before. -/
+/-- Try the reply for the highest vacant index first. Check each Black move outside the
+shared defence separately. -/
 def grouped (data : ByteArray) (p B W : Nat) : Nat :=
   let row := entry data p (free B W).log2
   let target := offset data (row+1)

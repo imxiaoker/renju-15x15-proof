@@ -1,6 +1,6 @@
 [English](README.en.md)　[完整证明](exact35/README.md)　[核验记录](exact35/RESULTS.md)　[复验方法](exact35/REPRODUCE.md)　[引用](CITATION.cff)
 
-# 15×15连珠的最短保证胜手数
+# 15×15有禁手五子棋的最短保证胜手数
 
 黑1落在H8时，黑方恰需35手才能保证取胜。双方每落一子计一手，第35手是黑方的第18子。
 
@@ -13,6 +13,8 @@ Guaranteed d ↔ 35 ≤ d
 ```
 
 `Guaranteed d`表示黑方可以先选定一套策略，保证对每种合法白应都能在d手内取胜。
+
+完整证明工程有[中文注释版](https://github.com/imxiaoker/renju-15x15-proof/releases/download/v2.0.1/renju-15x15-proof-v2.0.1-zh.zip)和[英文注释版](https://github.com/imxiaoker/renju-15x15-proof/releases/download/v2.0.1/renju-15x15-proof-v2.0.1.zip)。两版的证明代码和数据相同，校验值见[v2.0.1](https://github.com/imxiaoker/renju-15x15-proof/releases/tag/v2.0.1)。
 
 ## 白2走H9
 

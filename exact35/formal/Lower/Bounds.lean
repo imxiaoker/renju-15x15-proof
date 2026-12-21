@@ -5,7 +5,7 @@ import Lower.Strategies
 
 namespace Renju.Lower
 
-/-- Individual entries supply move advice, not axioms or trusted success flags. -/
+/-- `start` gives the byte offset of the defence after White's move at ply 6. -/
 structure Advice where
   data : ByteArray
   start : Nat

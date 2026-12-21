@@ -1,10 +1,7 @@
 import Cases.Backend
 import Cases.A15
 
-/-!
-Small regression tests. Every mutation is in memory. These tests are not
-premises of either upper-bound theorem, and never rewrite a book.
--/
+/-! Corrupt the book in memory and check which mutations the verifier rejects. -/
 open Renju
 
 private def expect (label : String) (b : Bool) : IO Unit := do

@@ -2,7 +2,7 @@ import Lower.BundleWordsDirectState
 import Lower.BundleWordsFinalViews
 import Lower.StraightMasksWords
 
-/-! Window tests and projections for the last turns and hidden replies. -/
+/-! Select the windows needed for endgames and shared replies. -/
 namespace Renju.Lower.WordsDirect
 open Words (Mask)
 

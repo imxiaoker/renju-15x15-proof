@@ -1,8 +1,9 @@
 import Lower.StraightTerminal
 
-/-! Single-pass version of the last-three intersection check. Each update
-tests the existence of a reply immediately. There is no second scan of
-the union of active Black moves. -/
+/-!
+Check for a surviving reply at each update. This saves a second pass over Black's
+candidate moves.
+-/
 namespace Renju.Lower.Straight.Sweep
 open Seg ReplyMap
 

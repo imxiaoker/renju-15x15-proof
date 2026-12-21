@@ -1,8 +1,9 @@
 import Lower.Straight
 
-/-! Bit-parallel test of the two-turn shortcut, including exact upper
-and lower board edges. For each direction an output bit denotes the start
-of a six-cell interval. All intervals in one direction are checked at once. -/
+/-!
+Test all six-cell windows along one axis at once. Each set bit marks a window's starting
+point.
+-/
 namespace Renju.Lower.Straight
 open Geometry Windows
 
@@ -19,7 +20,7 @@ private structure Edges where
 
 private def make (a : Direction) : Edges := ⟨mask a 5,mask a (-1),mask a 6⟩
 
-/-- Closed constants avoid recomputing geometry in each position. -/
+/-- Precompute the board edges for each direction. -/
 private def east := make .east
 private def south := make .south
 private def sw := make .sw
@@ -47,7 +48,7 @@ private theorem mask_hit (a : Direction) (k : Int) (p : Nat) :
   rw [mask,fold]
   simp [valid,Inside]
 
-/-- At least three of the four interior bits, grouped as two adjacent pairs. -/
+/-- Split the four interior cells into adjacent pairs to test for at least three stones. -/
 @[inline] def triples (d B : Nat) : Nat :=
   let u := B >>> d
   let v := B >>> (2*d)
@@ -146,8 +147,8 @@ theorem closed_sound {B W : Nat} (h : closed B W = true)
   if s == 0 then 0 else
     (s <<< d) ||| (s <<< (2*d)) ||| (s <<< (3*d)) ||| (s <<< (4*d))
 
-/-- In a position with no immediate Black win, only the indicated moves
-can require further checks. Interior projections may include occupied bits. -/
+/-- After ruling out an immediate Black win, test the vacant points in this mask. Some of its
+bits may mark occupied points. -/
 def danger (B W : Nat) : Nat :=
   interior 1 (risk .east B W) ||| interior 15 (risk .south B W) |||
   interior 14 (risk .sw B W) ||| interior 16 (risk .se B W)
@@ -171,7 +172,7 @@ theorem danger_hit {B W b p : Nat} {a : Direction}
 @[inline] def wellFormed (B W : Nat) : Bool :=
   decide (B < 2^225) && W &&& B == 0 && twoEmpty (free B W) && clear B W
 
-/-- Fastest path, used at ordinary two-turn terminals. -/
+/-- With two Black turns left, first try to rule out every straight four. -/
 def quick (B W : Nat) : Bool := wellFormed B W && closed B W
 
 theorem quick_sound {B W : Nat} (h : quick B W = true) : Holds 2 B W := by
@@ -186,7 +187,7 @@ theorem away {B W b : Nat} (h : wellFormed B W = true) (v : Vacant B W b)
     (fun _ _ o f => Bool.false_ne_true (outside.symm.trans (danger_hit o f)))
   exact ⟨w,vw,Or.inr ok⟩
 
-/-- Tag 251: White has an immediate win at b. Check just that blocking move. -/
+/-- For tag 251, White threatens to win at `b`. Check Black's block there. -/
 def forced (B W b : Nat) : Bool :=
   wellFormed B W && (free B W).testBit b && whiteWin W b && !(danger B W).testBit b
 
@@ -197,9 +198,8 @@ theorem forced_sound {B W b : Nat} (h : forced B W b = true) : Holds 2 B W := by
   simp only [wellFormed,Bool.and_eq_true] at valid
   exact uniqueWhite valid.2 v h.1.2 (away h.1.1.1 v h.2)
 
-/-- General terminal check. If there is any way to make a straight four,
-test only those moves. A double-four that also makes a straight four can
-still be excluded here by the full foul predicate. -/
+/-- Test the remaining ways to make a straight four for fouls. A move making a straight four
+can also make a double four. -/
 def finish (B W : Nat) : Bool :=
   wellFormed B W && every (free B W &&& danger B W) (singleCheck B W)
 

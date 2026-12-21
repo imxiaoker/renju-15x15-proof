@@ -1,7 +1,6 @@
 import Exact
 
-/-! Remaining plies after White's first move. These results do not require
-a particular choice of moves in the positional Black strategy. -/
+/-! Count from ply 3. Black at H8 and White's first reply are already on the board. -/
 namespace Renju.Lower
 open Game
 
@@ -37,7 +36,8 @@ private theorem defendedImage (t : Nat) :
   rw [singleStone t 112 hb, singleStone t 97 hw] at g
   exact g
 
-/-- H9, G8, I8 and H7 all attain the upper bound of 33 *further* plies. -/
+/-- After H9, G8, I8 or H7, the shortest forced win takes exactly 33 more plies, counting
+both players' moves. -/
 theorem adjacentValue (d w : Nat) (hw : w = 97 ∨ w = 111 ∨ w = 113 ∨ w = 127) :
     WinWithin d .black (bit 112) (bit w) ↔ 33 ≤ d := by
   have legal : Vacant (bit 112) 0 w := by

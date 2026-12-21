@@ -2,9 +2,10 @@ import Upper
 import Lean.Elab.Command
 import Lean.Util.CollectAxioms
 
-/-! Audit utility. It is not imported by the theorem. It only inspects
-elaborated declarations; the certificate computations happen when the
-individual case modules are built. -/
+/-!
+Inspect the declarations and their dependencies after the build. Each Cases module checks
+its own book at compile time.
+-/
 open Lean Lean.Elab Command
 
 namespace Review
@@ -20,8 +21,7 @@ def ensureOrdinary (n : Name) : CommandElabM Unit := do
 
 def propCheck (x : Expr) := mkApp3 (mkConst ``Eq [1]) (mkConst ``Bool) x (mkConst ``Bool.true)
 
-/-- Construct List.all at an explicit predicate and with the certificate
-belonging to the very same book as the locations. -/
+/-- Reconstruct the `List.all` expression using `entries` and `cert` from the same module. -/
 def statement (m f : Name) : Expr :=
   let nat := mkConst ``Nat
   let pair := mkApp2 (mkConst ``Prod [0,0]) nat nat

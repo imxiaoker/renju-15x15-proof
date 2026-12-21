@@ -1,8 +1,10 @@
 import Lower.StraightMasksPair
 import Lower.StraightForks
 
-/-! The immediate-win and fork checks share the precomputed boundary
-mask. Hidden stones are still tested with the same occupancy quotas. -/
+/-!
+The immediate-win and fork tests share the boundary mask. The window limits on hidden
+stones still apply.
+-/
 namespace Renju.Lower.Seg.Filters
 
 @[inline] def immediate (s : Hist) (m : Active) : Bool := s.f &&& m.unopposed == 0

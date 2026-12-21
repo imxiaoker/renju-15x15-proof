@@ -1,9 +1,8 @@
 import Renju.Bits
 
 /-!
-Bit-parallel line predicates on the unpadded 15 × 15 board. Intermediate
-line masks are indexed by the first cell of a segment. A shift by k·d aligns
-cell k of every segment with its first cell. Start masks exclude wraparound.
+A bit marks the start of a segment. Shifting by `k*d` aligns cell `k` with that start.
+The start mask rules out segments that wrap across a row or run off the board.
 -/
 namespace Renju
 
@@ -13,8 +12,8 @@ private structure Axis where
   hasPrev : Nat
   hasNext : Nat
 
-/-- All steps point right or down. The neighbouring cells at offsets -1 and 5
-    matter only for Black, whose completed run must have length exactly five. -/
+/-- Offsets −1 and 5 are the neighbours just outside a five. Black needs both checks to rule
+out overlines. -/
 private def mkAxis (dx dy : Int) : Axis :=
   let valid := fun (p : Nat) (k : Int) =>
     let x := Int.ofNat (p % 15) + k * dx
@@ -35,8 +34,7 @@ private def se : Axis := mkAxis 1 1
 @[inline] private def allOf (d S : Nat) : Nat :=
   S &&& (S >>> d) &&& (S >>> (2*d)) &&& (S >>> (3*d)) &&& (S >>> (4*d))
 
-/-- At least four occupied. Either both outer pairs are full or the middle
-    cell is occupied and three of the four outside cells are occupied. -/
+/-- At least four cells are occupied. If the middle is empty, both outer pairs must be full. -/
 @[inline] private def fourOf (d S : Nat) : Nat :=
   let b := S >>> d
   let c := S >>> (2*d)
@@ -56,9 +54,8 @@ private def se : Axis := mkAxis 1 1
   (left &&& (e ||| f)) ||| ((S ||| b) &&& right) |||
     (c &&& (left ||| right ||| ((S ||| b) &&& (e ||| f))))
 
-/-- For each legal start with four Black stones, exclude any Black stone
-    immediately before or after the five-cell segment. Project each hole
-    back to the corresponding board coordinate. -/
+/-- Discard windows with a Black stone just beyond either end, then shift each gap from the
+window start back to its board position. -/
 private def finishLine (axis : Axis) (B : Nat) : Nat :=
   let d := axis.d
   let positions := axis.starts &&& fourOf d B
@@ -70,20 +67,20 @@ private def finishLine (axis : Axis) (B : Nat) : Nat :=
       (without s (B >>> (2*d)) <<< (2*d)) ||| (without s (B >>> (3*d)) <<< (3*d)) |||
       (without s (B >>> (4*d)) <<< (4*d))
 
-/-- Points that would give Black an exact five. White occupancy is checked
-    separately by the caller. This predicate takes priority over fouls. -/
+/-- Points where Black would make an exact five. The caller still has to exclude White
+stones. -/
 def wins (B : Nat) : Nat :=
   finishLine east B ||| finishLine south B ||| finishLine sw B ||| finishLine se B
 
 private def whiteLine (a : Axis) (W w : Nat) : Bool :=
   (a.starts &&& allOf a.d (W ||| bit w) &&& oneOf a.d (bit w)) != 0
 
-/-- A contiguous five containing the new White stone. Longer runs also win. -/
+/-- White wins if a five contains the new stone, including a five inside a longer run. -/
 def whiteWin (W w : Nat) : Bool :=
   whiteLine east W w || whiteLine south W w || whiteLine sw W w || whiteLine se W w
 
-/-- An immediate White win requires four fixed White stones, or three
-    fixed White stones and a possible location for the single further stone. -/
+/-- For White to win next, a window needs four fixed White stones, or three and a possible
+fourth from `X`. -/
 @[inline] private def danger (d W X : Nat) : Nat :=
   let f := fourOf d W
   if X == 0 then f else
@@ -94,8 +91,7 @@ private def quietLine (a : Axis) (B W X : Nat) : Bool :=
   let s := a.starts &&& danger a.d W X
   s == 0 || s &&& oneOf a.d B == s
 
-/-- Sufficient condition excluding an immediate White win on every
-    represented board. The soundness theorem below justifies this shortcut. -/
+/-- White cannot win on the next move if Black blocks every window flagged by `danger`. -/
 def quiet (B W X : Nat) : Bool :=
   quietLine east B W X && quietLine south B W X && quietLine sw B W X &&
   quietLine se B W X

@@ -1,16 +1,12 @@
 import Lower.DirectParts
 import Lower.BundleWordsTurn
 
-/-! Segmented replay uses the same job and dependency semantics as
-DirectParts. Only the recursive step is replaced. -/
 namespace Renju.Lower.TurnParts
 open Seg hiding Position
 open WordsDirect (Position)
 open Leaves
 
 
-/-- Byte 247 is an extension of the upstream format used only on the
-boundary of a proved subtree with zero hidden Black stones. -/
 def walk (data : ByteArray) (l : List Goal) : Nat → WordsTurn.Step
   | 0, _, _, c => some (c,.empty)
   | k+1, a, r, c =>

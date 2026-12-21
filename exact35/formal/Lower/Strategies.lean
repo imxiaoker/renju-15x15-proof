@@ -1,7 +1,8 @@
 import Lower.Logic
-/-! The White player sees the full history. One choice function at each
-horizon works against every Black policy, including illegal policies whose
-plays never satisfy EndsInFive. -/
+/-!
+White sees the full history. For a given ply limit, one reply function works against
+every Black policy.
+-/
 namespace Renju.Lower
 open Game
 

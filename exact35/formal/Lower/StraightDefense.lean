@@ -1,11 +1,11 @@
 import Lower.StraightThree
 
-/-! Correctness of the intersection tests for tags 253 and 248. -/
+/-! Tags 253 and 248 look for a White move that blocks every threat at once. -/
 namespace Renju.Lower.Straight
 open Seg Geometry ReplyMap
 
-/-- The constraints at an actual Black move b. The witness w need not
-be vacant if no active window asks for a block. -/
+/-- The point `w` must meet every blocking requirement after `b`. If none applies, this
+predicate allows an occupied point. -/
 def Defense (B W b w : Nat) : Prop :=
   (∀ i, Unblocked B W i → weight B i = 3 → High B W b w i) ∧
   (∀ i, Unblocked B W i → weight B i = 2 → Low B W b w i)
@@ -115,9 +115,10 @@ theorem quiet3_sound {s : Hist} {B W : Nat} (gs : s.Good B W)
     ((base_defense gs vb h).safe_after bound sep now space vb vw)⟩⟩
 
 
-/-! A surviving old obligation cannot ask White to play on the extra
-Black stone. If the old witness was taken, every such obligation has
-disappeared and any vacant square is an admissible substitute. -/
+/-!
+If the extra Black stone takes the old blocking point, none of the surviving old
+constraints can require it. Any vacant point then satisfies those old constraints.
+-/
 
 theorem Defense.replace_occupied {B W b w : Nat} (d : Defense B W b w)
     (occ : B.testBit w = true) (t : Nat) : Defense B W b t := by

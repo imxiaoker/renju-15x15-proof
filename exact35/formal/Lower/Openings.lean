@@ -2,8 +2,10 @@ import Lower.Logic
 import Upper.Sound
 import Renju.Embed
 
-/-! The tables cover all *actual* Black moves. We recompute all openings on
-their actual boards, so the proof need not trust the exporter or a reflection. -/
+/-!
+Check White's replies at plies 4 and 6 for every vacant Black choice at plies 3 and 5.
+The reflection argument is in `SymmetryOpenings`.
+-/
 namespace Renju.Lower
 
 def table4 : ByteArray := book% "data/W4.bin"
@@ -56,7 +58,7 @@ theorem lastMove {B W : Nat} (h : wins B = 0) : Holds 1 B W := by
   intro b _
   exact ⟨by simp [h],fun _ => Or.inl rfl⟩
 
-/-- A fully discharged prefix test, independent of all deeper certificates. -/
+/-- The opening tables alone show that White can survive Black's moves at plies 3, 5 and 7. -/
 theorem throughSeven : Holds 3 B2 W2 := by
   apply descend checkedOpening
   intro b _ row

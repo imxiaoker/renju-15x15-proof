@@ -4,7 +4,8 @@ import Lower.SymmetryCoverage
 namespace Renju.Lower.RawRows
 open Rows
 
-/-- Third and fifth move indices and payload boundaries. Neither prefixes nor sizes are assumed to be correct. -/
+/-- Point indices for Black at plies 3 and 5, followed by the start and end offsets of the
+segment. -/
 abbrev Entry := Key × Nat × Nat
 
 def accept (data : ByteArray) (x : Entry) : Bool :=

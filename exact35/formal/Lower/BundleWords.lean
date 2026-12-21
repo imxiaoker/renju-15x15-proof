@@ -1,8 +1,9 @@
 import Lower.BundleFast
 
-/-! A window mask fits into fifteen native words. The last sixty bits
-are outside the 900-window domain and no theorem relies on their value.
-Decoding skips zero words and is kept off the transition path. -/
+/-!
+Fifteen 64-bit words hold 900 window bits. Only the low four bits of the last word index
+windows.
+-/
 namespace Renju.Lower.Words
 
 structure Mask where
@@ -61,7 +62,7 @@ private def decode (s : Mask) : Nat → Nat
   | 0 => 0
   | j+1 => chunk (decode s j) (s.get j) j
 
-/-- Sparse conversion to the ordinary bit mask. -/
+/-- Skip zero words when converting the mask to a `Nat`. -/
 def view (s : Mask) : Nat :=
   let a0 := chunk 0 s.w0 0
   let a1 := chunk a0 s.w1 1

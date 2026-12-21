@@ -2,8 +2,8 @@ import Lower.Transitions
 
 namespace Renju.Lower.Seg
 
-/-- A forced move lies in the four interior squares. The index 225 allows
-any move. No condition is put on moves outside that set in the forced case. -/
+/-- For a forced block at `b`, keep windows with `b` among the middle four cells. The value
+225 allows any move. -/
 @[inline] def active (B W b i : Nat) : Bool :=
   openBand (line i) B W && (b == 225 || (line i).mid.testBit b)
 
@@ -22,8 +22,7 @@ def pairLimits (s : Hist) (B W r b : Nat) (tight : Bool) : Bundle :=
       (if r > 1 then choose s.o else 0)
       (if r > 2 then (if b == 225 then s.z else selected s.z B W b) else 0) 0
 
-/-- The expensive computations are not needed when the number of omitted
-stones is less than the quota. -/
+/-- Skip a window limit when even all hidden stones together cannot exceed it. -/
 theorem pairLimits_eq (s : Hist) (B W r b : Nat) (tight : Bool) :
     pairLimits s B W r b tight =
       limits r (blockCells s B W b tight)

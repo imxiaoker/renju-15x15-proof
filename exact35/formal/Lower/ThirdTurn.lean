@@ -1,8 +1,8 @@
 import Lower.Three
 namespace Renju.Lower
 
-/-- Failing to find a response is inconclusive. A successful search always
-produces a vacant response whose child passed the supplied test. -/
+/-- A successful search gives a vacant reply whose continuation passes the supplied test.
+Failure leaves the position undecided. -/
 def tryReplies (B W : Nat) (test : Nat → Bool) : Nat → Nat → Bool
   | 0, _ => false
   | n+1, choices =>

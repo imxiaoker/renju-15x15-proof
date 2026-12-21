@@ -3,8 +3,7 @@ import Lower.LastPair
 import Lower.StraightForks
 import Lower.StraightSweep
 
-/-! Decode only buckets used at a particular rank. The following equalities
-let the original safety, fork and endgame rules apply without extra premises. -/
+/-! The number of hidden stones determines which buckets the endgame tests need. -/
 namespace Renju.Lower.Words.Hist
 
 @[inline] def three (s : Hist) : Seg.Hist := ⟨0,0,0,s.h,0⟩

@@ -1,12 +1,12 @@
 import Renju.Lines
 
 /-!
-Coordinate semantics for the efficient predicates in Renju.Lines.
+# Lines in board coordinates
 
-A line segment is described here by its first square and its direction.
-Coordinates of every required square are tested against the two edges of
-its row and column. The independent statements below do not refer to any
-accelerated mask or to the proof data.
+Start at `p` and follow direction `a`. Check both coordinates
+before looking up a stone, so a line cannot wrap to another row.
+
+These predicates give the meaning of the masks in `Renju.Lines`.
 -/
 namespace Renju.Geometry
 
@@ -28,17 +28,17 @@ def Inside (a : Direction) (p : Nat) (k : Int) : Prop :=
 def index (a : Direction) (p : Nat) (k : Int) : Nat :=
   (15 * row a p k + col a p k).toNat
 
-/-- A square outside the board is never occupied. -/
+/-- An off-board point is unoccupied. -/
 def Occupied (S : Nat) (a : Direction) (p : Nat) (k : Int) : Prop :=
   Inside a p k ∧ S.testBit (index a p k) = true
 
-/-- All five cells lie on the board and are occupied by this colour.
-    One of them is the newly played stone. -/
+/-- All five cells are on the board and occupied by this colour.
+One of them is the new stone `b`. -/
 def Five (S b : Nat) (a : Direction) (p : Nat) : Prop :=
   (∀ k : Fin 5, Occupied S a p k.val) ∧
   (∃ k : Fin 5, index a p k.val = b)
 
-/-- A run of exactly five, allowing a run to end on the board edge. -/
+/-- Neither end has a neighbour of the same colour. A board edge counts as a stop. -/
 def Exact (S b : Nat) (a : Direction) (p : Nat) : Prop :=
   Five S b a p ∧ ¬ Occupied S a p (-1) ∧ ¬ Occupied S a p 5
 
@@ -70,9 +70,8 @@ private theorem validFive (a : Direction) (p : Nat) :
   · rintro ⟨hp, h⟩ k
     cases a <;> simp [Inside, row, col, Direction.dx, Direction.dy] at h ⊢ <;> omega
 
-/- Unfold the closed implementation at its interface. The two rfl proofs
-   tie these local names to the actual checker definitions, including
-   initial displacements, boundaries and direction order. -/
+/- Expand the masks in terms of offsets and board edges. Two proofs by `rfl` identify the
+resulting formulas with the checker definitions. -/
 private def valid (a : Direction) (p : Nat) (k : Int) : Bool :=
   decide (0 ≤ col a p k ∧ col a p k < 15 ∧ 0 ≤ row a p k ∧ row a p k < 15)
 
@@ -288,16 +287,15 @@ private theorem directions (P : Direction → Prop) :
     · exact ⟨.sw,h⟩
     · exact ⟨.se,h⟩
 
-/-- The actual bitset used by the checker identifies exactly the non-Black
-    points that would complete a contiguous run of length exactly five. -/
+/-- The mask marks exactly the points without a Black stone where adding one makes an exact
+five. -/
 theorem wins_iff (B b : Nat) :
     (wins B).testBit b = true ↔
       B.testBit b = false ∧ ∃ a p, Exact (B ||| bit b) b a p := by
   rw [black_def, directions]
   simp only [Nat.testBit_or, Bool.or_eq_true, black_iff, and_or_left, or_assoc]
 
-/-- A White move wins precisely when it is in a contiguous five of White
-    (possibly part of an overline). This is the predicate in the game rules. -/
+/-- White wins if the new stone lies in a five, even when the run continues. -/
 theorem whiteWin_iff (W w : Nat) :
     whiteWin W w = true ↔ ∃ a p, Five (W ||| bit w) w a p := by
   rw [white_def, directions]

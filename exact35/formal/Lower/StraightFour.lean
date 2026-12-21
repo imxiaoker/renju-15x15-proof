@@ -1,11 +1,10 @@
 import Lower.Windows
 
-/-! A legal move that sets up two immediate wins must use the same four
-stones for both completions. Convert each witness to the coordinate rule. -/
+/-! If Black had no immediate win, two wins created by a legal move use the same four stones. -/
 namespace Renju.Lower.Straight
 open Geometry FoulSpec Windows
 
-/-- Move the origin along a line, preserving off-board offsets as well. -/
+/-- Shift the origin along a line, preserving the interpretation of offsets beyond the board. -/
 theorem rebase {a : Direction} {p q : Nat} {j : Int}
     (inside : Inside a p j) (eq : index a p j = q) (k : Int) :
     (Inside a q (k-j) ↔ Inside a p k) ∧ index a q (k-j) = index a p k := by
@@ -149,8 +148,8 @@ theorem same_support {B W b x y p q : Nat} {a c : Direction}
     exact Nat.pow_lt_pow_right (by decide) vb.1
   exact (legal_iff _ _ _ upper vb.1).mp legal f
 
-/-- Different directions meet in at most one square on any two length-five
-segments. The four possible positive differences are 1, 14, 15 and 16. -/
+/-- Five-cell segments on different axes meet at most once. The four positive strides are 1,
+14, 15 and 16. -/
 private theorem parallel {a c : Direction} {p q u v : Nat}
     (hne : u ≠ v) (au : cell a p u) (av : cell a p v)
     (cu : cell c q u) (cv : cell c q v) : a = c := by

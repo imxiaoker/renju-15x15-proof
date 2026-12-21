@@ -1,10 +1,9 @@
 import Renju.Check
 
 /-!
-A cache of small black-stone neighbourhoods to avoid scanning all windows
-for every move. The lookup key only proposes a row. Every hit compares the
-entire projected Black mask. Uncovered windows and all doubts use the full
-checker. Neither the lookup keys nor generated data are axioms.
+Cache the Black stones near the move, one direction at a time. The index selects a row. A
+hit also requires the entire projected mask to match. If a window is missing or the move
+could be a foul, fall back to `safe`.
 -/
 namespace Renju
 namespace LocalCache
@@ -19,9 +18,9 @@ structure Summary where
 def Summary.combine (x y : Summary) : Summary :=
   ⟨x.suspect || y.suspect, x.fours ++ y.fours, x.threes ++ y.threes⟩
 
-/-- The five and four-cell cores are retained in full, but we may drop
-outlying Black blockers, thereby admitting additional apparent candidates.
-For a six, every Black cell visible through m is necessary. -/
+/-- Keep a five or the middle four cells of a six only if the whole core fits in `m`.
+Ignoring a Black blocker beyond the mask can add candidates. A possible overline must
+fill every visible cell of the six. -/
 def summary (g : Local) (m wide B : Nat) : Summary :=
   let keep := fun a : Band => m &&& a.core == a.core
   let long := g.sixes.any fun s => wide &&& s == s && B &&& s == m &&& s
@@ -42,8 +41,7 @@ private def draw (b d k : Nat) : Nat := Id.run do
     if k.testBit (i+4) then z := z ||| bit (b+(i+1)*d)
   return z
 
-/-- Four steps on either side, and b itself. A five containing b
-fits in this mask. Extra wraparound bits do no harm. -/
+/-- Four steps on either side of `b` cover every five through it along this axis. -/
 def projection (g : Local) (b d : Nat) : Projection :=
   let m := draw b d 255
   let wide := m ||| bit (b+5*d) ||| (if 5*d ≤ b then bit (b-5*d) else 0)
@@ -91,8 +89,8 @@ def quick (B W b : Nat) : Bool :=
 private def actual (B : Nat) (g : Local) (p : Projection) : Summary :=
   summary g p.mask p.wide (B &&& p.mask)
 
-/-- A cache hit describes precisely the projected board. No injectivity of
-the multiplication index is assumed or required. -/
+/-- Two positions can index the same row. A successful lookup still agrees with the full
+projected mask. -/
 private theorem lookup_ok {B b d : Nat} {g : Local}
     (h : (lookup B (projection g b d)).suspect = false) :
     lookup B (projection g b d) = actual B g (projection g b d) := by
@@ -214,8 +212,7 @@ def quickCheck (data : ByteArray) (turn w : Nat) : Bool :=
   decide (w < 225) && w != 112 &&
     quickVisit (mkBook data turn) 16 1 center (bit w) 0
 
-/-- The optimization is extensionally equal to the reference test. A cache
-hit can only establish the first disjunct of the unoptimized test. -/
+/-- When `quick` succeeds it proves `clearGeometry`, the first case of `safe`. -/
 theorem fastSafe_eq (B W X b : Nat) : fastSafe B W X b = safe B W X b := by
   unfold fastSafe
   cases e : LocalCache.quick B W b

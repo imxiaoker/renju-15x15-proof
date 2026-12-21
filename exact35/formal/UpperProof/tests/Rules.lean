@@ -1,10 +1,8 @@
 import Cases.Backend
 
 /-!
-Cross-check the unoptimized and optimized forbidden-move evaluators against
-an independently implemented directional referee. Produce the input using
-`python -B tests/rules.py`, then run this file with the optional input path.
-No generated cases or benchmark results are imported by the proof.
+Generate reference positions with `python -B tests/rules.py`. Compare both Lean foul
+tests with the independent directional checker. This file accepts an optional input path.
 -/
 open Renju
 #print axioms safe_sound

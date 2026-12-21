@@ -1,8 +1,9 @@
 import Lower.Endgame
 
-/-! A compressed branch may leave earlier Black moves implicit. A mask
-records the forbidden cells for those stones. Each (mask, quota minus one)
-entry caps their number in that window. No monotonicity of fouls is used. -/
+/-!
+The hidden Black stones have already been played. They must avoid the points in `avoid`.
+Each pair in `caps` stores a window and its limit minus one.
+-/
 namespace Renju.Lower
 
 def place (B : Nat) : List Nat → Nat
@@ -55,8 +56,8 @@ theorem reserve_iff {g : Guard} {w : Nat} {xs : List Nat} :
   simp only [accepts,reservePoint,Nat.testBit_or,Bool.or_eq_false_iff,bit_test,decide_eq_false_iff_not]
   grind
 
-/-- Each positive quota drops by one. A quota of one becomes a ban on
-every old hidden stone in that window. -/
+/-- Lower each limit by one. If a window allowed only one hidden stone, all earlier hidden
+stones must now lie outside it. -/
 def debit : List (Nat × Nat) → Guard
   | [] => ⟨0,[]⟩
   | (m,0)::cs => ⟨m ||| (debit cs).avoid,(debit cs).caps⟩
@@ -104,7 +105,7 @@ structure Fits (B W r : Nat) (g : Guard) (xs : List Nat) : Prop where
   free : ∀ u ∈ xs, Vacant B W u
   ok : g.accepts xs
 
-/-- Interpret a node simultaneously on all represented physical boards. -/
+/-- The defence must work for every placement of the hidden stones allowed by the guard. -/
 def Covers (k B W r : Nat) (g : Guard) : Prop :=
   ∀ xs, Fits B W r g xs → Holds k (place B xs) W
 

@@ -3,7 +3,7 @@ import Lower.PairMask
 
 namespace Renju.Lower
 
-/-- A single proposed White move and two winning exits. -/
+/-- A White reply and the two winning points it leaves. -/
 structure Fork where
   w : Nat
   u : Nat

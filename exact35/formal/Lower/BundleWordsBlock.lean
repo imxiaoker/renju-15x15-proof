@@ -1,7 +1,6 @@
 import Lower.BundleWordsState
 
-/-! Intersection and emptiness testing directly on the fifteen UInt64
-words. The statements here also cover the unused top sixty bits. -/
+/-! Intersection and the zero test use all fifteen words, including the sixty spare bits. -/
 namespace Renju.Lower.Words.Mask
 
 private def assemble (s : Mask) : Nat → Nat

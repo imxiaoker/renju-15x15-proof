@@ -1,28 +1,28 @@
 import Upper.Exact
 
 /-!
-# Coordinate specification of the forbidden Black moves
+# Forbidden moves in board coordinates
 
-A set of cells is a predicate. A pattern describes a geometric target and
-the cells which must be free of Black or White. Four and three occurrences
-are identified by their *occupied stones*, not by the target segment, choice
-of completion, or direction alone.
+A `Pattern` specifies which cells Black needs and where a stone
+of either colour would interfere. Each set of cells is a predicate.
 
-The declaration `Foul` below has its own well-founded recursion on the
-number of board cells without a Black stone. Its specification has no
-bit tricks for finding a missing point, no tables and no search strategy.
-The bridge to the executable rule is `foul_iff`.
+Count a four or a three by the Black stones it contains.
+Two ways of completing the same set count once.
+
+Each recursive call to `Foul` fills one more point with a Black
+stone, so the number of points without a Black stone decreases.
+The theorem `foul_iff` relates this rule to the executable test.
 -/
 namespace Renju.FoulSpec
 open Geometry
 
 abbrev Cells := Nat → Prop
 
-/-- Interpret a position's finite-set representation. -/
+/-- The set of points whose bits are set in `M`. -/
 def stones (M : Nat) : Cells := fun i => M.testBit i = true
 
-/-- A coordinate set for cell k on the axis. The segment begins j
-steps before the newly played stone b. An off-board cell gives the empty set. -/
+/-- The new stone `b` is at offset `j` in the segment.
+Cell `k` denotes the empty set if it falls off the board. -/
 def point (b : Nat) (a : Direction) (j : Nat) (k : Int) : Cells :=
   fun i => Inside a b (k - j) ∧ index a b (k - j) = i
 
@@ -39,9 +39,9 @@ structure Pattern where
 def toFive (p : Int → Cells) : Pattern :=
   ⟨five p, fun i => p (-1) i ∨ p 5 i, five p⟩
 
-/-- The four middle cells of a length-six interval. Either end must
-give an exact five, so there may be no Black stone one step beyond
-either end. Both endpoints themselves must be empty. -/
+/-- Both ends of the middle four must be empty.
+Playing at either end must make exactly five, so the next cell
+beyond each end must also be free of Black stones. -/
 def toStraight (p : Int → Cells) : Pattern :=
   ⟨fun i => p 1 i ∨ p 2 i ∨ p 3 i ∨ p 4 i,
    fun i => p (-1) i ∨ p 0 i ∨ p 5 i ∨ p 6 i, six p⟩
@@ -96,9 +96,9 @@ private theorem fewer {B q : Nat} (h : Fresh B q) :
   rw [← sl.eq_of_length same] at mem
   simp at mem
 
-/-- Recursive Renju prohibition. An extension of a three must not itself
-win, and must be legal even after recursively checking new apparent threes.
-All hypothetical moves increase the number of Black stones. -/
+/-- A three needs an extension that makes a straight four without
+winning. That same move must pass the recursive foul test.
+Each call adds a Black stone. -/
 def Foul (B W b : Nat) : Prop :=
   ¬Win B b ∧
     (Overline B b ∨
@@ -111,10 +111,11 @@ decreasing_by apply fewer; assumption
 
 open Forbidden
 
-/-! ### Contents of the local geometry
+/-!
+### Windows through the new stone
 
-The three lists below are the projections of a single loop. A generic
-membership proof records which cells were present at each iteration.
+One loop builds the lists of fives, sixes and straight-four targets.
+The same membership lemma applies to all three lists.
 -/
 private def pad (b : Nat) (dx dy k : Int) : Nat :=
   let x := (b % 15 : Nat) + k * dx
@@ -343,7 +344,7 @@ theorem long_iff (B b : Nat) (hb : b < 225) : long B b = true ↔ Overline B b :
     rw [← v6_set] at h
     exact ⟨_,⟨a,j,hj,f,middle f l,l,rfl⟩,h⟩
 
-/-! ### A unique gap and distinct occurrences -/
+/-! ### Unique gaps and distinct formations -/
 
 private theorem oneBit {m : Nat} :
     m ≠ 0 ∧ m &&& (m-1) = 0 ↔ ∃ i, m = bit i := by
@@ -479,8 +480,8 @@ private theorem add_bounded {B q : Nat} (hB : B < 2^225) (h : Fresh B q) :
   simp only [bit,Nat.shiftLeft_eq,Nat.one_mul]
   exact Nat.pow_lt_pow_right (by decide) h.1
 
-/-- The executable classifier is equivalent to the occurrence-based
-coordinate rule. The Black board has no out-of-range bits. -/
+/-- For an on-board move and a Black mask confined to the board, the executable test agrees
+with `Foul`. -/
 theorem foul_iff (B W b : Nat) (hB : B < 2^225) (hb : b < 225) :
     Renju.foul B W b = true ↔ Foul B W b := by
   rw [Renju.foul, Foul]

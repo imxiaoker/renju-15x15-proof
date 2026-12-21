@@ -2,7 +2,7 @@ import Lower.Windows
 
 namespace Renju.Lower.Three
 
-/-- White needs one more vacant point after the two Black moves. -/
+/-- Leave White a vacant point after the two Black moves. -/
 def space (B W : Nat) : Bool :=
   let i := (free B W).log2
   (free B W).testBit i && twoEmpty (free (B ||| bit i) W)
@@ -30,8 +30,8 @@ theorem shieldOfBlock {B W : Nat} (h : blockOne B W = true) : shield B W := by
     ⟨vy.1,vy.2.1,by simp [Nat.testBit_or,vy.2.2,Ne.symm r]⟩
   exact False.elim (Bool.false_ne_true ((ok y turn).1.symm.trans e))
 
-/-- There is no reliance on a foul at the intermediate position. In
-particular, a Black move classified as a foul here may be legal with b added. -/
+/-- Adding `b` can make a foul legal, so this test keeps moves that are fouls on the base
+board. -/
 def ready (B W : Nat) : Bool :=
   W &&& B == 0 && space B W && quiet W B (without (free B W) (suspects B W)) &&
     every (free B W &&& suspects B W) (fun c => blockOne (B ||| bit c) W)
@@ -117,8 +117,8 @@ theorem region_sound {B W b : Nat} (h : (region B W).testBit b = true) :
     exact ⟨noWin no c vc,fun _ => Or.inr ⟨w,vw,Or.inr next⟩⟩
   · simp at h
 
-/-- The response may be chosen before seeing Black's move only on the
-certified region. All other legal Black moves must still be examined. -/
+/-- Use the shared White reply only in the checked region. Check other legal Black moves
+individually. -/
 def group (B W w : Nat) : Nat :=
   if (free B W).testBit w then region B (W ||| bit w) else 0
 

@@ -1,7 +1,9 @@
 import Lower.BundleWordsBlock
 
-/-! Iterate only the nonzero bits of each UInt64. The lane offset and
-local bit number are combined once per window, without a 900-bit shift. -/
+/-!
+Add the bit's index within the word to the word's starting offset to recover the window
+index.
+-/
 namespace Renju.Lower.Words.Mask
 
 private theorem msb (w : UInt64) : w.log2.toNat = w.toNat.log2 := rfl

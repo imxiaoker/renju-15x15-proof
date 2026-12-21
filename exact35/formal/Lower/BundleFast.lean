@@ -1,8 +1,9 @@
 import Lower.Transitions
 
-/-! Compute the shared retention mask once. With a hidden Black move, White's
-stone blocks Black windows but never promotes them to the next bucket.
-Only the 900 observable bits occur in Hist.Good. -/
+/-!
+When Black's move stays implicit, White can close a window but cannot raise its Black
+count. All buckets can use the same mask of surviving windows.
+-/
 namespace Renju.Lower.Seg.Position
 
 def allWindows : Nat := 2^900 - 1
@@ -28,7 +29,7 @@ def quickHide (a : Position) (w : Nat) : Position :=
   let keep := allWindows ^^^ y
   ⟨a.B, a.W ||| bit w, onlyMask a.p keep, advanceMask a.q keep y⟩
 
-/-- Agreement of every observable bit suffices, even with extra high bits. -/
+/-- Only the low 900 bits matter to `Hist.Good`. -/
 def Eq900 (s t : Hist) : Prop := ∀ i, i < 900 → ∀ j, j ≤ 4 →
   (s.get j).testBit i = (t.get j).testBit i
 

@@ -1,10 +1,8 @@
 import Renju.Embed
 
 /-!
-A compact representation of opaque advice for the checker. We only need
-stored and fixed-code DEFLATE blocks. This is a total function into bytes,
-not a claim that a compressed input is well formed. Its output is subject to
-all the usual proof obligations. No file access occurs during evaluation.
+The books use stored and fixed-Huffman DEFLATE blocks. The defence checker validates the
+bytes returned by the decoder.
 -/
 namespace Renju.Lower.Packed
 
@@ -29,7 +27,8 @@ private def distances : Array Nat :=
   let i := p / 8
   (octet a i + 256 * octet a (i+1) + 65536 * octet a (i+2)) >>> (p%8)
 
-/-- The first four bytes specify a size cap in big endian order. -/
+/-- The first four bytes give the output length in big-endian order. Lengths above 16 MiB
+yield an empty array. -/
 def unpack (a : ByteArray) : ByteArray := Id.run do
   let size := ((octet a 0 * 256 + octet a 1) * 256 + octet a 2) * 256 + octet a 3
   if size > 16777216 then return ByteArray.empty
@@ -101,7 +100,7 @@ def read7 (s : String) : ByteArray :=
 
 open Lean Elab
 
-/-- Embed the quoted bits as a literal term. Only the elaborator reads a file. -/
+/-- Elaboration of `packed%` reads the file and embeds the encoded string in the term. -/
 elab "packed% " file:str : term => do
   let src ← IO.FS.realPath (← getFileName)
   let mut dir := src.parent.getD src

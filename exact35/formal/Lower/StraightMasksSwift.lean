@@ -1,10 +1,10 @@
 import Lower.StraightMasks
 import Lower.BundleWordsState
 
-/-! Each three-stone window has two empty squares. The same holds for the
-four internal squares of an active two-stone window. Process these two
-indices together. A zero slot means that no window has restricted the
-reply yet. No nonempty intersection is replaced with the zero sentinel. -/
+/-!
+Process both gaps together. Zero means no restriction yet, so an empty intersection must
+signal failure before it can be stored as zero.
+-/
 namespace Renju.Lower.Seg.Filters
 
 open Straight
@@ -286,8 +286,8 @@ private theorem words_ok {step : Step} {B W : Nat} {Q : Nat → Nat → Nat → 
 
 end Swift
 
-/-- The caller can test the intersection directly in UInt64 words and need
-only convert the two masks to a logical view in the correctness proof. -/
+/-- Scan the two window masks one `UInt64` word at a time. Intersect the candidate replies as
+`Nat` masks. -/
 def checkSwift (B W : Nat) (blocked : Bool) (highMask lowMask : Words.Mask) : Bool :=
   if blocked then false else
     match Swift.words (Swift.high (free B W)) highMask 15 (Vector.replicate 225 0) with

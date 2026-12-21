@@ -14,6 +14,8 @@ Guaranteed d ↔ 35 ≤ d
 
 Here `Guaranteed d` means that Black can choose one strategy that wins within d plies against every legal White strategy.
 
+Download the full project with [English comments](https://github.com/imxiaoker/renju-15x15-proof/releases/download/v2.0.1/renju-15x15-proof-v2.0.1.zip) or [Chinese comments](https://github.com/imxiaoker/renju-15x15-proof/releases/download/v2.0.1/renju-15x15-proof-v2.0.1-zh.zip). The proof code and data are identical. See [v2.0.1](https://github.com/imxiaoker/renju-15x15-proof/releases/tag/v2.0.1) for the checksums.
+
 ## White's reply at H9
 
 Black moves 16 times from ply 3 through ply 33. If White can defend against all 16 moves, Black cannot force a win by ply 34, since White plays next.

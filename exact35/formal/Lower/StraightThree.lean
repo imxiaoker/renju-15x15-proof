@@ -1,14 +1,15 @@
 import Lower.Risk
 import Lower.Bundle
 
-/-! The last three Black turns. A White reply to b has to meet every
-active requirement. A three-in-five has a unique other empty square.
-A two-in-four can be stopped at its other interior gap or at either tip.
-Only live windows and their empty cells have to be visited. -/
+/-!
+With three Black turns left, one White reply must meet all the threats. When Black fills
+one gap to make a simple four, White must fill the other. To prevent a straight four,
+White may also block either end.
+-/
 namespace Renju.Lower.Straight
 open Seg
 
-/-- The four alternating placements needed when White plays twice. -/
+/-- White needs a free point after two Black moves and one White reply. -/
 def Room (B W : Nat) : Prop :=
   ∀ b w c, ∃ t, Vacant (B ||| bit b ||| bit c) (W ||| bit w) t
 
@@ -151,8 +152,8 @@ theorem low_iff {B W b w : Nat} (hb : b < 225) (i : Nat) (d : Table) :
   · rename_i e; simp only [constrain_iff hb,e,true_implies]
   · rename_i e; simp [e]
 
-/-- The live high and low masks are the three- and two-stone windows.
-In the hidden-stone case they are just the newly promoted windows. -/
+/-- `hi` and `lo` mark windows with three and two Black stones. When testing an extra stone,
+process only the windows it promotes into those groups. -/
 def run (B W hi lo : Nat) (d : Table) : Table :=
   Bundle.fold lo (low B W) (Bundle.fold hi (high B W) d)
 
@@ -177,12 +178,11 @@ end ReplyMap
 
 open ReplyMap
 
-/-- Tag 253. The caller establishes absence of an immediate Black win. -/
+/-- The caller rules out immediate Black wins before checking tag 253. -/
 def quiet3 (s : Hist) (B W : Nat) : Bool := valid B W (base s B W)
 
-/-- Tag 248. A single omitted Black stone u can introduce constraints
-only in two-stone and one-stone windows containing u. Preserve the old
-intersections and add just the new obligations for that cell. -/
+/-- Tag 248 keeps the old intersections. Only windows through the extra stone `u` with one or
+two prior Black stones can add new constraints. -/
 def quietExtra (s : Hist) (B W : Nat) : Option Nat :=
   let d := base s B W
   if valid B W d then

@@ -1,6 +1,9 @@
 import Lower.BundleVisit
 
-/-! Small executable regression tests. No test is used by a soundness proof. -/
+/-!
+Test move order, mask boundaries and quota updates, then list the axioms used by the
+lemmas.
+-/
 namespace Renju.Lower.Bundle
 
 private def emit (b c : Nat) : Option (Nat × Bundle) :=

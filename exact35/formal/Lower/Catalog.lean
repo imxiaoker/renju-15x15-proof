@@ -1,7 +1,9 @@
 import Lower.DirectParts
 
-/-! A catalog is untrusted. Its only role is to suggest the goals, dependency
-lists and byte ranges checked by DirectParts and Parts.rows. -/
+/-!
+Each entry lists a goal, its dependencies and a byte range. `DirectParts` checks each
+segment. `Parts.rows` combines the checked segments at the required roots.
+-/
 namespace Renju.Lower.Catalog
 
 def num (data : ByteArray) (offset : Nat) : Nat → Nat

@@ -1,7 +1,9 @@
 import Lower.BundleWordsFinalState
 
-/-! Initialize the histogram and boundary masks at a root or orientation
-change by inserting only the stones that are actually on the board. -/
+/-!
+At the root or after a change of orientation, rebuild the counts and boundary masks one
+stone at a time.
+-/
 namespace Renju.Lower.WordsFinal.Sparse
 open Seg
 

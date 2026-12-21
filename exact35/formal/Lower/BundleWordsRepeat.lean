@@ -1,9 +1,9 @@
 import Lower.BundleWordsDirectViews
 
-/-! Tag 252. A move creating two distinct winning replies must lie on
-two distinct White windows. The scan records a board of seen cells and
-a board of repeated cells, with the set of scanned indices used only
-by the proof. -/
+/-!
+A White fork needs two distinct winning points. Keep separate masks of points seen so far
+and points seen in at least two windows.
+-/
 namespace Renju.Lower.WordsDirect.Doubles
 open Seg Seg.Spoilers
 

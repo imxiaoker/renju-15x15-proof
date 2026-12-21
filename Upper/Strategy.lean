@@ -1,23 +1,23 @@
 import Upper.Model
 
 /-!
-# A single strategy and complete games
+# A positional strategy for Black
 
-Black can use a function of the two sets of stones alone. White may depend
-on the whole history. A play ends exactly at Black's first exact five. Its
-length counts real moves and is not obtained from the book metadata.
+Black sees the two sets of stones. White may also use the full
+move history. A winning play ends at Black's first exact five,
+and its length counts the stones played by both sides.
 -/
 namespace Renju.Game
 open FoulSpec
 
 abbrev Policy := Nat → Nat → Point
-/-- White sees all earlier moves, most recent first, and both sets of stones. -/
+/-- White sees both sets of stones and the move history, most recent first. -/
 abbrev Reply := List Point → Nat → Nat → Point
 
 def Permitted (τ : Reply) : Prop :=
   ∀ hist B W, (∃ q, vacant B W q) → vacant B W (τ hist B W)
 
-/-- A permitted reply function exists. Its choice on a full board is immaterial. -/
+/-- Choose any vacant point when one exists. The value on a full board is immaterial. -/
 theorem permitted_exists : ∃ τ, Permitted τ := by
   have aux (B W : Nat) : ∃ q, (∃ r, vacant B W r) → vacant B W q := by
     by_cases has : ∃ r, vacant B W r
@@ -26,9 +26,9 @@ theorem permitted_exists : ∃ τ, Permitted τ := by
   exact ⟨fun _ B W => Classical.choose (aux B W),
     fun _ B W => Classical.choose_spec (aux B W)⟩
 
-/-- A completed legal play, indexed by the exact number of moves. No
-constructor permits a pass, a foul, continuing after a win or stopping
-without an exact five. -/
+/-- The last index counts the moves played. Each move must be legal.
+Play cannot continue past a win, and the only final move in
+this relation is an exact five by Black. -/
 inductive EndsInFive (σ : Policy) (τ : Reply) :
     List Point → Side → Nat → Nat → Nat → Prop where
   | five {h B W}
@@ -65,8 +65,8 @@ private def Good (B W : Nat) (q : Point) (d : Nat) : Prop :=
       ¬ Foul (B ||| bit (idx q)) W (idx q) ∧
       WinWithin d .white (B ||| bit (idx q)) W))
 
-/-- On any winnable board choose a move for the least available budget.
-Nothing about the history or remaining time is needed to break ties. -/
+/-- Choose a move for the least winning bound at this position. The same move works for every
+larger bound. -/
 private theorem best (B W : Nat) :
     ∃ q, ∀ d, WinWithin (d+1) .black B W → ∃ m, m ≤ d ∧ Good B W q m := by
   by_cases e : ∃ m, WinWithin (m+1) .black B W
@@ -106,7 +106,7 @@ theorem parity {σ τ hist side B W t} (g : EndsInFive σ τ hist side B W t) :
   | black _ _ _ _ _ ih => simp only at ih ⊢; omega
   | white _ _ _ ih => simp only at ih ⊢; omega
 
-/-- This is uniform even across starting positions and ply budgets. -/
+/-- One policy works for all winning positions and all valid ply bounds. -/
 theorem uniform :
     ∃ σ : Policy, ∀ τ : Reply, Permitted τ → ∀ d B W hist,
       WinWithin d .black B W → ∃ t, t ≤ d ∧ t % 2 = 1 ∧ EndsInFive σ τ hist .black B W t := by
@@ -117,7 +117,8 @@ theorem uniform :
     ok d .black B W hist win
   exact ⟨t, ht, parity r, r⟩
 
-/-- The final ply is forced once both players have fixed their strategies. -/
+/-- From the same position and history, fixed strategies give a unique length to a winning
+play. -/
 theorem unique_length {σ τ hist side B W t u} (g : EndsInFive σ τ hist side B W t)
     (g' : EndsInFive σ τ hist side B W u) : t = u := by
   induction g generalizing u with
@@ -139,8 +140,8 @@ theorem first_center {σ τ t} (g : EndsInFive σ τ [] .black 0 0 t) :
   | five _ first => exact first rfl
   | black _ first => exact first rfl
 
-/-- Specialize the strategy to the empty board and arbitrary history-based
-White play. The center constraint also follows directly from the play rules. -/
+/-- From the empty board the policy starts at H8 and wins against every permitted
+history-dependent reply. -/
 theorem from_empty {d : Nat} (start : WinWithin d .black 0 0) :
     ∃ σ : Policy, σ 0 0 = (7,7) ∧ ∀ τ : Reply, Permitted τ →
       ∃ t, t ≤ d ∧ t % 2 = 1 ∧ EndsInFive σ τ [] .black 0 0 t := by

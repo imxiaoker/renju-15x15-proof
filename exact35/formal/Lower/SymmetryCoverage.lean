@@ -2,10 +2,8 @@ import Lower.SymmetryD4
 import Lower.SymmetryRows
 
 /-!
-Different opening histories may reach the same pair of stone sets, possibly
-in different orientations. The source of a certificate may therefore be
-chosen by size or availability. Only the computed boards enter the proof.
-The set of signatures stores both full bitboards. Hashes only index the set.
+Different move orders can reach the same position up to symmetry. Compare both full
+bitboards after the hash lookup before reusing a defence.
 -/
 namespace Renju.Lower.D4
 open Rows
@@ -89,8 +87,7 @@ theorem covered {k : Nat} {l : List Key} (h : Verified k l) {x : Key}
   obtain ⟨y,mem,same⟩ := lookup_iff.mp ok
   exact transfer same.symm (h y mem)
 
-/-- The concrete opening pairs justified by a partial collection.
-This query ranges over both sides of the board. -/
+/-- List the pairs of Black moves covered on both sides of the H file. -/
 def expanded (l : List Key) : List Key :=
   let known := signatures l
   allKeys.filter fun x => known.contains (signature x)
@@ -127,8 +124,7 @@ theorem lowerFromCover {selected : List Key} (h : Verified 14 selected)
     (ok : complete selected = true) {d : Nat} (hd : d < 35) :
     ¬ Game.WinWithin d .black 0 0 := lowerFromRepresentatives (representatives h ok) hd
 
-/-- A compact list of pairs of point indices. Coverage and checked rows
-are the only facts used about its contents. -/
+/-- Each pair of bytes gives the point indices for Black at plies 3 and 5. -/
 def decodeKeys (data : ByteArray) : List Key :=
   (List.range (data.size/2)).map fun j =>
     ((data[2*j]?.getD 255).toNat,(data[2*j+1]?.getD 255).toNat)

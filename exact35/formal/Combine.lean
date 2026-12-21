@@ -8,12 +8,13 @@ theorem currentBounds (d : Nat) : (Guaranteed d → 15 ≤ d) ∧ (35 ≤ d → 
   · exact fun win => Nat.le_of_not_lt fun h => lowerFifteen h ((guarantee_iff d).mp win)
   · exact fun le => (guarantee_iff d).mpr (mono le _ _ _ renju35)
 
-/-- This theorem still requires a completed defense book. -/
+/-- A checked defence for every pair of Black moves at plies 3 and 5 supplies the matching
+lower bound. -/
 theorem exactOfCompleteBook {book : Nat → Nat → Advice}
     (h : Complete book) (d : Nat) : Guaranteed d ↔ 35 ≤ d :=
   sharpOfBook renju35 h d
 
-/-- The already verified positions need not be proved again. -/
+/-- `Remaining` asks for defences only at positions outside the sample. -/
 theorem exactOfRemaining (h : Remaining) (d : Nat) : Guaranteed d ↔ 35 ≤ d :=
   (guarantee_iff d).trans (optimal renju35 (openings (afterRemaining h)) d)
 

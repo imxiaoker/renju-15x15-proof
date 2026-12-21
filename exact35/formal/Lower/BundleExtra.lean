@@ -1,6 +1,6 @@
 import Lower.Bundle
 
-/-! Local transformations and the link to the existing branch rules. -/
+/-! Relate the window masks to the `Guard` used by the branch lemmas. -/
 namespace Renju.Lower.Bundle
 
 private theorem windows_fun : windows = fun i => (Seg.line i).cells := rfl
@@ -17,7 +17,7 @@ theorem project_hit {q i x : Nat} (hi : i < 900) (h : q.testBit i = true)
   rw [← windows_eq] at t
   exact project_iff.mpr ⟨i,hi,h,t⟩
 
-/-- Remove cells unavailable to any of the omitted stones. -/
+/-- Occupied points cannot contain a hidden stone, so remove them from the reserved set. -/
 @[inline] def clip (g : Bundle) (B W : Nat) : Bundle :=
   {g with avoid := g.avoid &&& free B W}
 

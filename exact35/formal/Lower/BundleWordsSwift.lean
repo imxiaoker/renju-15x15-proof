@@ -2,8 +2,10 @@ import Lower.BundleWordsDirect
 import Lower.BundleWordsDoubles
 import Lower.StraightMasksSwift
 
-/-! The same checkpoint interface with direct scans for tags 252 and
-253. At rank zero reply guards need not be materialized. -/
+/-!
+Scan windows directly for tags 252 and 253. With no hidden stones the reader can omit the
+reply guards.
+-/
 namespace Renju.Lower.WordsSwift
 open Seg hiding Position
 
@@ -309,8 +311,6 @@ theorem oriented_ok {data : ByteArray} {step : Step} {a : Position} {k c d : Nat
     · cases h
   · cases h
 
-/-- Orientation is consumed by a nonrecursive wrapper. All recursive
-calls through a reply, including common replies, decrease the budget. -/
 def walk (data : ByteArray) : Nat → Step
   | 0, _, _, c => some (c,.empty)
   | k+1, a, r, c =>
@@ -353,8 +353,6 @@ theorem sound (data : ByteArray) (k : Nat) : Sound (walk data k) k := by
       · exact node_ok ih p res
     · cases h
 
-/-- The endpoint is checked even for a subtree cut from the middle of a
-larger certificate. An incorrect offset cannot supply missing moves. -/
 def check (data : ByteArray) (k B W c stop : Nat) : Bool :=
   c <= stop && stop <= data.size && ample B W k &&
     match walk data k (WordsDirect.Position.initial B W) 0 c with

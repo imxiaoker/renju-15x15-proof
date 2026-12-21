@@ -40,7 +40,7 @@ open Renju.Lower
 #print axioms Fork.valid_sound
 #print axioms sharpOfBook
 
--- Broken replies and underreported horizons must fail.
+-- Reject malformed replies and lines that stop short of the required number of turns.
 example : Reader.walk (ByteArray.mk #[1,5,5]) 14 0 Example.black Example.white = false := by
   native_decide
 example : Reader.walk (ByteArray.mk #[0]) 14 0 Example.black Example.white = false := by

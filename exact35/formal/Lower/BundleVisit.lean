@@ -1,7 +1,9 @@
 import Lower.BundleExtra
 
-/-! Replay selected Black replies in the byte order of the certificate.
-The state is a cursor and the intersection of all guards obtained so far. -/
+/-!
+Read Black's moves in certificate order. Each branch supplies the next byte offset and
+adds its constraints.
+-/
 namespace Renju.Lower.Bundle
 
 @[inline] def dropFirst (m : Nat) : Nat := m &&& (m-1)
@@ -67,11 +69,11 @@ private def visitAux (step : VisitStep) : Nat → Nat → Nat → Bundle → Opt
     | none => none
     | some (d,h) => visitAux step n tail d (g.meet h)
 
-/-- The only indices sent to step are the set bits from 0 through 224. -/
+/-- Call `step` for the set bits from 0 through 224. -/
 @[inline] def visit (m : Nat) (step : VisitStep) (cursor : Nat) : Option (Nat × Bundle) :=
   visitAux step 225 (m &&& boardMask) cursor empty
 
-/-- Trace specification. Each cursor is precisely the preceding step's output. -/
+/-- Each step starts at the offset returned by its predecessor. -/
 inductive Trace (step : VisitStep) : List Nat → Nat → Bundle → Nat → Bundle → Prop
   | nil (c : Nat) (g : Bundle) : Trace step [] c g c g
   | cons {b c d e : Nat} {g h t : Bundle} {bs : List Nat} :

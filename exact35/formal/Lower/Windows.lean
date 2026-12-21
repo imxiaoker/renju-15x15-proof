@@ -1,8 +1,10 @@
 import Lower.Forks
 
-/-! A Black stone outside every unblocked five-cell interval with at least
-two prior Black stones cannot create a new winning point in two more turns.
-The test deliberately allows wraparound as a conservative overestimate. -/
+/-!
+A new stone can help complete a five within two further Black moves only in an unblocked
+window with at least two prior Black stones. Wraparound can only enlarge the candidate
+set.
+-/
 namespace Renju.Lower.Windows
 open Geometry
 
